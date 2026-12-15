@@ -5,29 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="gaming.css">
     <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="../news.css">
     <script src="../header.js"></script>
     <link rel="icon" type="image/svg+xml" href="../coding_V2/favicon.svg">
-    <title>Gaming — DODE Lucas</title>
+    <title>Gaming — DODÉ Lucas</title>
 </head>
 <body>
+
+    <!-- Champ d'étoiles (dessiné une seule fois) -->
+    <canvas id="stars-canvas"></canvas>
+    <!-- Flocons de neige (CSS-only sur mobile, canvas sur desktop) -->
+    <canvas id="snow-canvas"></canvas>
+    <div id="snow-css" aria-hidden="true"></div>
 
     <!-- ── HEADER ── -->
     <div class="header">
         <div class="header-top-bar" style="display:contents">
             <header id="desktop-title">
-                <span class="pseudoname">GAMING // DODE Lucas</span>
+                <span class="pseudoname">GAMING // DODÉ Lucas</span>
             </header>
             <span class="inline-info" id="desktop-contacts">
                 <ul>
                     <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
-                    <li><a href="tel:0783985785">07 83 98 57 85</a></li>
                     <li><a href="../coding_V2/CV.pdf">CV</a></li>
                     <li><a href="../index.html">Menu principal</a></li>
                 </ul>
             </span>
         </div>
         <div class="header-top-bar" id="mobile-header-bar" style="display:none; width:100%;">
-            <span class="pseudoname">GAMING // DODE Lucas</span>
+            <span class="pseudoname">GAMING // DODÉ Lucas</span>
             <button class="header-contacts-toggle" id="contacts-toggle" aria-label="Contacts">
                 CONTACT <span class="toggle-arrow">▼</span>
             </button>
@@ -36,7 +42,6 @@
             <span class="inline-info">
                 <ul>
                     <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
-                    <li><a href="tel:0783985785">07 83 98 57 85</a></li>
                     <li><a href="../coding_V2/CV.pdf">CV</a></li>
                     <li><a href="../index.html">Menu principal</a></li>
                 </ul>
@@ -50,6 +55,10 @@
              HERO — BRIEFING OPERATIONNEL
              ════════════════════════════════════ -->
         <section class="hero">
+
+            <!-- Grille perspective (style Scrabble) -->
+            <div class="hero-perspective-grid" aria-hidden="true"></div>
+
             <!-- Post-it codes secrets -->
             <div class="hero-postit" aria-label="Easter egg codes">
                 <div class="postit-tape"></div>
@@ -66,18 +75,16 @@
 
             <div class="hero-classification">GAMING_DIV // WORLD WARRIOR TOURNAMENT</div>
 
-            <h1 class="hero-title">
-                GAMING<br><span>/</span>MEDIA
-            </h1>
+            <h1 class="hero-title">GAMING</h1>
 
             <div class="hero-divider"></div>
 
             <div class="hero-meta">
                 <p class="hero-desc">
-                    // DODE_LUCAS — GAMING &amp; MEDIA OPERATIONS<br>
-                    // PROJETS ET CREATIONS AUTOUR DU JEU VIDEO<br>
+                    // DODÉ_LUCAS — GAMING &amp; MEDIA OPERATIONS<br>
+                    // PROJETS ET CRÉATIONS AUTOUR DU JEU VIDÉO<br>
                     // DEPUIS +15 ANS DE JEU ACTIF<br>
-                    // CLASSIFIE HEDGEHOG_PASS — ACCES RESTREINT
+                    // CLASSIFIÉ HEDGEHOG_PASS — ACCÈS RESTREINT
                 </p>
                 <div class="hero-stats">
                     <div class="stat-row">
@@ -86,14 +93,14 @@
                     </div>
                     <div class="stat-row">
                         <span class="stat-label">PROJETS      :</span>
-                        <span class="stat-val">2 REFERENCIES</span>
+                        <span class="stat-val">2 RÉFÉRENCÉS</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">EXPERIENCE   :</span>
+                        <span class="stat-label">EXPÉRIENCE   :</span>
                         <span class="stat-val">+ 15 ANS</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">SPECIALITE   :</span>
+                        <span class="stat-label">SPÉCIALITÉ   :</span>
                         <span class="stat-val">PLATFORMER / SANDBOX / FPS</span>
                     </div>
                     <div class="stat-row">
@@ -131,13 +138,14 @@
                         <span class="mission-tag">Game Logic</span>
                         <span class="mission-tag">UI/UX</span>
                     </div>
-                    <div class="mission-enter">▶ ACCEDER AU DOSSIER</div>
+                    <div class="mission-enter">▶ ACCÉDER AU DOSSIER</div>
                 </a>
 
                 <!-- MISSION 02 — TomoTomo -->
                 <a href="./tomotomo.html" class="mission-card">
                     <div class="mission-top">
                         <span class="mission-id">MISSION-002 // SORTI 2026</span>
+                        <span class="news-badge news-badge--push">NEW</span>
                         <span class="card-badge badge-active">SORTI</span>
                     </div>
                     <div class="mission-title">TomoTomo</div>
@@ -152,9 +160,225 @@
                         <span class="mission-tag">Team</span>
                         <span class="mission-tag">itch.io</span>
                     </div>
-                    <div class="mission-enter">▶ ACCEDER AU DOSSIER</div>
+                    <div class="mission-enter">▶ ACCÉDER AU DOSSIER</div>
                 </a>
 
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════
+             BANNIÈRE PROJETS PERSO
+             ════════════════════════════════════ -->
+        <section class="perso-banner">
+            <span class="news-badge news-badge--corner">NEW</span>
+            <div class="perso-banner-bg"></div>
+            <div class="perso-banner-inner">
+                <div class="perso-banner-label">// DOSSIER ANNEXE</div>
+                <h2 class="perso-banner-title">MES PROJETS PERSO</h2>
+                <p class="perso-banner-sub">Jeux, outils et expériences créés en dehors du BTS — 100% passion gaming.</p>
+                <a href="../Projet_perso/index.html" class="perso-banner-cta">▶ ACCÉDER AUX PROJETS</a>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════
+             BANNIÈRE ANALYSES DE LEVEL DESIGN
+             (mène à la section #analyses du portfolio coding)
+             ════════════════════════════════════ -->
+        <section class="perso-banner level-banner">
+            <div class="perso-banner-bg level-banner-bg"></div>
+            <div class="perso-banner-inner">
+                <div class="perso-banner-label">// DOSSIER ANNEXE — LEVEL DESIGN</div>
+                <h2 class="perso-banner-title">ANALYSES DE NIVEAUX</h2>
+                <p class="perso-banner-sub">Planet Wisp, City Escape, Eggmanland… des niveaux qui m'ont marqué, décortiqués comme des fiches de concept.</p>
+                <a href="../coding_V2/index.html#analyses" class="perso-banner-cta">▶ LIRE MES ANALYSES</a>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════
+             PASSION GAMING — SECTION SCROLL
+             ════════════════════════════════════ -->
+        <section class="passion-section" id="passion-section">
+            <canvas id="passion-canvas"></canvas>
+            <div class="passion-scanin" id="passion-scanin"></div>
+            <div class="passion-inner">
+                <div class="passion-label" id="ps-label">// DOSSIER CLASSIFIÉ — PASSION GAMING</div>
+                <div class="passion-years">
+                    <span class="passion-num" id="ps-num">15</span>
+                    <span class="passion-unit" id="ps-unit">ANS</span>
+                </div>
+                <div class="passion-sub" id="ps-sub">DE JEU ACTIF</div>
+                <div class="passion-genres" id="ps-genres">
+                    <span class="p-genre" id="pg-0">PLATFORMER</span>
+                    <span class="p-genre" id="pg-1">SANDBOX</span>
+                    <span class="p-genre" id="pg-2">FPS</span>
+                    <span class="p-genre" id="pg-3">ADVENTURE</span>
+                    <span class="p-genre" id="pg-4">RACING</span>
+                </div>
+                <div class="passion-xp-wrap">
+                    <div class="passion-xp-label" id="ps-xp-label">EXPERIENCE LEVEL</div>
+                    <div class="passion-bar-track">
+                        <div class="passion-bar-fill" id="ps-bar"></div>
+                        <span class="passion-bar-max" id="ps-bar-max">MAX</span>
+                    </div>
+                </div>
+                <div class="passion-sign" id="ps-sign">▶ TIGREBLACK // GAMING_DIV // CLEARANCE ALPHA-7</div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════
+             PARCOURS DE JOUEUR — FRISE
+             Une étape = un <li class="tl-step">. Pour en ajouter une : copier un <li>,
+             changer l'année, l'âge, l'image, le titre et la phrase.
+             ════════════════════════════════════ -->
+        <section class="tl-section" id="parcours-joueur">
+            <div class="section-label">// ARCHIVES // PARCOURS DE JOUEUR</div>
+            <h2 class="section-title">De joueur à créateur</h2>
+            <p class="tl-intro">Les jeux qui m'ont construit, dans l'ordre où ils sont entrés dans ma vie.</p>
+
+            <div class="tl-wrap">
+                <button class="tl-nav tl-prev" type="button" aria-label="Étapes précédentes">◀</button>
+                <ol class="tl-track" id="tl-track">
+
+                    <li class="tl-step">
+                        <div class="tl-when"><span class="tl-year">2011</span><span class="tl-age">6-7 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_mkds.webp" alt="" loading="lazy">
+                            <h3>Mario Kart DS</h3>
+                            <p>Mon premier Mario Kart. Et là où j'ai découvert le snaking, le sommet technique de la série.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step tl-key">
+                        <div class="tl-when"><span class="tl-year">2012</span><span class="tl-age">7 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/tgb_bf2.png" alt="" loading="lazy">
+                            <h3>Battlefield 2</h3>
+                            <p>L'origine du pseudo Tigreblack. D'abord en solo, puis de temps en temps en ligne : mes premières vraies batailles.</p>
+                            <a class="tl-link" href="../coding_V2/analyse.html?id=strike-at-karkand">▶ Mon analyse de Strike at Karkand</a>
+                        </div>
+                    </li>
+
+                    <li class="tl-step tl-key">
+                        <div class="tl-when"><span class="tl-year">2012</span><span class="tl-age">7 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_bgae.webp" alt="" loading="lazy">
+                            <h3>Beyond Good &amp; Evil</h3>
+                            <p>Au début, l'atmosphère me faisait peur. Puis le jeu m'a happé comme aucun autre, au point que j'ai fini par lui consacrer un site de fan entier.</p>
+                            <a class="tl-link" href="../coding_V2/analyse.html?id=la-fabrique">▶ Mon analyse de La Fabrique</a>
+                        </div>
+                    </li>
+
+                    <li class="tl-step">
+                        <div class="tl-when"><span class="tl-year">2012</span><span class="tl-age">7 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_rayman3.png" alt="" loading="lazy">
+                            <h3>Rayman 3 : Hoodlum Havoc</h3>
+                            <p>Mon entrée dans la série, sur PC. Un personnage que j'adore, et l'amour ne m'a jamais quitté, jusqu'à Rayman Legends.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step tl-key">
+                        <div class="tl-when"><span class="tl-year">2012 → 2019</span><span class="tl-age">7 → 14 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_minecraft.webp" alt="" loading="lazy">
+                            <h3>Minecraft (PS3)</h3>
+                            <p>Des villes bloc par bloc, une porte 3×3 en redstone faite à la main, sans tuto. Du level design sans le savoir.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step">
+                        <div class="tl-when"><span class="tl-year">2012</span><span class="tl-age">7 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_euro_truck.webp" alt="" loading="lazy">
+                            <h3>Euro Truck Simulator 2</h3>
+                            <p>Traverser l'Europe de nuit avec une playlist. Un jeu auquel on ne joue pas pour gagner, mais pour être.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step">
+                        <div class="tl-when"><span class="tl-year">2014</span><span class="tl-age">9 ans</span></div>
+                        <div class="tl-card">
+                            <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ouf.webp" alt="" loading="lazy" class="tl-cover">
+                            <h3>Driver : Parallel Lines</h3>
+                            <p>J'ai grandi sur ce jeu, sur Wii. Le genre de jeu qui t'accompagne sans que tu saches pourquoi, jusqu'au jour où tu réalises qu'il t'a construit.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step">
+                        <div class="tl-when"><span class="tl-year">2015</span><span class="tl-age">10 ans</span></div>
+                        <div class="tl-card">
+                            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/capsule_616x353.jpg" alt="" loading="lazy">
+                            <h3>GTA V</h3>
+                            <p>Los Santos et le online : des centaines d'heures à faire n'importe quoi.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step tl-key">
+                        <div class="tl-when"><span class="tl-year">2016</span><span class="tl-age">11 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_unleashed.webp" alt="" loading="lazy">
+                            <h3>Sonic Unleashed</h3>
+                            <p>Mon tout premier Sonic, commencé sur Wii, vite passé sur PS3. C'est lui qui m'a rendu fan de la série… et traumatisé par Eggmanland.</p>
+                            <a class="tl-link" href="../coding_V2/analyse.html?id=eggmanland">▶ Mon analyse d'Eggmanland</a>
+                        </div>
+                    </li>
+
+                    <li class="tl-step">
+                        <div class="tl-when"><span class="tl-year">2016 →</span><span class="tl-age">11 ans</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_roblox.webp" alt="" loading="lazy">
+                            <h3>Roblox</h3>
+                            <p>Les perles de la communauté… puis Roblox Studio, où j'ai tenté de recoder la physique de Sonic en Lua. C'est là que j'ai attrapé le virus du code. Et je n'ai jamais arrêté d'y jouer.</p>
+                        </div>
+                    </li>
+
+
+                    <li class="tl-step tl-key">
+                        <div class="tl-when"><span class="tl-year">2017 →</span><span class="tl-age">12 ans · 4 500 h</span></div>
+                        <div class="tl-card">
+                            <img src="../coding_V2/gc_fortnite.webp" alt="" loading="lazy">
+                            <h3>Fortnite</h3>
+                            <p>Le chapitre le plus dense de ma vie de joueur, et il continue. L'esport d'un côté, le mode Créatif de l'autre : c'est là que je suis passé de joueur à créateur.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step tl-key tl-create">
+                        <div class="tl-when"><span class="tl-year">2020 → 2022</span><span class="tl-age">Création</span></div>
+                        <div class="tl-card">
+                            <img src="./fortnite_banner.webp" alt="" loading="lazy">
+                            <h3>Mes maps RP Fortnite</h3>
+                            <p>Des maps RP construites de zéro : banques fonctionnelles, gestion, easter eggs. Aucune n'a été publiée, mais la dernière, celle-ci, est ma meilleure.</p>
+                        </div>
+                    </li>
+
+                    <li class="tl-step tl-key tl-create">
+                        <div class="tl-when"><span class="tl-year">2026</span><span class="tl-age">Création</span></div>
+                        <div class="tl-card">
+                            <img src="./tomo_1.jpg" alt="" loading="lazy">
+                            <h3>TomoTomo</h3>
+                            <p>Projet d'équipe Gamagora : un platformer 3D néo-japonais early 2000s. Cette fois, je suis de l'autre côté.</p>
+                            <a class="tl-link" href="./tomotomo.html">▶ Voir le projet</a>
+                        </div>
+                    </li>
+
+                </ol>
+                <button class="tl-nav tl-next" type="button" aria-label="Étapes suivantes">▶</button>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════
+             BANNIÈRE HISTOIRE / CODING
+             ════════════════════════════════════ -->
+        <section class="story-banner">
+            <video class="story-banner-video" autoplay muted loop playsinline>
+                <source src="./story_bg.mp4" type="video/mp4">
+            </video>
+            <div class="story-banner-overlay"></div>
+            <div class="story-banner-inner">
+                <div class="story-banner-label">// FICHIER PERSONNEL — ORIGINE</div>
+                <h2 class="story-banner-title">QUI EST<br><span>TIGREBLACK ?</span></h2>
+                <p class="story-banner-sub">Parcours, compétences et projets coding — venez découvrir mon histoire.</p>
+                <a href="../coding_V2/index.html" class="story-banner-cta">▶ DÉCOUVRIR MON HISTOIRE</a>
             </div>
         </section>
 
@@ -162,7 +386,7 @@
              DERNIERES TRANSMISSIONS — ACTUS
              ════════════════════════════════════ -->
         <section class="actu-section">
-            <div class="section-label">// FLUX INTEL // DERNIERES TRANSMISSIONS</div>
+            <div class="section-label">// FLUX INTEL // DERNIÈRES TRANSMISSIONS</div>
             <h2 class="section-title">Dernières actus</h2>
 
             <div class="actu-grid">
@@ -171,13 +395,13 @@
                 <a href="../Vienne_Select_screen/Vienne/Elixir.html" class="actu-card">
                     <div class="actu-top">
                         <span class="actu-date">Avr — Mai 2025</span>
-                        <span class="actu-badge actu-badge--termine">TERMINE</span>
+                        <span class="actu-badge actu-badge--termine">TERMINÉ</span>
                     </div>
-                    <span class="actu-cat">// Stage · BTS SIO 2e annee</span>
-                    <div class="actu-title">Stage Elixir Creation</div>
+                    <span class="actu-cat">// Stage · BTS SIO 2e année</span>
+                    <div class="actu-title">Stage Elixir Création</div>
                     <p class="actu-desc">
-                        6 sites web realises en 6 semaines. Agence web a Vienne.
-                        Autonomie complete sur 2 projets WordPress / Divi.
+                        6 sites web réalisés en 6 semaines. Agence web à Vienne.
+                        Autonomie complète sur 2 projets WordPress / Divi.
                     </p>
                     <div class="actu-link">▶ CONSULTER LE DOSSIER</div>
                 </a>
@@ -194,7 +418,7 @@
                         Jeu de Scrabble complet en C#. Logique de jeu, placement
                         de tuiles, calcul des scores et interface graphique.
                     </p>
-                    <div class="actu-link">▶ ACCEDER AU PROJET</div>
+                    <div class="actu-link">▶ ACCÉDER AU PROJET</div>
                 </a>
 
                 <!-- ACTU 3 — Section Gaming & Media (nouveau) -->
@@ -206,10 +430,10 @@
                     <span class="actu-cat">// Portfolio · Gaming & Media</span>
                     <div class="actu-title">Section Gaming ouverte</div>
                     <p class="actu-desc">
-                        Nouvelle section du portfolio dediee aux projets gaming,
-                        media et creations numeriques. Vous y etes.
+                        Nouvelle section du portfolio dédiée aux projets gaming,
+                        média et créations numériques. Vous y êtes.
                     </p>
-                    <div class="actu-link">▶ VOUS ETES ICI</div>
+                    <div class="actu-link">▶ VOUS ÊTES ICI</div>
                 </div>
 
                 <!-- ACTU 4 — TomoTomo sorti -->
@@ -236,7 +460,7 @@
                     <span class="actu-cat">// Surveillance · Xbox / PC</span>
                     <div class="actu-title">Veille technologique</div>
                     <p class="actu-desc">
-                        Operation en cours. Date de sortie non confirmee.
+                        Opération en cours. Date de sortie non confirmée.
                         Dossier ouvert et en cours de préparation.
                     </p>
                     <div class="actu-locked-label">// SURVEILLANCE EN COURS //</div>
@@ -249,14 +473,24 @@
                         <span class="actu-badge actu-badge--actif">DISPONIBLE</span>
                     </div>
                     <span class="actu-cat">// Document · Curriculum Vitae</span>
-                    <div class="actu-title">CV — DODE Lucas</div>
+                    <div class="actu-title">CV — DODÉ Lucas</div>
                     <p class="actu-desc">
-                        Curriculum vitae a jour. Formations, competences techniques,
-                        experiences et projets realises.
+                        Curriculum vitae à jour. Formations, compétences techniques,
+                        expériences et projets réalisés.
                     </p>
-                    <div class="actu-link">▶ TELECHARGER LE FICHIER</div>
+                    <div class="actu-link">▶ TÉLÉCHARGER LE FICHIER</div>
                 </a>
 
+            </div>
+
+            <!-- RADAR — actu jeu vidéo automatique (même script que la veille du portfolio, sources Gaming seulement) -->
+            <div class="radar vf" data-veille-flux data-cats="gaming" data-max="6" data-per-source="3">
+                <div class="section-label radar-label">// RADAR // ACTU JEU VIDÉO EN DIRECT</div>
+                <h3 class="radar-title">Ce qui se passe dans le jeu vidéo</h3>
+                <div class="vf-grid radar-grid" aria-live="polite">
+                    <div class="vf-msg">Scan des fréquences en cours…</div>
+                </div>
+                <div class="vf-foot radar-foot"></div>
             </div>
         </section>
 
@@ -265,7 +499,7 @@
              ════════════════════════════════════ -->
         <div class="footer-bar">
             <span class="footer-clearance">
-                DODE_LUCAS // GAMING_DIV // CLEARANCE ALPHA-7 // TOP SECRET
+                DODÉ_LUCAS // GAMING_DIV // CLEARANCE ALPHA-7 // TOP SECRET
             </span>
             <a href="../index.html" class="footer-back">◀ RETOUR AU MENU PRINCIPAL</a>
         </div>
@@ -829,6 +1063,7 @@
 
         /* ── PLAYLIST ── */
         const PLAYLIST = [
+            { id: 'fN2dJP0WLDQ', title: 'Opening Theme',                            sub: '♦ Mario Kart Wii OST'},
             { id: '8bg-nvvI9D0', title: "Chun-Li's Theme",           sub: '♦ Street Fighter 6 OST' },
             { id: 'f1WJLUXoGew', title: 'Empire City (Night)',        sub: '♦ Sonic Unleashed OST'  },
             { id: 'fxKBCLPP20s', title: 'Propaganda',                  sub: '♦ Beyond Good & Evil OST' },
@@ -939,5 +1174,318 @@
     })();
     </script>
 
+    <!-- ════ SNOW + PASSION SECTION ════ -->
+    <script>
+    (function () {
+
+        const isMobile = window.matchMedia('(max-width:768px), (hover:none)').matches;
+
+        /* ── CHAMP D'ÉTOILES (dessiné une seule fois, zéro RAF après) ── */
+        (function drawStars() {
+            const sc = document.getElementById('stars-canvas');
+            sc.width  = innerWidth;
+            sc.height = innerHeight;
+            const ctx = sc.getContext('2d');
+
+            /* 300 étoiles lointaines */
+            for (let i = 0; i < 300; i++) {
+                const x  = Math.random() * sc.width;
+                const y  = Math.random() * sc.height;
+                const r  = Math.random() * 0.7 + 0.15;
+                const op = Math.random() * 0.45 + 0.08;
+                /* teinte froide : blanc pur, bleu-blanc, cyan pâle */
+                const t  = Math.random();
+                const col = t < 0.6  ? `rgba(230,238,255,${op})`
+                          : t < 0.85 ? `rgba(180,215,255,${op})`
+                          :             `rgba(140,220,255,${op})`;
+                ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fillStyle = col; ctx.fill();
+            }
+            /* 40 étoiles moyennes un peu plus brillantes */
+            for (let i = 0; i < 40; i++) {
+                const x  = Math.random() * sc.width;
+                const y  = Math.random() * sc.height;
+                const r  = Math.random() * 1.1 + 0.6;
+                const op = Math.random() * 0.5 + 0.3;
+                ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(220,235,255,${op})`; ctx.fill();
+            }
+            /* 12 étoiles brillantes avec halo */
+            for (let i = 0; i < 12; i++) {
+                const x  = Math.random() * sc.width;
+                const y  = Math.random() * sc.height;
+                const r  = Math.random() * 1.5 + 1;
+                const g  = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+                g.addColorStop(0, 'rgba(200,228,255,0.6)');
+                g.addColorStop(1, 'rgba(100,180,255,0)');
+                ctx.beginPath(); ctx.arc(x, y, r * 5, 0, Math.PI * 2);
+                ctx.fillStyle = g; ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(240,248,255,0.95)'; ctx.fill();
+            }
+        })();
+
+        /* ── NEIGE ── */
+        if (isMobile) {
+            /* Mobile : CSS pur — compositor thread, zéro JS */
+            document.getElementById('snow-canvas').style.display = 'none';
+            const wrap = document.getElementById('snow-css');
+            const COUNT = 28;
+            for (let i = 0; i < COUNT; i++) {
+                const s    = document.createElement('span');
+                /* 3 couches : lointain (petit/lent), mid, proche (gros/lent) */
+                const layer = i < 14 ? 0 : i < 23 ? 1 : 2;
+                const size  = layer === 0 ? (Math.random() * 1.2 + 0.4).toFixed(1)
+                            : layer === 1 ? (Math.random() * 2   + 1.2).toFixed(1)
+                            :               (Math.random() * 3   + 2.5).toFixed(1);
+                const dur   = layer === 0 ? (Math.random() * 8  + 10).toFixed(1)
+                            : layer === 1 ? (Math.random() * 6  + 7).toFixed(1)
+                            :               (Math.random() * 5  + 9).toFixed(1);
+                const op    = layer === 0 ? (Math.random() * 0.15 + 0.06).toFixed(2)
+                            : layer === 1 ? (Math.random() * 0.28 + 0.18).toFixed(2)
+                            :               (Math.random() * 0.3  + 0.45).toFixed(2);
+                const left  = (Math.random() * 100).toFixed(1);
+                const delay = (Math.random() * -18).toFixed(1);
+                s.className = 'snow-flake';
+                s.style.cssText = `width:${size}px;height:${size}px;left:${left}%;opacity:${op};animation-duration:${dur}s;animation-delay:${delay}s`;
+                wrap.appendChild(s);
+            }
+        } else {
+            /* Desktop : canvas 30fps — 3 couches de profondeur */
+            document.getElementById('snow-css').style.display = 'none';
+            const sc = document.getElementById('snow-canvas');
+            const sx = sc.getContext('2d');
+            let snowLast = 0;
+            const flakes = [];
+
+            function resizeSnow() { sc.width = innerWidth; sc.height = innerHeight; }
+            window.addEventListener('resize', resizeSnow);
+            resizeSnow();
+
+            /* Couche lointaine — petits, lents, transparents */
+            for (let i = 0; i < 35; i++) flakes.push({
+                x: Math.random() * sc.width, y: Math.random() * sc.height,
+                r: Math.random() * 0.9 + 0.3,
+                sp: Math.random() * 0.22 + 0.08,
+                angle: Math.random() * Math.PI * 2,
+                angleSpeed: (Math.random() - 0.5) * 0.008,
+                driftAmp: Math.random() * 0.18 + 0.04,
+                op: Math.random() * 0.18 + 0.05,
+                glow: false
+            });
+            /* Couche intermédiaire */
+            for (let i = 0; i < 22; i++) flakes.push({
+                x: Math.random() * sc.width, y: Math.random() * sc.height,
+                r: Math.random() * 1.6 + 0.9,
+                sp: Math.random() * 0.4 + 0.18,
+                angle: Math.random() * Math.PI * 2,
+                angleSpeed: (Math.random() - 0.5) * 0.012,
+                driftAmp: Math.random() * 0.5 + 0.15,
+                op: Math.random() * 0.3 + 0.18,
+                glow: false
+            });
+            /* Couche proche — gros flocons lumineux */
+            for (let i = 0; i < 10; i++) flakes.push({
+                x: Math.random() * sc.width, y: Math.random() * sc.height,
+                r: Math.random() * 2.8 + 2,
+                sp: Math.random() * 0.55 + 0.3,
+                angle: Math.random() * Math.PI * 2,
+                angleSpeed: (Math.random() - 0.5) * 0.007,
+                driftAmp: Math.random() * 0.9 + 0.3,
+                op: Math.random() * 0.35 + 0.45,
+                glow: true
+            });
+
+            (function snowLoop(ts) {
+                requestAnimationFrame(snowLoop);
+                if (ts - snowLast < 33) return;
+                snowLast = ts;
+                sx.clearRect(0, 0, sc.width, sc.height);
+
+                for (const f of flakes) {
+                    f.angle += f.angleSpeed;
+                    f.y += f.sp;
+                    f.x += Math.sin(f.angle) * f.driftAmp;
+
+                    if (f.y > sc.height + 6) { f.y = -6; f.x = Math.random() * sc.width; }
+                    if (f.x > sc.width + 6)  f.x = -6;
+                    if (f.x < -6)             f.x = sc.width + 6;
+
+                    if (f.glow) {
+                        /* halo doux — lumière de réverbère sur la neige */
+                        const g = sx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4);
+                        g.addColorStop(0, `rgba(180,230,255,${f.op * 0.6})`);
+                        g.addColorStop(0.5, `rgba(140,210,255,${f.op * 0.2})`);
+                        g.addColorStop(1, 'rgba(80,180,255,0)');
+                        sx.beginPath(); sx.arc(f.x, f.y, f.r * 3.5, 0, Math.PI * 2);
+                        sx.fillStyle = g; sx.fill();
+                    }
+
+                    sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    sx.fillStyle = `rgba(230,238,255,${f.op})`; sx.fill();
+                }
+            })(0);
+        }
+
+        /* ── PASSION SECTION ── */
+        const passionSection = document.getElementById('passion-section');
+        if (!passionSection) return;
+
+        /* Sur mobile : pas de canvas, les CSS transitions suffisent */
+        if (isMobile) {
+            document.getElementById('passion-canvas').style.display = 'none';
+            const obs2 = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    const delay = (ms) => new Promise(r => setTimeout(r, ms));
+                    (async () => {
+                        document.getElementById('ps-label').classList.add('in');
+                        await delay(400);
+                        document.getElementById('ps-num').classList.add('in');
+                        document.getElementById('ps-unit').classList.add('in');
+                        await delay(500);
+                        document.getElementById('ps-sub').classList.add('in');
+                        await delay(350);
+                        for (let i = 0; i < 5; i++) {
+                            document.getElementById(`pg-${i}`).classList.add('in');
+                            document.getElementById(`pg-${i}`).style.transitionDelay = `${i*100}ms`;
+                            await delay(100);
+                        }
+                        await delay(350);
+                        document.getElementById('ps-xp-label').classList.add('in');
+                        await delay(200);
+                        document.getElementById('ps-bar').classList.add('in');
+                        document.getElementById('ps-bar-max').classList.add('in');
+                        await delay(1800);
+                        document.getElementById('ps-sign').classList.add('in');
+                    })();
+                    obs2.disconnect();
+                }
+            }, { threshold: 0.2 });
+            obs2.observe(passionSection);
+            return;
+        }
+
+        const pc  = document.getElementById('passion-canvas');
+        const pctx = pc.getContext('2d');
+        let passionParticles = [];
+        let passionRAF = null;
+        let passionFired = false;
+
+        function resizePassion() {
+            pc.width  = passionSection.offsetWidth;
+            pc.height = passionSection.offsetHeight;
+        }
+
+        function initPassionParticles() {
+            passionParticles = [];
+            for (let i = 0; i < 45; i++) {
+                passionParticles.push({
+                    x: Math.random() * pc.width,
+                    y: pc.height + Math.random() * pc.height,
+                    r: Math.random() * 2 + 0.5,
+                    sp: Math.random() * 1.1 + 0.4,
+                    op: Math.random() * 0.55 + 0.15,
+                    hue: Math.random() < 0.7 ? 42 : (Math.random() < 0.5 ? 20 : 0),
+                    sat: 80 + Math.random() * 20,
+                    spark: Math.random() < 0.08
+                });
+            }
+        }
+
+        let passionLast = 0;
+        function passionLoop(ts) {
+            passionRAF = requestAnimationFrame(passionLoop);
+            if (ts - passionLast < 33) return; /* 30fps */
+            passionLast = ts;
+
+            pctx.clearRect(0, 0, pc.width, pc.height);
+
+            for (const p of passionParticles) {
+                pctx.beginPath();
+                pctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                pctx.fillStyle = `hsla(${p.hue},${p.sat}%,65%,${p.op})`;
+                pctx.fill();
+                p.y -= p.sp;
+                p.x += (Math.random() - 0.5) * 0.4;
+                if (p.y < -8) { p.y = pc.height + Math.random() * 60; p.x = Math.random() * pc.width; }
+            }
+        }
+
+        function triggerPassion() {
+            if (passionFired) return;
+            passionFired = true;
+
+            resizePassion();
+            initPassionParticles();
+            passionLoop();
+
+            /* scan-in sweep */
+            const scanin = document.getElementById('passion-scanin');
+            setTimeout(() => { scanin.classList.add('go'); }, 50);
+
+            const delay = (ms) => new Promise(r => setTimeout(r, ms));
+
+            (async () => {
+                await delay(200);
+                document.getElementById('ps-label').classList.add('in');
+                await delay(450);
+                document.getElementById('ps-num').classList.add('in');
+                document.getElementById('ps-unit').classList.add('in');
+                await delay(500);
+                document.getElementById('ps-sub').classList.add('in');
+                await delay(380);
+                const genres = [0,1,2,3,4];
+                for (const idx of genres) {
+                    document.getElementById(`pg-${idx}`).classList.add('in');
+                    document.getElementById(`pg-${idx}`).style.transitionDelay = `${idx * 110}ms`;
+                    await delay(110);
+                }
+                await delay(400);
+                document.getElementById('ps-xp-label').classList.add('in');
+                await delay(200);
+                document.getElementById('ps-bar').classList.add('in');
+                document.getElementById('ps-bar-max').classList.add('in');
+                await delay(1800);
+                document.getElementById('ps-sign').classList.add('in');
+            })();
+        }
+
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    triggerPassion();
+                    if (passionRAF === null) passionLoop();
+                } else {
+                    if (passionRAF !== null) { cancelAnimationFrame(passionRAF); passionRAF = null; }
+                }
+            });
+        }, { threshold: 0.1 });
+        obs.observe(passionSection);
+
+        window.addEventListener('resize', () => {
+            if (passionFired) resizePassion();
+        });
+
+    })();
+    </script>
+
+    <script src="../coding_V2/veille-flux.js" defer></script><!-- radar : fil d'actu jeu vidéo -->
+    <script>
+        // Frise « De joueur à créateur » : flèches qui font défiler d'environ une largeur de vue
+        (function () {
+            const track = document.getElementById('tl-track');
+            if (!track) return;
+            const prev = document.querySelector('.tl-prev'), next = document.querySelector('.tl-next');
+            const update = () => {
+                prev.disabled = track.scrollLeft < 8;
+                next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+            };
+            prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.8 }));
+            next.addEventListener('click', () => track.scrollBy({ left:  track.clientWidth * 0.8 }));
+            track.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
+    </script>
 </body>
 </html>

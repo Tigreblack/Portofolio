@@ -4,8 +4,29 @@
         <head>
             <meta charset ="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Lucas Dodé (Tigreblack) | Portfolio game design et level design</title>
+            <meta name="description" content="Portfolio de Lucas Dodé, alias Tigreblack : level design, game design et développement de jeux sur Unity, Fortnite et Roblox. Parcours, projets et contact.">
+            <link rel="canonical" href="https://tigreblack.github.io/Portofolio/">
+            <meta name="google-site-verification" content="oVF29Ny42WVRbL8y_s9PLZkSNssed71SYq4Cw6Kqtmc" />
+            
+            <!-- Aperçu quand le lien est partagé (Discord, LinkedIn...) -->
+            <meta property="og:type" content="website">
+            <meta property="og:url" content="https://tigreblack.github.io/Portofolio/">
+            <meta property="og:title" content="Lucas Dodé (Tigreblack) | Portfolio game design et level design">
+            <meta property="og:description" content="Portfolio de Lucas Dodé, alias Tigreblack : level design, game design et développement de jeux sur Unity, Fortnite et Roblox. Parcours, projets et contact.">
+            <meta property="og:image" content="https://tigreblack.github.io/Portofolio/og-image.jpg">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+            <meta property="og:locale" content="fr_FR">
+            <meta name="twitter:card" content="summary_large_image">
+            
+            <!-- Pour Google : relie le nom et le pseudo -->
+            <script type="application/ld+json">
+            {"@context":"https://schema.org","@type":"Person","name":"Lucas Dodé","alternateName":"Tigreblack","url":"https://tigreblack.github.io/Portofolio/","sameAs":["https://github.com/Tigreblack"],"knowsAbout":["Level design","Game design","Unity"]}
+            </script>
             <link rel="icon" type="image/svg+xml" href="./coding_V2/favicon.svg">
             <link rel="stylesheet" href="index.css">
+            <link rel="stylesheet" href="news.css">
             <script async src="https://ga.jspm.io/npm:es-module-shims@1.5.1/dist/es-module-shims.js" crossorigin="anonymous"></script>
             
             <script type="importmap">
@@ -136,7 +157,6 @@
             });      
             </script>
 
-            <title>DODE Lucas</title>
         </head>
         <body>
             <div id="toast" class="toast"></div>
@@ -151,7 +171,7 @@
                 <!-- Véhicule animé (avion / train) -->
                 <img class="lo-vehicle" id="lo-vehicle" src="" alt="">
                 <!-- Titre principal -->
-                <h1 class="lo-title" id="lo-title">DODE.html</h1>
+                <h1 class="lo-title" id="lo-title">DODÉ.html</h1>
                 <!-- Zone barre + pins -->
                 <div class="lo-bar-area">
                     <div class="lo-bar-track" id="lo-bar-track">
@@ -173,11 +193,10 @@
                         <!-- Barre principale (desktop ET mobile) -->
                         <div class="header-top-bar" style="display:contents">
                             <!-- Sur desktop : affichage normal inline -->
-                            <header id="desktop-title"><span class="pseudoname">DODE Lucas</span></header>
+                            <header id="desktop-title"><span class="pseudoname">DODÉ Lucas</span></header>
                             <span class="inline-info" id="desktop-contacts">
                                 <ul>
                                     <li><a href="mailto:lucas.dode26@gmail.com">lucas.dode26@gmail.com</a></li>
-                                    <li><a>07 83 98 57 85</a></li>
                                     <li><a href="./coding_V2/CV.pdf">CV</a></li>
                                 </ul>
                             </span>
@@ -185,7 +204,7 @@
 
                         <!-- Barre mobile uniquement (cachée sur desktop via JS) -->
                         <div class="header-top-bar" id="mobile-header-bar" style="display:none; width:100%;">
-                            <span class="pseudoname">DODE Lucas</span>
+                            <span class="pseudoname">DODÉ Lucas</span>
                             <button class="header-contacts-toggle" id="contacts-toggle" aria-label="Contacts" onclick="contactsToggle()">
                                 CONTACT <span class="toggle-arrow">▼</span>
                             </button>
@@ -194,7 +213,6 @@
                             <span class="inline-info">
                                 <ul>
                                     <li><a href="mailto:lucas.dode26@gmail.com">lucas.dode26@gmail.com</a></li>
-                                    <li><a href="tel:0783985785">07 83 98 57 85</a></li>
                                     <li><a href="./coding_V2/CV.pdf">CV</a></li>
                                 </ul>
                             </span>
@@ -204,11 +222,7 @@
 
                     <!-- Les tuiles (desktop) -->
                     <div class="menu-container">
-                        <a href="STAGE_CV.html" class="tile tile1" data-bg="0x0f172a" data-star="0x38bdf8"
-                           data-loading-bg="https://th.bing.com/th/id/R.15f3f8c5dacdd097a5d466715051eec1?rik=48qKHLTBuhfvrw&pid=ImgRaw&r=0"
-                           data-loading-title="DODE.html"
-                           data-loading-bar="#38bdf8" data-loading-bar-bg="#0a1929"
-                           data-loading-speed="30">
+                        <a href="STAGE_CV.html" class="tile tile1" data-bg="0x0f172a" data-star="0x38bdf8" data-direct="true">
                             <div class="tile-pixels"></div>
                             <div class="tile-num">01 / 04</div>
                             <div class="tile-label">Roadmap</div>
@@ -216,7 +230,7 @@
                         </a>
                         <a href="./coding_V2/index.html" class="tile tile2" data-bg="0x1e1b4b" data-star="0xa78bfa"
                            data-loading-bg="https://img.freepik.com/premium-vector/pixel-art-starry-sky-during-sunset-moon-with-clouds-stars-vector-illustrations-eps10-bylayer_148553-721.jpg"
-                           data-loading-title="DODE.html"
+                           data-loading-title="DODÉ.html"
                            data-loading-bar="#d51cbf" data-loading-bar-bg="#2d0c28"
                            data-loading-speed="30">
                             <div class="tile-pixels"></div>
@@ -230,11 +244,16 @@
                             <div class="tile-label">Gameverse</div>
                             <div class="tile-enter blink">▶ ENTRER</div>
                         </a>
-                        <a href="#" class="tile tile4 construction" data-bg="0x000000" data-star="0xffffff">
+                        <a href="./Projet_perso/index.html" class="tile tile4" data-bg="0x0a0a0a" data-star="0xffffff"
+                           data-loading-bg="https://wallpapercave.com/wp/wp6272599.jpg"
+                           data-loading-title="DODÉ.html"
+                           data-loading-bar="#ffffff" data-loading-bar-bg="#111111"
+                           data-loading-speed="30">
                             <div class="tile-pixels"></div>
+                            <span class="news-badge news-badge--corner">NEW</span>
                             <div class="tile-num">04 / 04</div>
                             <div class="tile-label">Projet<br>personnel</div>
-                            <div class="tile-badge">EN CONSTRUCTION</div>
+                            <div class="tile-enter blink">▶ ENTRER</div>
                         </a>
                     </div>
 
@@ -244,12 +263,8 @@
                         <div class="carousel-track-outer">
                             <div class="carousel-track" id="carousel-track">
 
-                                <a href="STAGE_CV.html" class="carousel-slide active" data-bg="0x0f172a" data-star="0x38bdf8"
-                                   data-loading-bg="https://th.bing.com/th/id/R.15f3f8c5dacdd097a5d466715051eec1?rik=48qKHLTBuhfvrw&pid=ImgRaw&r=0"
-                                   data-loading-title="DODE.html"
-                                   data-loading-bar="#38bdf8" data-loading-bar-bg="#0a1929"
-                                   data-loading-speed="30">
-                                    <div class="slide-bg" style="background-image:url('https://th.bing.com/th/id/R.15f3f8c5dacdd097a5d466715051eec1?rik=48qKHLTBuhfvrw&pid=ImgRaw&r=0')"></div>
+                                <a href="STAGE_CV.html" class="carousel-slide active" data-bg="0x0f172a" data-star="0x38bdf8" data-direct="true">
+                                    <div class="slide-bg" style="background-image:url('./roadmap-bg.webp')"></div>
                                     <div class="slide-overlay"></div>
                                     <div class="slide-pixels"></div>
                                     <div class="slide-content">
@@ -261,7 +276,7 @@
 
                                 <a href="./coding_V2/index.html" class="carousel-slide" data-bg="0x1e1b4b" data-star="0xa78bfa"
                                    data-loading-bg="https://img.freepik.com/premium-vector/pixel-art-starry-sky-during-sunset-moon-with-clouds-stars-vector-illustrations-eps10-bylayer_148553-721.jpg"
-                                   data-loading-title="DODE.html"
+                                   data-loading-title="DODÉ.html"
                                    data-loading-bar="#d51cbf" data-loading-bar-bg="#2d0c28"
                                    data-loading-speed="30">
                                     <div class="slide-bg" style="background-image:url('keyboard.jpg')"></div>
@@ -285,14 +300,19 @@
                                     </div>
                                 </a>
 
-                                <a href="#" class="carousel-slide construction" data-bg="0x000000" data-star="0xffffff">
+                                <a href="./Projet_perso/index.html" class="carousel-slide" data-bg="0x0a0a0a" data-star="0xffffff"
+                                   data-loading-bg="https://wallpapercave.com/wp/wp6272599.jpg"
+                                   data-loading-title="DODÉ.html"
+                                   data-loading-bar="#ffffff" data-loading-bar-bg="#111111"
+                                   data-loading-speed="30">
                                     <div class="slide-bg" style="background-image:url('https://wallpapercave.com/wp/wp6272599.jpg')"></div>
                                     <div class="slide-overlay"></div>
                                     <div class="slide-pixels"></div>
+                                    <span class="news-badge news-badge--corner">NEW</span>
                                     <div class="slide-content">
                                         <div class="slide-num">04 / 04</div>
                                         <div class="slide-title">Projet<br>personnel</div>
-                                        <div class="slide-badge">EN CONSTRUCTION</div>
+                                        <div class="slide-enter">▶ ENTRER</div>
                                     </div>
                                 </a>
 
@@ -339,7 +359,20 @@
                     setTimeout(() => toast.classList.remove('show'), duration);
                 }
 
+                /* Loading en cours : annulé dès qu'on quitte la page, pour que la flèche retour
+                   ramène sur le menu et jamais sur l'écran de chargement. */
+                let loadingTimer = null;
+                function resetLoading() {
+                    clearInterval(loadingTimer);
+                    loadingTimer = null;
+                    document.getElementById('loading-overlay').style.display = 'none';
+                    document.getElementById('lo-bar-fill').style.width = '0%';
+                }
+                window.addEventListener('pagehide', resetLoading);
+                window.addEventListener('pageshow', (e) => { if (e.persisted) resetLoading(); });
+
                 function triggerLoading(destination, el) {
+                    if (loadingTimer) return;
                     const d = el ? el.dataset : {};
 
                     // Éléments overlay
@@ -365,7 +398,7 @@
                     }
 
                     // Titre
-                    titleEl.textContent = d.loadingTitle || 'DODE.html';
+                    titleEl.textContent = d.loadingTitle || 'DODÉ.html';
 
                     // Mode vehicle (avion / train)
                     const hasVehicle = !!d.loadingVehicle;
@@ -395,16 +428,17 @@
 
                     overlay.style.display = 'flex';
 
-                    let width = 0;
-                    const speed = parseInt(d.loadingSpeed || '30');
-                    const interval = setInterval(() => {
-                        width++;
+                    // Avancement calculé sur l'heure réelle : continue même si l'onglet est en arrière-plan
+                    const duration = parseInt(d.loadingSpeed || '30') * 100;
+                    const start = Date.now();
+                    loadingTimer = setInterval(() => {
+                        const width = Math.min(100, (Date.now() - start) / duration * 100);
                         fill.style.width = width + '%';
                         if (width >= 100) {
-                            clearInterval(interval);
+                            clearInterval(loadingTimer);
                             window.location.href = destination;
                         }
-                    }, speed);
+                    }, 30);
                 }
 
                 document.addEventListener('DOMContentLoaded', () => {

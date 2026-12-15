@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Roboto:wght@400;700&display=swap');
-@import url('https://fonts.cdnfonts.com/css/public-pixel');
+@import url('../../pixel-font.css');
 
 :root {
     --primary-color: #372b58;

@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../coding_V2/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+    <title>Projets perso — DODÉ Lucas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%; min-height: 100%;
+            font-family: 'Press Start 2P', monospace;
+            color: #fff;
+            background: #07070d;
+            overflow-x: hidden;
+        }
+
+        /* scanlines */
+        body::after {
+            content: '';
+            position: fixed; inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.055) 3px, rgba(0,0,0,0.055) 4px);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ══ BACKGROUND CANVAS ══ */
+        #bg-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #bg-aura {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+
+        /* ══ BACK BTN ══ */
+        .pp-back {
+            position: fixed;
+            top: 16px; left: 20px;
+            z-index: 50;
+            font-size: 8px;
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: color 0.2s;
+            font-family: 'Press Start 2P', monospace;
+        }
+        .pp-back:hover { color: #fff; }
+
+        /* ══ CATALOG — carousel ══ */
+        #view-catalog {
+            position: relative; z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(20px, 3vh, 36px);
+            transition: opacity 0.35s ease;
+        }
+        #view-catalog.dimmed { opacity: 0; pointer-events: none; }
+
+        /* ── single card ── */
+        .carousel-card {
+            position: relative;
+            width: min(72vw, 950px);
+            aspect-ratio: 16/9;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.7);
+            opacity: 1;
+            transition: opacity 0.22s ease;
+            background: #0a0a0a;
+        }
+        .carousel-card.fading { opacity: 0; }
+
+        .card-bg {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            filter: brightness(0.75) saturate(1.1);
+            transition: filter 0.3s ease;
+        }
+        /* Calque HTML optionnel (cardArt) : ex. le titre néon de WinScrabble */
+        .card-art { position: absolute; inset: 0; pointer-events: none; }
+        .card-art:empty { display: none; }
+        .ws-card {
+            position: absolute; inset: 0; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(74,222,128,0.16) 0%, transparent 55%),
+                radial-gradient(ellipse at 8% 60%, rgba(168,85,247,0.16) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 110%, rgba(168,85,247,0.2) 0%, transparent 55%),
+                #030a05;
+        }
+        .ws-card-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(74,222,128,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(74,222,128,0.08) 1px, transparent 1px);
+            background-size: 34px 34px;
+            transform: perspective(420px) rotateX(42deg) scaleY(2.2);
+            transform-origin: center 85%;
+            animation: ws-card-drift 6s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes ws-card-drift { to { background-position: 0 34px; } }
+        .ws-card-scan {
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.14) 3px, rgba(0,0,0,0.14) 4px);
+        }
+        .ws-card-in { position: relative; text-align: center; padding: 0 4%; }
+        .ws-card-eyebrow {
+            font: 14px 'VT323', monospace;
+            color: rgba(74,222,128,0.55);
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+        .ws-card-title {
+            font: clamp(18px, 4.6vw, 38px)/1.15 'Press Start 2P', monospace;
+            letter-spacing: 2px;
+            color: #4ade80;
+            text-shadow: 0 0 10px rgba(74,222,128,1), 0 0 26px rgba(74,222,128,0.6), 3px 3px 0 rgba(0,50,15,0.85);
+            animation: ws-card-pulse 3.5s ease-in-out infinite;
+        }
+        .ws-card-title span {
+            color: #a855f7;
+            text-shadow: 0 0 10px rgba(168,85,247,1), 0 0 26px rgba(168,85,247,0.6), 3px 3px 0 rgba(40,0,80,0.85);
+        }
+        @keyframes ws-card-pulse { 50% { filter: brightness(1.2); } }
+        .ws-card-sub {
+            margin-top: 14px;
+            font: 13px 'VT323', monospace;
+            color: rgba(226,232,240,0.6);
+            letter-spacing: 1.5px;
+        }
+        @media (prefers-reduced-motion: reduce) { .ws-card-grid, .ws-card-title { animation: none; } }
+
+        .card-canvas {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: 0.75;
+        }
+        .card-gradient {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.25) 55%, transparent 100%);
+        }
+        .card-accent {
+            position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%;
+        }
+        .card-content {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: clamp(16px, 3vw, 32px);
+        }
+        .card-tag {
+            font-family: 'VT323', monospace;
+            font-size: clamp(14px, 1.8vw, 20px);
+            color: rgba(255,255,255,0.5); letter-spacing: 2px; margin-bottom: 6px;
+        }
+        .card-title {
+            font-size: clamp(14px, 2.2vw, 26px);
+            letter-spacing: 4px; color: #fff;
+            text-shadow: 0 2px 14px rgba(0,0,0,0.9);
+            margin-bottom: 10px;
+        }
+        .card-enter {
+            font-family: 'VT323', monospace;
+            font-size: clamp(16px, 2vw, 22px);
+            color: rgba(255,255,255,0.65); letter-spacing: 3px;
+        }
+
+        /* ── scrubber indicator ── */
+        .carousel-scrubber {
+            position: relative;
+            width: min(72vw, 950px);
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 1px;
+        }
+        .scrubber-dot {
+            position: absolute;
+            top: 50%; transform: translate(-50%, -50%);
+            width: 8px; height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(255,255,255,0.6);
+        }
+        .scrubber-track {
+            position: absolute; top: 0; left: 0; height: 100%;
+            background: rgba(255,255,255,0.4);
+            border-radius: 1px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ── nav hints ── */
+        .carousel-hint {
+            font-family: 'VT323', monospace;
+            font-size: 13px; letter-spacing: 2px;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* ── flèches : de chaque côté de la carte sur PC, sous la carte sur téléphone ── */
+        .carousel-nav { display: flex; align-items: center; justify-content: center; gap: 22px; }
+        .carousel-count {
+            font-family: 'VT323', monospace;
+            font-size: 20px; letter-spacing: 3px;
+            color: rgba(255,255,255,0.7);
+            min-width: 70px; text-align: center;
+        }
+        .carousel-arrow {
+            width: 52px; height: 52px; padding: 0;
+            display: grid; place-items: center;
+            background: rgba(5,5,15,0.65);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            color: #fff; cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.2s, border-color 0.2s, transform 0.1s;
+        }
+        .carousel-arrow svg { width: 20px; height: 20px; fill: currentColor; shape-rendering: crispEdges; }
+        .carousel-arrow:active { transform: scale(0.92); }
+        .carousel-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (hover: hover) {
+            .carousel-arrow:hover { background: rgba(255,255,255,0.16); border-color: #fff; }
+        }
+        @media (min-width: 701px) {
+            .carousel-arrow { position: absolute; top: calc(50% - 66px); }
+            .carousel-arrow--prev { left:  calc(50% - min(36vw, 475px) - 74px); }
+            .carousel-arrow--next { right: calc(50% - min(36vw, 475px) - 74px); }
+        }
+        @media (max-width: 700px) {
+            .carousel-card, .carousel-scrubber { width: 86vw; }
+            .carousel-hint { display: none; }
+        }
+        .carousel-card { touch-action: pan-y; }
+
+        /* ══ PROJECT VIEW ══ */
+        #view-project {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        #view-project.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .pv-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: clamp(14px, 2.5vh, 22px) clamp(20px, 4vw, 56px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+            flex-shrink: 0;
+        }
+
+        .pv-back {
+            font-size: clamp(7px, 1vw, 9px);
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 2px;
+            cursor: pointer;
+            background: none; border: none;
+            font-family: 'Press Start 2P', monospace;
+            transition: color 0.2s;
+        }
+        .pv-back:hover { color: #fff; }
+
+        .pv-title {
+            font-size: clamp(10px, 1.6vw, 14px);
+            letter-spacing: 4px;
+        }
+
+        .pv-scroll {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        /* Hero banner projet */
+        .pv-hero {
+            width: 100%;
+            aspect-ratio: 21/7;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .pv-hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.9) 100%);
+        }
+
+        .pv-body {
+            padding: clamp(24px, 4vh, 48px) clamp(20px, 6vw, 80px);
+            max-width: 1100px;
+        }
+
+        .pv-tags {
+            display: flex; gap: 10px; flex-wrap: wrap;
+            margin-bottom: clamp(16px, 2.5vh, 28px);
+        }
+        .pv-tag {
+            font-family: 'VT323', monospace;
+            font-size: clamp(14px, 1.6vw, 18px);
+            padding: 3px 10px;
+            border: 1px solid rgba(255,255,255,0.18);
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 1px;
+        }
+
+        .pv-desc {
+            font-family: 'VT323', monospace;
+            font-size: clamp(15px, 1.9vw, 20px);
+            line-height: 1.65;
+            color: rgba(255,255,255,0.75);
+            max-width: 680px;
+            margin-bottom: clamp(20px, 3vh, 36px);
+        }
+
+        .pv-links {
+            display: flex; gap: 12px; flex-wrap: wrap;
+            margin-bottom: clamp(28px, 4vh, 48px);
+        }
+        .pv-link {
+            font-size: clamp(7px, 1vw, 9px);
+            color: #fff; text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 18px; letter-spacing: 2px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .pv-link:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.7);
+        }
+
+        /* Box « à voir » (champ feature) : un projet lié, mis en avant */
+        .pv-feature {
+            display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 18px; align-items: center;
+            margin-bottom: clamp(28px, 4vh, 48px);
+            padding: 14px;
+            max-width: 720px;
+            color: #fff; text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-left: 3px solid var(--feat, #4fc3f7);
+            background: rgba(255,255,255,0.04);
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+        .pv-feature:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); transform: translateY(-2px); }
+        .pv-feature img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+        .pv-feature-kicker { font-size: clamp(6px, 0.9vw, 8px); letter-spacing: 2px; color: var(--feat, #4fc3f7); }
+        .pv-feature h3 { margin: 10px 0 8px; font-size: clamp(11px, 1.6vw, 15px); letter-spacing: 2px; }
+        .pv-feature p { font-family: 'VT323', monospace; font-size: clamp(16px, 2vw, 19px); line-height: 1.25; color: rgba(255,255,255,0.75); }
+        .pv-feature-go { display: inline-block; margin-top: 10px; font-size: clamp(6px, 0.9vw, 8px); letter-spacing: 2px; }
+        @media (max-width: 560px) { .pv-feature { grid-template-columns: 1fr; } }
+
+        .pv-media {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(clamp(160px, 22vw, 300px), 1fr));
+            gap: 10px;
+        }
+        .pv-media img, .pv-media video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.08);
+            display: block;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 700px) {
+            .pv-hero { aspect-ratio: 16/9; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div id="bg-aura"></div>
+
+<!-- ══ BACK ══ -->
+<a href="../index.html" class="pp-back">◀</a>
+
+<!-- ══ CATALOG VIEW ══ -->
+<div id="view-catalog">
+    <div class="carousel-card" id="carousel-card">
+        <div class="card-bg"    id="c-bg"></div>
+        <div class="card-art" id="c-art"></div>
+        <canvas class="card-canvas" id="c-canvas"></canvas>
+        <div class="card-gradient"></div>
+        <div class="card-accent" id="c-accent"></div>
+        <div class="card-content">
+            <div class="card-tag"   id="c-tag"></div>
+            <div class="card-title" id="c-title"></div>
+            <div class="card-enter">▶ ENTRER</div>
+        </div>
+    </div>
+    <div class="carousel-scrubber" id="scrubber">
+        <div class="scrubber-track" id="s-track"></div>
+        <div class="scrubber-dot"   id="s-dot"></div>
+    </div>
+    <div class="carousel-nav">
+        <button class="carousel-arrow carousel-arrow--prev" id="c-prev" type="button" aria-label="Projet précédent">
+            <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M5 0h2v8H5V7H4V6H3V5H2V3h1V2h1V1h1z"/></svg>
+        </button>
+        <span class="carousel-count" id="c-count"></span>
+        <button class="carousel-arrow carousel-arrow--next" id="c-next" type="button" aria-label="Projet suivant">
+            <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0H1v8h2V7h1V6h1V5h1V3H5V2H4V1H3z"/></svg>
+        </button>
+    </div>
+    <div class="carousel-hint">↕ SCROLL</div>
+</div>
+
+<!-- ══ PROJECT VIEW ══ -->
+<div id="view-project">
+    <div class="pv-header">
+        <button class="pv-back" id="pv-back">◀ PROJETS</button>
+        <span class="pv-title" id="pv-title"></span>
+    </div>
+    <div class="pv-scroll">
+        <div class="pv-hero" id="pv-hero">
+            <div class="pv-hero-overlay"></div>
+        </div>
+        <div class="pv-body" id="pv-body"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    /* ══════════════════════════════════════
+       PROJETS — modifie ici pour ajouter/changer
+
+       bg        : image de fond de la card (URL ou chemin local)
+       bgColor   : couleur CSS si pas d'image
+       aura      : gradient CSS pour le fond de page au hover
+       accentBar : couleur de la barre verticale gauche
+       heroBg    : image du banner en haut de la vue projet (peut être la même que bg)
+       cardArt   : (optionnel) HTML posé sur la card, à la place d'une image (ex. le titre néon de WinScrabble)
+       feature   : (optionnel) box mise en avant dans la fiche : { kicker, title, text, img, href, label, color }
+       page      : (gros projets) page dédiée : le clic sur la card y mène directement
+       ══════════════════════════════════════ */
+    const PROJECTS = [
+        {
+            id: 'tomotomo',
+            title: 'TOMOTOMO',
+            tag: 'Game Dev · Gamagora',
+            page: '../Gaming/tomotomo.html',
+            bg: '../Gaming/tomo_1.jpg',
+            bgColor: '#04040f',
+            bgSize: 'cover',
+            bgPos: 'center',
+            aura: 'radial-gradient(ellipse at 50% 80%, rgba(255,45,120,0.22) 0%, rgba(0,245,255,0.1) 50%, transparent 80%)',
+            accentBar: '#ff2d78',
+            heroBg: '../Gaming/tomo_1.jpg',
+            heroBgColor: '#04040f',
+            desc: "Jeu de plateforme 3D dans un monde semi-ouvert, avec une esthétique japonaise des années 2000. Projet d'équipe Gamagora.",
+            tags: ['3D Platformer', 'Gamagora', 'Équipe'],
+            links: [{ label: '▶ VOIR LE PROJET', href: '../Gaming/tomotomo.html' }],
+            media: [],
+        },
+        {
+            id: 'lyon',
+            title: 'LYON',
+            tag: 'Game Design · Level Design · Gamagora',
+            page: '../Lyon/index.html',
+            bg: '../Lyon/lyon-night.webp',
+            bgColor: '#07070f',
+            bgSize: 'cover',
+            bgPos: 'center',
+            aura: 'radial-gradient(ellipse at 50% 70%, rgba(245,200,122,0.2) 0%, rgba(255,130,20,0.1) 50%, transparent 80%)',
+            accentBar: '#f5c87a',
+            heroBg: '../Lyon/lyon-night.webp',
+            heroBgColor: '#07070f',
+            desc: "Mes projets à Gamagora : Influence Games, L'Ascension, Aftermath Crew, Rain Bourg, San Antonio, l'infiltration d'un aéroport et The Clumsy Waiter.",
+            tags: ['Gamagora', 'Game Design', 'Level Design', 'Unreal Engine 5', 'Unity'],
+            links: [{ label: '▶ VOIR LES PROJETS', href: '../Lyon/index.html' }],
+            media: [],
+        },
+        {
+            id: 'babbles',
+            title: 'BABBLES',
+            tag: 'Level Design · Unity',
+            page: 'Babbles/index.html',
+            bg: 'Babbles/bumper.jpg',
+            bgColor: '#04141c',
+            bgSize: 'cover',
+            bgPos: 'center 60%',
+            aura: 'radial-gradient(ellipse at 50% 70%, rgba(94,234,212,0.2) 0%, rgba(20,184,166,0.12) 50%, transparent 80%)',
+            accentBar: '#5eead4',
+            heroBg: 'Babbles/bumper.jpg',
+            heroBgColor: '#04141c',
+            desc: "La Map 1, « le festival » : un niveau fait moitié-moitié avec Ethan pendant un TP de level design, à partir du jeu Babbles de Star Fish Studio.",
+            tags: ['Level Design', 'Unity', '3D'],
+            links: [{ label: '▶ VOIR LE PROJET', href: 'Babbles/index.html' }],
+            media: [],
+        },
+        {
+            id: 'fortnite',
+            title: 'FORTNITE',
+            tag: 'Maps · Créatif 1.0',
+            page: 'Fortnite/index.html',
+            bg: 'Fortnite/monaco-rp/vue-skyline.webp',
+            bgColor: '#0a0a2a',
+            bgSize: 'cover',
+            bgPos: 'center',
+            aura: 'radial-gradient(ellipse at 50% 40%, rgba(100,60,255,0.25) 0%, rgba(20,0,80,0.2) 55%, transparent 80%)',
+            accentBar: '#7c3aed',
+            heroBg: 'Fortnite/monaco-rp/vue-skyline.webp',
+            heroBgColor: '#0a0a2a',
+            desc: "Création de maps et d'expériences sur Fortnite Creative. Level design, mécaniques de jeu, scénarisation d'espaces.",
+            tags: ['Fortnite Creative', 'Level Design', 'Game Design'],
+            links: [],
+            media: [],
+        },
+        {
+            id: 'roblox',
+            title: 'ROBLOX',
+            tag: 'Level Design · Game Dev · Lua',
+            page: 'Roblox/index.html',
+            bg: 'Roblox/water-park-world/plage.webp',
+            bgColor: '#1a0000',
+            bgSize: 'cover',
+            bgPos: 'center',
+            aura: 'radial-gradient(ellipse at 30% 50%, rgba(220,50,50,0.22) 0%, rgba(80,0,0,0.18) 55%, transparent 80%)',
+            accentBar: '#ff3e3e',
+            heroBg: 'Roblox/water-park-world/plage.webp',
+            heroBgColor: '#1a0000',
+            desc: "Mes premiers pas dans le game dev. J'ai tenté de recoder la physique de Sonic en Lua sur Roblox Studio — approximatif, mais c'est là que tout a commencé. Plusieurs jeux créés, apprentissage du scripting et de la logique de jeu.",
+            tags: ['Lua', 'Roblox Studio', 'Game Design', 'Level Design'],
+            links: [],
+            media: [],
+        },
+        {
+            id: 'gourmetise',
+            title: 'GOURMETISE',
+            tag: 'Appli mobile + web · Scrum',
+            page: 'Gourmetise/index.html',
+            bg: 'Gourmetise/boulangerie.jpg',
+            bgColor: '#1a1000',
+            bgSize: 'cover',
+            bgPos: 'center',
+            aura: 'radial-gradient(ellipse at 70% 40%, rgba(245,166,35,0.2) 0%, rgba(100,55,0,0.15) 55%, transparent 80%)',
+            accentBar: '#f5a623',
+            heroBg: 'Gourmetise/boulangerie.jpg',
+            heroBgColor: '#1a1000',
+            desc: "Le concours de la meilleure boulangerie de France, en méthode Agile / Scrum (débuté en octobre 2024). Une application mobile permet aux juges d'évaluer les boulangeries depuis leur téléphone (5 évaluations minimum), et à l'issue des votes les 3 meilleures sont désignées. L'appli web sert à s'inscrire comme participant (boulangers immatriculés au RNE, SIREN/SIRET obligatoire) et à suivre le classement. Côté sécurité : token CSRF sur l'appli web en Vue.js, logs et permissions utilisateurs sur la BDD, contrôle de cohérence des données.",
+            tags: ['Vue.js', 'Vuetify', 'PHP', 'MySQL', 'Kotlin', 'Android Studio', 'SQLite', 'Figma', 'Trello'],
+            links: [{ label: '▶ VOIR LE PROJET', href: 'Gourmetise/index.html' }],
+            media: ['Gourmetise/image_1.JPG', 'Gourmetise/image_2.JPG', 'Gourmetise/Image_3.JPG', 'Gourmetise/Image_6.JPG'],
+        },
+        {
+            id: 'scrable',
+            title: 'WINSCRABBLE',
+            tag: 'Windows Forms · C#',
+            page: 'Gourmetise/Scrable.html',
+            bg: '',
+            bgColor: '#030a05',
+            cardArt: '<div class="ws-card"><div class="ws-card-grid"></div><div class="ws-card-scan"></div><div class="ws-card-in"><div class="ws-card-eyebrow">▸ PROJET BTS SIO · C# · FÉVRIER 2024</div><div class="ws-card-title">WIN<span>SCRABBLE</span></div><div class="ws-card-sub">Reproduction du Scrabble en application Windows Forms</div></div></div>',
+            bgSize: '100% auto',
+            bgPos: 'center 20%',
+            accentBar: '#7ed321',
+            heroBg: 'Gourmetise/winscrabble-banner.png',
+            heroBgColor: '#0b1410',
+            desc: "WinScrabble : la reproduction du Scrabble en application Windows Forms, en C#. Projet BTS SIO, février 2024.",
+            tags: ['C#', 'Windows Forms', 'BTS SIO'],
+            links: [{ label: '▶ JOUER', href: 'Gourmetise/Scrable.html' }],
+            media: [],
+        },
+        {
+            id: 'unity',
+            title: 'UNITY',
+            tag: 'Game Dev · C#',
+            page: 'Unity/index.html',
+            bg: 'https://cdn.sanity.io/images/fuvbjjlp/production/9a58ef0b0a39424aaf70dd4c30539b477ae54697-1200x630.png',
+            bgColor: '#080c14',
+            bgSize: 'cover',
+            bgPos: 'center',
+            accentBar: '#4fc3f7',
+            heroBg: 'https://cdn.sanity.io/images/fuvbjjlp/production/9a58ef0b0a39424aaf70dd4c30539b477ae54697-1200x630.png',
+            heroBgColor: '#080c14',
+            desc: "Développement de projets 3D et 2D avec Unity. Scripting C#, physique de jeu, systèmes de particules et premiers prototypes jouables.",
+            tags: ['Unity', 'C#', 'Game Design', '3D'],
+            links: [],
+            media: [],
+        },
+    ];
+
+    /* ══ REFS ══ */
+    const bgAura    = document.getElementById('bg-aura');
+    const bgCanvas  = document.getElementById('bg-canvas');
+    const bgCtx     = bgCanvas.getContext('2d');
+
+    /* ══ TOMOTOMO : ville néon de Yōhōbakoto (fond de page + card) ══ */
+    const TOMO_NEON = ['255,45,120', '0,245,255', '245,196,0', '168,85,247'];
+    const tomoRnd = n => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+
+    // une rangée de buildings avec fenêtres qui clignotent (near = premier plan)
+    function tomoCity(ctx, w, h, t, near) {
+        const unit = near ? 70 : 45, ws = near ? 6 : 4, gap = near ? 10 : 8;
+        let x = -10, i = 0;
+        while (x < w) {
+            const seed = (near ? 1000 : 0) + i;
+            const bw = unit * (0.8 + tomoRnd(seed) * 1.2);
+            const bh = h * (near ? 0.16 + tomoRnd(seed + 0.5) * 0.3 : 0.3 + tomoRnd(seed + 0.5) * 0.35);
+            const by = h - bh;
+            ctx.fillStyle = near ? '#05040f' : '#0d0a26';
+            ctx.fillRect(x, by, bw - 4, bh);
+            for (let wy = by + 10; wy < h - 6; wy += gap * 1.4) {
+                for (let wx = x + 6; wx < x + bw - 10; wx += gap) {
+                    const s = seed * 7.3 + (wx - x) * 0.13 + (wy - by) * 0.71;
+                    if (tomoRnd(s) < 0.6) continue;
+                    const flick = 0.5 + 0.5 * Math.sin(t * 0.0015 * (0.3 + tomoRnd(s + 1)) + s);
+                    const a = (near ? 0.45 : 0.25) * (0.3 + flick * 0.7);
+                    ctx.fillStyle = `rgba(${TOMO_NEON[Math.floor(tomoRnd(s + 2) * 4)]},${a})`;
+                    ctx.fillRect(wx, wy, ws, ws * 1.3);
+                }
+            }
+            // enseigne verticale au néon
+            if (near && tomoRnd(seed + 3) > 0.6) {
+                const col = TOMO_NEON[Math.floor(tomoRnd(seed + 4) * 4)];
+                const pulse = 0.55 + 0.3 * Math.sin(t * 0.003 + seed);
+                const sx = x + bw * 0.35, sh = Math.min(bh * 0.45, 140);
+                ctx.fillStyle = `rgba(${col},${pulse * 0.15})`;
+                ctx.fillRect(sx - 8, by + 14, 22, sh + 12);
+                ctx.fillStyle = `rgba(${col},${pulse})`;
+                ctx.fillRect(sx, by + 20, 6, sh);
+            }
+            x += bw; i++;
+        }
+    }
+
+    // pixels qui montent + bande glitch RGB de temps en temps
+    function tomoPixels(ctx, w, h, t, count) {
+        for (let i = 0; i < count; i++) {
+            const seed = i * 97.1;
+            const px = (seed * 7.7) % w + Math.sin(t * 0.0005 + i) * 8;
+            const py = h - ((t * 0.001 * (12 + (i % 9) * 4) + seed * 3) % (h + 20));
+            const s = 2 + (i % 3);
+            const a = 0.25 + Math.sin(t * 0.002 + i) * 0.15;
+            ctx.fillStyle = `rgba(${TOMO_NEON[i % 4]},${a})`;
+            ctx.fillRect(px, py, s, s);
+        }
+        if (Math.sin(t * 0.0013) > 0.985) {
+            const gy = tomoRnd(Math.floor(t / 90)) * h;
+            const gh = 6 + tomoRnd(Math.floor(t / 90) + 1) * 18;
+            ctx.fillStyle = 'rgba(255,45,120,0.14)'; ctx.fillRect(6, gy, w, gh);
+            ctx.fillStyle = 'rgba(0,245,255,0.14)';  ctx.fillRect(-6, gy + gh * 0.4, w, gh);
+        }
+    }
+
+    /* ══ BABBLES : bulles qui remontent (fond de page + card) ══ */
+    function babblesBubbles(ctx, w, h, t, count) {
+        for (let i = 0; i < count; i++) {
+            const seed = i * 113.7;
+            const r  = 3 + (i % 6) * 2.5;
+            const bx = (seed * 5.3) % w + Math.sin(t * 0.0008 + i) * 14;
+            const by = h + r - ((t * 0.001 * (18 + (i % 8) * 6) + seed * 2.1) % (h + r * 2));
+            const a  = 0.18 + (i % 4) * 0.07;
+            ctx.strokeStyle = `rgba(170,245,235,${a})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = `rgba(255,255,255,${a})`;
+            ctx.beginPath(); ctx.arc(bx - r * 0.35, by - r * 0.35, r * 0.18, 0, Math.PI * 2); ctx.fill();
+        }
+    }
+
+    /* ══ BACKGROUND FULL-PAGE ANIMATIONS ══ */
+    const BG_FX = {
+        babbles(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            const base = ctx.createLinearGradient(0, 0, 0, h);
+            base.addColorStop(0, '#07384a'); base.addColorStop(0.5, '#04202c'); base.addColorStop(1, '#020c12');
+            ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+            babblesBubbles(ctx, w, h, t, 45);
+        },
+
+        tomotomo(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            const base = ctx.createLinearGradient(0, 0, 0, h);
+            base.addColorStop(0, '#0b0420'); base.addColorStop(0.6, '#060414'); base.addColorStop(1, '#020208');
+            ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+            const haze = ctx.createRadialGradient(w * 0.5, h, 0, w * 0.5, h, w * 0.7);
+            haze.addColorStop(0, 'rgba(255,45,120,0.18)'); haze.addColorStop(0.5, 'rgba(168,85,247,0.08)'); haze.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = haze; ctx.fillRect(0, 0, w, h);
+            tomoCity(ctx, w, h, t, false);
+            tomoCity(ctx, w, h, t, true);
+            tomoPixels(ctx, w, h, t, 45);
+        },
+
+        fortnite(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            const cx = w * 0.5, cy = h * 0.48;
+
+            // deep space base
+            const base = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h));
+            base.addColorStop(0, 'rgba(30, 5, 60, 1)');
+            base.addColorStop(0.5, 'rgba(10, 2, 30, 1)');
+            base.addColorStop(1, 'rgba(2, 0, 10, 1)');
+            ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+
+            // storm rings – big, slow
+            for (let i = 6; i > 0; i--) {
+                const r = Math.max(5, Math.min(w, h) * 0.12 * i + Math.sin(t * 0.0002 + i) * 20);
+                const rot = t * 0.00018 * (i % 2 === 0 ? 1 : -1);
+                const alpha = 0.08 + (6 - i) * 0.012;
+                // ring glow
+                const grd = ctx.createRadialGradient(cx, cy, Math.max(0, r * 0.6), cx, cy, r);
+                grd.addColorStop(0, `rgba(100,30,220,0)`);
+                grd.addColorStop(0.65, `rgba(90,20,180,${alpha})`);
+                grd.addColorStop(1, `rgba(50,0,120,0)`);
+                ctx.fillStyle = grd;
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+                // arc streak
+                ctx.save();
+                ctx.translate(cx, cy); ctx.rotate(rot);
+                ctx.strokeStyle = `rgba(170,90,255,${alpha * 0.7})`;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.arc(0, 0, r * 0.88, 0, Math.PI * 1.3); ctx.stroke();
+                ctx.restore();
+            }
+
+            // eye – glowing center
+            const eye = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.08);
+            eye.addColorStop(0, 'rgba(230,180,255,0.6)');
+            eye.addColorStop(0.4, 'rgba(150,60,255,0.3)');
+            eye.addColorStop(1, 'rgba(80,0,180,0)');
+            ctx.fillStyle = eye;
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(w, h) * 0.08, 0, Math.PI * 2); ctx.fill();
+
+            // particles spiraling inward
+            for (let i = 0; i < 80; i++) {
+                const angle = (i / 80) * Math.PI * 2 + t * 0.0004 * (1 + (i % 3) * 0.3);
+                const dist = Math.min(w, h) * (0.08 + (i % 10) * 0.04);
+                const x = cx + Math.cos(angle) * dist;
+                const y = cy + Math.sin(angle) * dist * 0.7;
+                const a = 0.15 + Math.sin(t * 0.002 + i) * 0.1;
+                const size = 1 + (i % 4) * 0.5;
+                ctx.fillStyle = `rgba(190,120,255,${a})`;
+                ctx.fillRect(x - size / 2, y - size / 2, size, size);
+            }
+
+            // lightning – rare flash across the sky
+            if (Math.sin(t * 0.011) > 0.96) {
+                ctx.strokeStyle = 'rgba(220,180,255,0.5)';
+                ctx.lineWidth = 1.5;
+                ctx.shadowColor = '#c090ff';
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                let lx = cx + (Math.random() - 0.5) * w * 0.6;
+                let ly = 0;
+                ctx.moveTo(lx, ly);
+                for (let s = 0; s < 7; s++) { lx += (Math.random() - 0.5) * 60; ly += h / 7; ctx.lineTo(lx, ly); }
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            }
+        },
+
+        roblox(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            const base = ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h));
+            base.addColorStop(0,'#1a0000'); base.addColorStop(1,'#060000');
+            ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+            // floating Roblox diamonds
+            for (let i = 0; i < 22; i++) {
+                const seed = i * 113.7;
+                const x = seed % w;
+                const y = ((seed * 0.73 + t * (0.012 + (i%5)*0.004)) % h);
+                const s = 8 + (i%6)*7;
+                const rot = t*0.0003*(i%2===0?1:-1)+i;
+                const a = 0.08+(i%4)*0.04;
+                ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+                ctx.fillStyle = `rgba(220,30,30,${a})`; ctx.fillRect(-s,-s,s*2,s*2);
+                ctx.fillStyle = `rgba(10,0,0,${a*1.5})`; ctx.fillRect(-s*.4,-s*.4,s*.8,s*.8);
+                ctx.restore();
+            }
+            for (let i = 0; i < 40; i++) {
+                const seed = i*79.1;
+                const px = (seed%w)+Math.sin(t*0.0004+i)*15;
+                const py = ((seed*1.4+t*(0.015+(i%7)*0.005))%h);
+                const a = 0.1+Math.sin(t*0.002+i)*0.07;
+                ctx.fillStyle = `rgba(255,60,30,${a})`;
+                ctx.beginPath(); ctx.arc(px,py,1.5,0,Math.PI*2); ctx.fill();
+            }
+            const glow = ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.5);
+            glow.addColorStop(0,'rgba(200,0,0,0.08)'); glow.addColorStop(1,'rgba(0,0,0,0)');
+            ctx.fillStyle = glow; ctx.fillRect(0,0,w,h);
+        },
+
+        gourmetise(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            // warm dark background
+            const base = ctx.createRadialGradient(w * 0.5, h * 0.6, 0, w * 0.5, h * 0.6, Math.max(w, h));
+            base.addColorStop(0, '#1a0a00'); base.addColorStop(1, '#050200');
+            ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+
+            // bakery glow spots
+            const spots = [[0.3, 0.7, '#ff8800'], [0.7, 0.5, '#ffaa44'], [0.5, 0.85, '#ff6600']];
+            spots.forEach(([sx, sy, col], idx) => {
+                const pulse = 0.1 + Math.sin(t * 0.001 + idx * 1.5) * 0.05;
+                const grd = ctx.createRadialGradient(w * sx, h * sy, 0, w * sx, h * sy, w * 0.35);
+                grd.addColorStop(0, col + Math.round(pulse * 255).toString(16).padStart(2, '0'));
+                grd.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
+            });
+
+            // steam / flour particles
+            for (let i = 0; i < 90; i++) {
+                const seed = i * 127.3;
+                const bx = (seed % w) + Math.sin(t * 0.0006 + i * 0.7) * 20;
+                const speed = 14 + (i % 12) * 5;
+                const by = h - ((t * 0.001 * speed + seed * 1.3) % (h + 30));
+                const size = 1 + (i % 5) * 0.7;
+                const a = 0.06 + Math.sin(t * 0.0015 + i) * 0.04;
+                ctx.fillStyle = `rgba(255,210,130,${a})`;
+                ctx.beginPath(); ctx.arc(bx, by, size, 0, Math.PI * 2); ctx.fill();
+            }
+        },
+
+        scrable(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            // felt green base
+            const base = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, Math.max(w, h));
+            base.addColorStop(0, '#010d02'); base.addColorStop(1, '#000500');
+            ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+
+            // subtle felt texture lines
+            ctx.strokeStyle = 'rgba(0,80,20,0.07)';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < h; i += 8) {
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(w, i); ctx.stroke();
+            }
+
+            const LETTERS = ['S','C','R','A','B','L','E','J','O','U','E','R','W','O','R','D','P','O','I','N','T','S','Z','Q','X'];
+            const ts = Math.max(28, Math.round(Math.min(w, h) * 0.06));
+
+            for (let i = 0; i < 30; i++) {
+                const seed = i * 103.7;
+                const lx = (seed % (w - ts * 2)) + ts * 0.3;
+                const ly = ((seed * 1.8) % (h - ts * 2)) + ts * 0.3;
+                const wobble = Math.sin(t * 0.0004 * (1 + i * 0.08) + i) * 6;
+                const rot    = Math.sin(t * 0.0003 + i * 0.4) * 0.12;
+                const a      = 0.05 + Math.sin(t * 0.0003 + i * 0.7) * 0.03;
+
+                ctx.save();
+                ctx.translate(lx + wobble + ts / 2, ly + wobble + ts / 2);
+                ctx.rotate(rot);
+                // tile
+                ctx.fillStyle = `rgba(255,245,200,${a * 2.2})`;
+                ctx.fillRect(-ts / 2, -ts / 2, ts, ts);
+                // top shine
+                ctx.fillStyle = `rgba(255,255,255,${a * 1.2})`;
+                ctx.fillRect(-ts / 2, -ts / 2, ts, ts * 0.15);
+                // letter
+                ctx.fillStyle = `rgba(50,140,60,${a * 6})`;
+                ctx.font = `bold ${Math.round(ts * 0.6)}px monospace`;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(LETTERS[i % LETTERS.length], 0, 0);
+                ctx.restore();
+            }
+        },
+    };
+
+    // bg canvas render loop
+    let bgCurrentFx = null;
+    let bgTargetFx  = null;
+    let bgAlpha     = 0;
+    const bgResizeCanvas = () => {
+        bgCanvas.width  = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+    };
+    bgResizeCanvas();
+    window.addEventListener('resize', bgResizeCanvas);
+
+    requestAnimationFrame(function bgLoop(ts) {
+        const w = bgCanvas.width, h = bgCanvas.height;
+        bgCtx.clearRect(0, 0, w, h);
+        if (bgCurrentFx && bgAlpha > 0) {
+            bgCtx.globalAlpha = bgAlpha;
+            bgCurrentFx(bgCtx, w, h, ts);
+            bgCtx.globalAlpha = 1;
+        }
+        requestAnimationFrame(bgLoop);
+    });
+
+    let bgFadeRaf = null;
+    function setBgFx(fx) {
+        bgCurrentFx = fx;
+        if (bgFadeRaf) cancelAnimationFrame(bgFadeRaf);
+        const target = fx ? 1 : 0;
+        const step = () => {
+            bgAlpha += (target - bgAlpha) * 0.07;
+            if (Math.abs(bgAlpha - target) > 0.004) bgFadeRaf = requestAnimationFrame(step);
+            else bgAlpha = target;
+        };
+        bgFadeRaf = requestAnimationFrame(step);
+    }
+    const catalog   = document.getElementById('view-catalog');
+    const viewProj  = document.getElementById('view-project');
+    const pvTitle   = document.getElementById('pv-title');
+    const pvHero    = document.getElementById('pv-hero');
+    const pvBody    = document.getElementById('pv-body');
+
+    /* ══ ANIMATIONS CANVAS ══ */
+    const FX = {
+        babbles(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            babblesBubbles(ctx, w, h, t, 22);
+        },
+
+        tomotomo(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            const glow = ctx.createLinearGradient(0, h * 0.5, 0, h);
+            glow.addColorStop(0, 'rgba(255,45,120,0)'); glow.addColorStop(1, 'rgba(255,45,120,0.18)');
+            ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+            tomoPixels(ctx, w, h, t, 26);
+        },
+
+        fortnite(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            const cx = w / 2, cy = h / 2;
+            // storm rings
+            for (let i = 4; i > 0; i--) {
+                const r = w * 0.18 * i + Math.sin(t * 0.0004 + i) * 6;
+                const rot = t * 0.0003 * (i % 2 === 0 ? 1 : -1);
+                const grd = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, r);
+                grd.addColorStop(0, `rgba(120,30,220,0)`);
+                grd.addColorStop(0.6, `rgba(90,20,180,0.18)`);
+                grd.addColorStop(1, `rgba(50,0,120,0)`);
+                ctx.fillStyle = grd;
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+                // arc streak
+                ctx.save();
+                ctx.translate(cx, cy); ctx.rotate(rot);
+                ctx.strokeStyle = `rgba(160,80,255,0.12)`;
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(0, 0, r * 0.85, 0, Math.PI * 1.1); ctx.stroke();
+                ctx.restore();
+            }
+            // eye glow
+            const eye = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 0.08);
+            eye.addColorStop(0, 'rgba(200,140,255,0.5)');
+            eye.addColorStop(1, 'rgba(100,30,200,0)');
+            ctx.fillStyle = eye; ctx.beginPath(); ctx.arc(cx, cy, w * 0.08, 0, Math.PI * 2); ctx.fill();
+            // particles spiraling
+            for (let i = 0; i < 28; i++) {
+                const angle = (i / 28) * Math.PI * 2 + t * 0.0005;
+                const dist = w * 0.09 + (i % 5) * w * 0.04;
+                const x = cx + Math.cos(angle) * dist;
+                const y = cy + Math.sin(angle) * dist * 0.65;
+                const a = 0.25 + Math.sin(t * 0.002 + i) * 0.15;
+                ctx.fillStyle = `rgba(180,100,255,${a})`;
+                ctx.fillRect(x - 1, y - 1, 2, 2);
+            }
+            // lightning flash
+            if (Math.sin(t * 0.007) > 0.97) {
+                ctx.strokeStyle = 'rgba(220,180,255,0.6)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                let lx = cx + (Math.random() - 0.5) * w * 0.3, ly = 0;
+                ctx.moveTo(lx, ly);
+                for (let s = 0; s < 5; s++) {
+                    lx += (Math.random() - 0.5) * 20; ly += h * 0.2;
+                    ctx.lineTo(lx, ly);
+                }
+                ctx.stroke();
+            }
+        },
+
+        roblox(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            const base = ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h));
+            base.addColorStop(0,'#1a0000'); base.addColorStop(1,'#060000');
+            ctx.fillStyle = base; ctx.fillRect(0,0,w,h);
+            for (let i = 0; i < 16; i++) {
+                const seed = i * 113.7;
+                const x = seed % w;
+                const y = ((seed*0.73 + t*(0.012+(i%5)*0.004)) % h);
+                const s = 5+(i%5)*5;
+                const rot = t*0.0003*(i%2===0?1:-1)+i;
+                const a = 0.1+(i%4)*0.05;
+                ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+                ctx.fillStyle = `rgba(220,30,30,${a})`; ctx.fillRect(-s,-s,s*2,s*2);
+                ctx.fillStyle = `rgba(10,0,0,${a*1.5})`; ctx.fillRect(-s*.4,-s*.4,s*.8,s*.8);
+                ctx.restore();
+            }
+            for (let i = 0; i < 25; i++) {
+                const seed = i*79.1;
+                const px = (seed%w)+Math.sin(t*0.0004+i)*10;
+                const py = ((seed*1.4+t*(0.015+(i%7)*0.005))%h);
+                const a = 0.08+Math.sin(t*0.002+i)*0.06;
+                ctx.fillStyle = `rgba(255,60,30,${a})`;
+                ctx.beginPath(); ctx.arc(px,py,1.2,0,Math.PI*2); ctx.fill();
+            }
+        },
+
+        gourmetise(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            // warm glow
+            const grd = ctx.createRadialGradient(w * 0.5, h * 0.75, 0, w * 0.5, h * 0.75, w * 0.6);
+            grd.addColorStop(0, 'rgba(255,130,10,0.18)');
+            grd.addColorStop(1, 'rgba(180,60,0,0)');
+            ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
+            // steam particles rising
+            for (let i = 0; i < 30; i++) {
+                const seed = i * 131;
+                const bx = (seed % w) + Math.sin(t * 0.0007 + i * 0.8) * 12;
+                const speed = 18 + (i % 10) * 4;
+                const by = h - ((t * 0.001 * speed + seed) % (h + 20));
+                const size = 1.5 + (i % 3) * 0.8;
+                const a = 0.08 + Math.sin(t * 0.002 + i) * 0.05;
+                ctx.fillStyle = `rgba(255,210,120,${a})`;
+                ctx.beginPath(); ctx.arc(bx, by, size, 0, Math.PI * 2); ctx.fill();
+            }
+        },
+
+        unity(ctx, w, h, t) {
+            ctx.clearRect(0, 0, w, h);
+            // dark base
+            const base = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, Math.max(w, h));
+            base.addColorStop(0, '#080c14'); base.addColorStop(1, '#020408');
+            ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+
+            // perspective grid (3D floor)
+            const hy = h * 0.55;
+            ctx.strokeStyle = 'rgba(79,195,247,0.07)';
+            ctx.lineWidth = 0.8;
+            const vp = { x: w / 2, y: hy };
+            for (let i = -10; i <= 10; i++) {
+                const x = w / 2 + i * 60;
+                ctx.beginPath(); ctx.moveTo(vp.x, vp.y); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let j = 0; j < 7; j++) {
+                const pct = j / 6;
+                const y = hy + (h - hy) * Math.pow(pct, 0.5);
+                const hw = (w * 0.5) * Math.pow(pct, 0.5);
+                ctx.beginPath(); ctx.moveTo(w/2 - hw, y); ctx.lineTo(w/2 + hw, y); ctx.stroke();
+            }
+
+            // floating cubes (wireframe)
+            const cubeData = [
+                { cx: w*0.3, cy: h*0.35, s: 30, speed: 0.0005 },
+                { cx: w*0.7, cy: h*0.28, s: 22, speed: 0.0007 },
+                { cx: w*0.5, cy: h*0.2,  s: 18, speed: 0.0004 },
+                { cx: w*0.15,cy: h*0.5,  s: 14, speed: 0.0009 },
+                { cx: w*0.85,cy: h*0.45, s: 16, speed: 0.0006 },
+            ];
+            cubeData.forEach(({ cx, cy, s, speed }, idx) => {
+                const angle = t * speed + idx * 1.3;
+                const ca = Math.cos(angle), sa = Math.sin(angle);
+                const fy = cy + Math.sin(t * 0.0003 + idx) * 8;
+                // isometric cube projection (simple)
+                const pts3 = [[-1,-1,-1],[ 1,-1,-1],[ 1, 1,-1],[-1, 1,-1],
+                               [-1,-1, 1],[ 1,-1, 1],[ 1, 1, 1],[-1, 1, 1]];
+                const proj2 = pts3.map(([x, y, z]) => {
+                    const rx = x * ca - z * sa;
+                    const rz = x * sa + z * ca;
+                    return [cx + rx * s * 0.7, fy + y * s * 0.5 + rz * s * 0.3];
+                });
+                const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+                ctx.strokeStyle = `rgba(79,195,247,${0.15 + idx * 0.04})`;
+                ctx.lineWidth = 0.8;
+                edges.forEach(([a, b]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(proj2[a][0], proj2[a][1]);
+                    ctx.lineTo(proj2[b][0], proj2[b][1]);
+                    ctx.stroke();
+                });
+            });
+
+            // scan line
+            const scanY = ((t * 0.04) % h);
+            ctx.strokeStyle = 'rgba(79,195,247,0.12)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(w, scanY); ctx.stroke();
+        },
+    };
+
+    /* ══ CAROUSEL ══ */
+    const carouselCard = document.getElementById('carousel-card');
+    const cBg     = document.getElementById('c-bg');
+    const cCanvas = document.getElementById('c-canvas');
+    const cTag    = document.getElementById('c-tag');
+    const cTitle  = document.getElementById('c-title');
+    const cAccent = document.getElementById('c-accent');
+    const cEnter  = carouselCard.querySelector('.card-enter');
+    const cArt    = document.getElementById('c-art');
+    const sDot    = document.getElementById('s-dot');
+    const sTrack  = document.getElementById('s-track');
+    const cCount  = document.getElementById('c-count');
+    const cCtx    = cCanvas.getContext('2d');
+
+    let currentIdx  = 0;
+    let cardRaf     = null;
+
+    function resizeCardCanvas() {
+        cCanvas.width  = carouselCard.offsetWidth  || 800;
+        cCanvas.height = carouselCard.offsetHeight || 450;
+    }
+
+    function runCardCanvas(proj) {
+        if (cardRaf) cancelAnimationFrame(cardRaf);
+        const draw = FX[proj.id];
+        if (!draw) { cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height); return; }
+        const loop = (ts) => {
+            resizeCardCanvas();
+            draw(cCtx, cCanvas.width, cCanvas.height, ts);
+            cardRaf = requestAnimationFrame(loop);
+        };
+        cardRaf = requestAnimationFrame(loop);
+    }
+
+    function updateScrubber(idx) {
+        const pct = PROJECTS.length > 1 ? idx / (PROJECTS.length - 1) : 0;
+        sDot.style.left    = `${pct * 100}%`;
+        sTrack.style.width = `${pct * 100}%`;
+    }
+
+    function showProject(idx, animate = true) {
+        const proj = PROJECTS[idx];
+
+        const apply = () => {
+            // bg image
+            cBg.style.backgroundImage = proj.bg ? `url('${proj.bg}')` : 'none';
+            cBg.style.backgroundColor = proj.bgColor || '#0a0a0a';
+            cBg.style.backgroundSize  = proj.bgSize  || 'cover';
+            cBg.style.backgroundPosition = proj.bgPos || 'center';
+            cAccent.style.background  = proj.accentBar;
+            cTag.textContent   = proj.tag;
+            cTitle.textContent = proj.title;
+            cEnter.textContent = proj.page ? '▶ VOIR LE PROJET' : '▶ ENTRER';
+            cArt.innerHTML = proj.cardArt || '';
+            runCardCanvas(proj);
+            setBgFx(BG_FX[proj.id] || null);
+            updateScrubber(idx);
+            cCount.textContent = `${idx + 1} / ${PROJECTS.length}`;
+        };
+
+        if (!animate) { apply(); return; }
+
+        carouselCard.classList.add('fading');
+        setTimeout(() => {
+            apply();
+            carouselCard.classList.remove('fading');
+        }, 220);
+    }
+
+    // init
+    showProject(0, false);
+
+    // scroll navigation
+    let scrollLocked = false;
+    window.addEventListener('wheel', (e) => {
+        if (document.getElementById('view-project').classList.contains('visible')) return;
+        if (scrollLocked) return;
+        scrollLocked = true;
+        setTimeout(() => scrollLocked = false, 500);
+
+        goBy(e.deltaY > 0 ? 1 : -1);
+    }, { passive: true });
+
+    function goBy(step) {
+        currentIdx = (currentIdx + step + PROJECTS.length) % PROJECTS.length;
+        showProject(currentIdx);
+    }
+
+    // flèches à l'écran
+    document.getElementById('c-prev').addEventListener('click', () => goBy(-1));
+    document.getElementById('c-next').addEventListener('click', () => goBy(1));
+
+    // flèches du clavier
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('view-project').classList.contains('visible')) return;
+        if (e.key === 'ArrowLeft')  goBy(-1);
+        if (e.key === 'ArrowRight') goBy(1);
+    });
+
+    // swipe au doigt
+    let touchX = 0, touchY = 0;
+    const catalogEl = document.getElementById('view-catalog');
+    catalogEl.addEventListener('touchstart', (e) => {
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+    }, { passive: true });
+    catalogEl.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) goBy(dx < 0 ? 1 : -1);
+    });
+
+    // click to open project
+    // (les gros projets avec une page dédiée y mènent directement)
+    carouselCard.addEventListener('click', () => {
+        const proj = PROJECTS[currentIdx];
+        if (proj.page) location.href = proj.page;
+        else openProject(proj);
+    });
+
+    /* ══ OPEN PROJECT ══ */
+    function openProject(proj) {
+        pvTitle.textContent = proj.title;
+
+        const heroStyle = proj.heroBg
+            ? `background-image: url('${proj.heroBg}'); background-color: ${proj.heroBgColor};`
+            : `background-color: ${proj.heroBgColor};`;
+        pvHero.style.cssText += heroStyle;
+
+        const tagsHtml  = proj.tags.map(t => `<span class="pv-tag">${t}</span>`).join('');
+        const linksHtml = proj.links.map(l => `<a href="${l.href}" class="pv-link">${l.label}</a>`).join('');
+        const f = proj.feature;
+        const featureHtml = f
+            ? `<a class="pv-feature" href="${f.href}" style="--feat:${f.color || proj.accentBar}"><img src="${f.img}" alt="" loading="lazy"><div><div class="pv-feature-kicker">${f.kicker}</div><h3>${f.title}</h3><p>${f.text}</p><span class="pv-feature-go">${f.label || '▶ VOIR LE PROJET'}</span></div></a>`
+            : '';
+        const mediaHtml = proj.media.length
+            ? `<div class="pv-media">${proj.media.map(m => `<img src="${m}" alt="" loading="lazy">`).join('')}</div>`
+            : '';
+
+        pvBody.innerHTML = `
+            <div class="pv-tags">${tagsHtml}</div>
+            <p class="pv-desc">${proj.desc}</p>
+            ${linksHtml ? `<div class="pv-links">${linksHtml}</div>` : ''}
+            ${featureHtml}
+            ${mediaHtml}
+        `;
+
+        bgAura.style.background = proj.aura;
+        bgAura.style.opacity = '0.6';
+
+        catalog.classList.add('dimmed');
+        viewProj.classList.add('visible');
+        viewProj.querySelector('.pv-scroll').scrollTop = 0;
+    }
+
+    /* ══ CLOSE PROJECT ══ */
+    function closeProject() {
+        viewProj.classList.remove('visible');
+        catalog.classList.remove('dimmed');
+        bgAura.style.opacity = '0';
+    }
+
+    document.getElementById('pv-back').addEventListener('click', closeProject);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProject(); });
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* Police « Public Pixel » complétée : il lui manque des lettres accentuées (é, è, ê, à, ç…).
+   fonts/accents-pixel.ttf les ajoute : elles viennent de « Press Start 2P » (licence OFL),
+   descendues d'un pixel pour s'aligner sur Public Pixel.
+   À importer à la place de fonts.cdnfonts.com/css/public-pixel. */
+@import url('https://fonts.cdnfonts.com/css/public-pixel');
+
+@font-face {
+    font-family: 'Public Pixel';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/accents-pixel.ttf?v=2') format('truetype');
+    unicode-range: U+00B7, U+00C0, U+00C2, U+00C6-00CA, U+00CE, U+00D4, U+00D9, U+00DB, U+00E0, U+00E2, U+00E6-00EA, U+00EE, U+00F4, U+00F9, U+00FB, U+2026;
+}

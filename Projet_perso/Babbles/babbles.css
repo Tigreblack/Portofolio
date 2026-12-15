@@ -1,0 +1,56 @@
+/* Page Babbles : reprend unity.css, aux couleurs du fond marin */
+:root {
+    --un-violet:   #14b8a6;
+    --un-violet-l: #5eead4;
+    --un-blue:     #2dd4bf;
+    --un-bg:       #04141c;
+    --un-card:     rgba(20,184,166,0.08);
+    --un-border:   rgba(94,234,212,0.2);
+    --hdr-bg:       rgba(4,20,28,0.97);
+    --hdr-accent:   #5eead4;
+    --hdr-glow:     rgba(20,184,166,0.3);
+    --hdr-panel-bg: rgba(3,14,20,0.98);
+}
+.bb-hero .un-hero-bg { background: url('bumper.jpg') center 85% / cover no-repeat; }
+.bb-hero::after {
+    background: linear-gradient(90deg, rgba(4,20,28,0.8) 0%, rgba(4,20,28,0.35) 60%, transparent 100%),
+                linear-gradient(180deg, rgba(4,20,28,0.1) 0%, rgba(4,20,28,0.3) 50%, var(--un-bg) 100%);
+}
+.bb-hero .un-tag { border-color: rgba(94,234,212,0.45); background: rgba(4,20,28,0.6); }
+
+/* Les trois émotions du pitch */
+.bb-mood { list-style: none; counter-reset: m; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.bb-mood li { counter-increment: m; padding: 14px 16px; border-radius: 10px; background: rgba(0,0,0,0.22); border-left: 3px solid var(--un-violet); font: 14px/1.5 'Inter', sans-serif; color: rgba(255,255,255,0.8); }
+.bb-mood li::before { content: '0' counter(m); display: block; font: 12px 'Share Tech Mono', monospace; color: var(--un-gold); margin-bottom: 4px; }
+.bb-mood b { display: block; color: #fff; font-size: 16px; }
+
+.bb-plan { margin-top: 24px; }
+.bb-plan img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--un-border); background: #fff; }
+.bb-plan figcaption, .bb-shots figcaption { margin-top: 8px; font: 12px 'Share Tech Mono', monospace; color: var(--un-muted); }
+
+.bb-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 24px; }
+.bb-shots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--un-border); }
+.bb-wide { grid-column: 1 / -1; }
+.bb-wide img { aspect-ratio: 21 / 9; }
+
+.bb-warn { color: var(--un-gold); font-weight: 600; }
+.un-step-card .bb-credits { font-size: 14px; color: var(--un-muted); }
+.bb-cta { display: inline-block; margin-top: 18px; padding: 13px 24px; border-radius: 8px; background: var(--un-violet-l); color: #04141c; font: 14px 'Share Tech Mono', monospace; letter-spacing: 1px; text-decoration: none; transition: background .2s; }
+.bb-cta:hover, .bb-cta:focus-visible { background: #fff; }
+
+@media (max-width: 640px) {
+    .bb-mood, .bb-shots { grid-template-columns: 1fr; }
+    .bb-wide img { aspect-ratio: 16 / 9; }
+}
+
+/* Qui a fait quoi */
+.bb-team { list-style: none; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; margin-top: 24px; }
+.bb-team li { padding: 18px; border-radius: 12px; border: 1px solid var(--un-border); background: var(--un-card); font: 14px/1.6 'Inter', sans-serif; color: rgba(255,255,255,0.8); }
+.bb-team b { display: block; color: #fff; font-size: 18px; }
+.bb-team span { display: block; margin: 2px 0 8px; font: 12px 'Share Tech Mono', monospace; color: var(--un-violet-l); }
+.bb-team .bb-me { border-color: rgba(250,204,21,0.4); background: rgba(250,204,21,0.06); }
+.bb-team .bb-me span { color: var(--un-gold); }
+@media (max-width: 640px) { .bb-team { grid-template-columns: 1fr; } }
+.bb-ethan { margin-top: 22px; }
+.bb-ethan iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; background: #000; }
+.bb-ethan a { color: var(--un-violet-l); }

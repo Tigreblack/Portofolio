@@ -1,4 +1,4 @@
-@import url('https://fonts.cdnfonts.com/css/public-pixel');
+@import url('pixel-font.css');
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 /* ===================== RESET ===================== */
@@ -140,7 +140,7 @@ canvas {
     cursor: pointer;
 }
 
-.tile1 { background-image: url('https://th.bing.com/th/id/R.15f3f8c5dacdd097a5d466715051eec1?rik=48qKHLTBuhfvrw&pid=ImgRaw&r=0'); }
+.tile1 { background-image: url('roadmap-bg.webp'); }
 .tile2 { background-image: url('keyboard.jpg'); }
 .tile3 { background-image: url('https://images.hdqwalls.com/wallpapers/titanfall-2-2017-concept-art-wide.jpg'); background-size: 450%; }
 .tile4 { background-image: url('https://wallpapercave.com/wp/wp6272599.jpg'); }

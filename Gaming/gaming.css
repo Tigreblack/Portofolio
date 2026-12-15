@@ -1,38 +1,38 @@
-@import url('https://fonts.cdnfonts.com/css/public-pixel');
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap');
+@import url('../pixel-font.css');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Barlow+Condensed:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap');
 
 /* ════════════════════════════════════════════════════════
-   GAMING DIVISION — DODE LUCAS
+   GAMING DIVISION — DODÉ LUCAS
    Military Operations Center Aesthetic
    ════════════════════════════════════════════════════════ */
 
 :root {
-    --bg:         #030806;
-    --bg2:        #06100a;
-    --bg3:        #0a1810;
-    --amber:      #c8a020;
-    --amber-dim:  rgba(200,160,32,0.14);
-    --amber-glow: rgba(200,160,32,0.38);
-    --amber-soft: rgba(200,160,32,0.65);
-    --green-d:    #1a3a12;
-    --green-m:    #2c5c20;
-    --green-l:    #3a7828;
-    --text:       #b0c4a8;
-    --text-m:     rgba(176,196,168,0.52);
-    --bright:     #dce8d0;
-    --danger:     #b02020;
-    --danger-glow:rgba(176,32,32,0.45);
-    --cyan:       #1880c8;
-    --cyan-glow:  rgba(24,128,200,0.35);
-    --chun:       #1e7fd4;
-    --chun-glow:  rgba(30,127,212,0.38);
-    --chun-dim:   rgba(30,127,212,0.14);
+    --bg:         #04030f;
+    --bg2:        #07051a;
+    --bg3:        #0a0820;
+    --amber:      #8b5cf6;             /* violet — accent principal */
+    --amber-dim:  rgba(139,92,246,0.14);
+    --amber-glow: rgba(139,92,246,0.40);
+    --amber-soft: rgba(139,92,246,0.70);
+    --green-d:    #0e0c2e;
+    --green-m:    #1a1660;
+    --green-l:    #2420a0;
+    --text:       #b0b8d8;
+    --text-m:     rgba(176,184,216,0.52);
+    --bright:     #e8eeff;
+    --danger:     #ef4444;
+    --danger-glow:rgba(239,68,68,0.45);
+    --cyan:       #22d3ee;             /* cyan cosmique */
+    --cyan-glow:  rgba(34,211,238,0.38);
+    --chun:       #a78bfa;             /* violet clair */
+    --chun-glow:  rgba(167,139,250,0.38);
+    --chun-dim:   rgba(167,139,250,0.14);
 
-    /* Header variables (overrides header.css defaults) */
-    --hdr-bg:       rgba(3,8,6,0.97);
-    --hdr-accent:   #c8a020;
-    --hdr-glow:     rgba(200,160,32,0.28);
-    --hdr-panel-bg: rgba(2,6,4,0.98);
+    /* Header variables */
+    --hdr-bg:       rgba(4,3,15,0.97);
+    --hdr-accent:   #8b5cf6;
+    --hdr-glow:     rgba(139,92,246,0.28);
+    --hdr-panel-bg: rgba(3,2,12,0.98);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,9 +47,12 @@ body {
     color: var(--text);
     background-color: var(--bg);
     background-image:
-        radial-gradient(circle at 1px 1px, rgba(200,160,32,0.025) 1px, transparent 0),
-        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(200,160,32,0.07) 0%, transparent 60%);
-    background-size: 6px 6px, 100% 100%;
+        radial-gradient(circle at 1px 1px, rgba(167,139,250,0.025) 1px, transparent 0),
+        radial-gradient(ellipse 65% 55% at 12% 28%, rgba(99,102,241,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 45% at 88% 60%, rgba(34,211,238,0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 40% at 50% 5%,  rgba(168,85,247,0.16) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 35% at 30% 80%, rgba(56,189,248,0.10) 0%, transparent 50%);
+    background-size: 6px 6px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
     position: relative;
 }
 
@@ -67,12 +70,12 @@ body::after {
 
 /* ── CLASSIFICATION WATERMARK ── */
 body::before {
-    content: 'CLASSIFIE // DODE_LUCAS // GAMING_DIV';
+    content: 'CLASSIFIE // DODÉ_LUCAS // GAMING_DIV';
     position: fixed;
     bottom: 12px; right: 16px;
     font-family: 'Share Tech Mono', monospace;
     font-size: 8px;
-    color: rgba(200,160,32,0.12);
+    color: rgba(139,92,246,0.15);
     letter-spacing: 2px;
     pointer-events: none;
     z-index: 9998;
@@ -99,10 +102,19 @@ body::before {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding-bottom: 48px;
-    border-bottom: 1px solid rgba(200,160,32,0.22);
+    padding-top: clamp(32px, 5vh, 64px);
+    padding-bottom: 56px;
+    padding-right: clamp(150px, 18vw, 210px); /* espace pour le post-it */
+    border-bottom: 1px solid rgba(139,92,246,0.22);
     position: relative;
+    overflow: hidden;
+    align-items: flex-start;
 }
+.hero > *:not(.hero-perspective-grid):not(.hero-postit) {
+    position: relative;
+    z-index: 1;
+}
+.hero-postit { z-index: 10; }
 
 .hero-classification {
     font-family: 'Share Tech Mono', monospace;
@@ -129,7 +141,7 @@ body::before {
     text-transform: uppercase;
     letter-spacing: 2px;
     line-height: 0.9;
-    text-shadow: 3px 3px 0 #000, 0 0 50px rgba(200,160,32,0.2);
+    text-shadow: 3px 3px 0 #000, 0 0 50px rgba(139,92,246,0.2);
 }
 .hero-title span { color: var(--amber); }
 
@@ -144,6 +156,7 @@ body::before {
     flex-wrap: wrap;
     gap: 24px;
     align-items: flex-start;
+    margin-top: clamp(28px, 5vh, 56px);
 }
 
 .hero-desc {
@@ -159,7 +172,7 @@ body::before {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    border-left: 2px solid rgba(200,160,32,0.3);
+    border-left: 2px solid rgba(139,92,246,0.3);
     padding-left: 20px;
 }
 
@@ -218,7 +231,7 @@ body::before {
     content: '';
     flex: 1;
     height: 1px;
-    background: rgba(200,160,32,0.2);
+    background: rgba(139,92,246,0.2);
 }
 
 .section-title {
@@ -228,7 +241,7 @@ body::before {
     color: var(--bright);
     text-transform: uppercase;
     letter-spacing: 2px;
-    text-shadow: 2px 2px 0 #000, 0 0 24px rgba(200,160,32,0.2);
+    text-shadow: 2px 2px 0 #000, 0 0 24px rgba(139,92,246,0.2);
     margin-top: 6px;
 }
 
@@ -245,7 +258,7 @@ body::before {
 
 .game-card {
     position: relative;
-    border: 1px solid rgba(200,160,32,0.2);
+    border: 1px solid rgba(139,92,246,0.2);
     clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
     overflow: hidden;
     display: flex;
@@ -256,8 +269,8 @@ body::before {
     background: #050c07;
 }
 .game-card:hover {
-    border-color: rgba(200,160,32,0.65);
-    box-shadow: 0 0 28px var(--amber-glow), inset 0 0 30px rgba(200,160,32,0.04);
+    border-color: rgba(139,92,246,0.65);
+    box-shadow: 0 0 28px var(--amber-glow), inset 0 0 30px rgba(139,92,246,0.04);
     transform: translateY(-4px);
 }
 
@@ -298,7 +311,7 @@ body::before {
 .card-dossier {
     font-family: 'Share Tech Mono', monospace;
     font-size: 8px;
-    color: rgba(200,160,32,0.5);
+    color: rgba(139,92,246,0.5);
     letter-spacing: 1px;
 }
 
@@ -358,7 +371,7 @@ body::before {
 .card-hover-reveal {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    background: linear-gradient(0deg, rgba(200,160,32,0.12) 0%, transparent 100%);
+    background: linear-gradient(0deg, rgba(139,92,246,0.12) 0%, transparent 100%);
     padding: 14px 16px;
     font-family: 'Share Tech Mono', monospace;
     font-size: 9px;
@@ -379,7 +392,7 @@ body::before {
     position: absolute;
     top: 0; right: 0;
     width: 18px; height: 18px;
-    background: rgba(200,160,32,0.25);
+    background: rgba(139,92,246,0.25);
     clip-path: polygon(100% 0, 0 0, 100% 100%);
     pointer-events: none;
     z-index: 1;
@@ -398,7 +411,7 @@ body::before {
 
 .mission-card {
     background: var(--bg2);
-    border: 1px solid rgba(200,160,32,0.22);
+    border: 1px solid rgba(139,92,246,0.22);
     border-left: 4px solid var(--amber);
     border-radius: 4px;
     padding: 24px 26px;
@@ -411,7 +424,7 @@ body::before {
     text-decoration: none;
 }
 .mission-card:hover {
-    border-color: rgba(200,160,32,0.6);
+    border-color: rgba(139,92,246,0.6);
     box-shadow: 0 0 24px var(--amber-dim);
     transform: translateY(-3px);
 }
@@ -432,7 +445,7 @@ body::before {
     position: absolute; inset: 0;
     background: repeating-linear-gradient(
         0deg, transparent, transparent 3px,
-        rgba(200,160,32,0.015) 3px, rgba(200,160,32,0.015) 4px
+        rgba(139,92,246,0.015) 3px, rgba(139,92,246,0.015) 4px
     );
     pointer-events: none;
 }
@@ -478,7 +491,7 @@ body::before {
     font-size: 8px;
     color: var(--amber-soft);
     background: var(--amber-dim);
-    border: 1px solid rgba(200,160,32,0.28);
+    border: 1px solid rgba(139,92,246,0.28);
     padding: 3px 10px;
     border-radius: 2px;
     letter-spacing: 0.5px;
@@ -506,8 +519,192 @@ body::before {
 /* ════════════════════════════════════════════════════════
    BILAN / FOOTER BAR
    ════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════
+   BANNIÈRE PROJETS PERSO
+   ════════════════════════════════════════════════════════ */
+.perso-banner {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-top: 1px solid rgba(139,92,246,0.25);
+    border-bottom: 1px solid rgba(139,92,246,0.25);
+}
+
+.perso-banner-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('./fortnite_banner.webp');
+    background-size: cover;
+    background-position: center 30%;
+}
+.perso-banner-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4,3,15,0.82) 0%, rgba(4,3,15,0.55) 50%, rgba(4,3,15,0.75) 100%);
+}
+
+.perso-banner-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 60px 24px;
+    max-width: 640px;
+}
+
+.perso-banner-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    margin-bottom: 14px;
+    opacity: 0.75;
+}
+
+.perso-banner-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(22px, 4vw, 42px);
+    color: var(--bright);
+    text-shadow: 3px 3px 0 #000, 0 0 40px rgba(139,92,246,0.5);
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.perso-banner-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(12px, 1.5vw, 15px);
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.perso-banner-cta {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--bg);
+    background: var(--amber);
+    padding: 14px 32px;
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.perso-banner-cta:hover {
+    background: var(--cyan);
+    box-shadow: 0 0 24px var(--cyan-glow);
+    transform: translateY(-2px);
+}
+
+/* ── Variante : bannière « Analyses de niveaux » (visuel Planet Wisp, accent vert) ── */
+.level-banner { border-top: none; border-bottom-color: rgba(74,222,128,0.25); }
+.level-banner-bg { background-image: url('./planet_wisp_banner.webp'); background-position: center 60%; }
+.level-banner-bg::after {
+    background: linear-gradient(90deg, rgba(4,3,15,0.80) 0%, rgba(4,3,15,0.45) 50%, rgba(4,3,15,0.78) 100%);
+}
+.level-banner .perso-banner-label { color: #4ade80; }
+.level-banner .perso-banner-title { text-shadow: 3px 3px 0 #000, 0 0 40px rgba(74,222,128,0.45); }
+.level-banner .perso-banner-cta { background: #4ade80; }
+.level-banner .perso-banner-cta:hover { background: var(--cyan); }
+
+/* ════════════════════════════════════════════════════════
+   BANNIÈRE HISTOIRE / CODING
+   ════════════════════════════════════════════════════════ */
+.story-banner {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-top: 1px solid rgba(34,211,238,0.25);
+    border-bottom: 1px solid rgba(34,211,238,0.25);
+}
+
+.story-banner-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    /* fallback galaxy si vidéo absente */
+    background:
+        radial-gradient(ellipse 70% 60% at 20% 50%, rgba(34,211,238,0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 70% at 80% 40%, rgba(99,102,241,0.18) 0%, transparent 60%),
+        linear-gradient(135deg, #04030f 0%, #060820 50%, #04030f 100%);
+}
+
+.story-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4,3,15,0.85) 0%, rgba(4,3,15,0.50) 50%, rgba(4,3,15,0.78) 100%);
+    z-index: 1;
+}
+
+.story-banner-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 60px 24px;
+    max-width: 640px;
+}
+
+.story-banner-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--amber);
+    margin-bottom: 14px;
+    opacity: 0.75;
+}
+
+.story-banner-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 3.5vw, 38px);
+    color: var(--bright);
+    text-shadow: 3px 3px 0 #000, 0 0 40px rgba(34,211,238,0.45);
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+.story-banner-title span { color: var(--cyan); }
+
+.story-banner-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(12px, 1.5vw, 15px);
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.story-banner-cta {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--bg);
+    background: var(--cyan);
+    padding: 14px 32px;
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.story-banner-cta:hover {
+    background: var(--amber);
+    box-shadow: 0 0 24px var(--amber-glow);
+    transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════════════ */
 .footer-bar {
-    border-top: 1px solid rgba(200,160,32,0.18);
+    border-top: 1px solid rgba(139,92,246,0.18);
     padding-top: 24px;
     display: flex;
     justify-content: space-between;
@@ -519,7 +716,7 @@ body::before {
 .footer-clearance {
     font-family: 'Share Tech Mono', monospace;
     font-size: 8px;
-    color: rgba(200,160,32,0.3);
+    color: rgba(139,92,246,0.3);
     letter-spacing: 3px;
     text-transform: uppercase;
 }
@@ -547,7 +744,7 @@ body::before {
     .game-grid { grid-template-columns: repeat(2, 1fr); }
     .mission-grid { grid-template-columns: 1fr; }
     .hero-meta { flex-direction: column; gap: 16px; }
-    .hero-stats { border-left: none; border-top: 1px solid rgba(200,160,32,0.2); padding: 12px 0 0 0; }
+    .hero-stats { border-left: none; border-top: 1px solid rgba(139,92,246,0.2); padding: 12px 0 0 0; }
 }
 
 @media (max-width: 500px) {
@@ -571,7 +768,7 @@ body::before {
 
 .actu-card {
     background: var(--bg2);
-    border: 1px solid rgba(200,160,32,0.12);
+    border: 1px solid rgba(139,92,246,0.12);
     border-top: 2px solid var(--amber-dim);
     padding: 18px 20px 16px;
     display: flex;
@@ -590,7 +787,7 @@ body::before {
     opacity: 0;
     transition: opacity 0.25s;
 }
-.actu-card:hover { border-color: rgba(200,160,32,0.3); background: var(--bg3); }
+.actu-card:hover { border-color: rgba(139,92,246,0.3); background: var(--bg3); }
 .actu-card:hover::before { opacity: 1; }
 
 /* Carte lien cliquable */
@@ -852,3 +1049,489 @@ a.actu-card .actu-link { opacity: 1; }
     .mp-status   { display: none; }
     .mp-info     { min-width: 0; }
 }
+
+/* ════════════════════════════════════════════════════════
+   SNOW
+   ════════════════════════════════════════════════════════ */
+#stars-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+#snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+#snow-css {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+.snow-flake {
+    position: absolute;
+    top: -8px;
+    border-radius: 50%;
+    background: rgba(230,238,255,0.85);
+    box-shadow: 0 0 4px rgba(200,220,255,0.4);
+    will-change: transform;
+    animation: snow-fall ease-in-out infinite;
+}
+@keyframes snow-fall {
+    0%   { transform: translateY(0)      translateX(0); }
+    25%  { transform: translateY(26vh)   translateX(6px); }
+    50%  { transform: translateY(52vh)   translateX(-4px); }
+    75%  { transform: translateY(78vh)   translateX(7px); }
+    100% { transform: translateY(110vh)  translateX(-2px); }
+}
+
+@media (max-width: 768px) {
+    .hero-perspective-grid { display: none; }
+    .passion-section { min-height: auto; padding: 60px 20px; }
+    #passion-canvas { display: none; }
+}
+
+/* ════════════════════════════════════════════════════════
+   HERO — PERSPECTIVE GRID (style Scrabble) + BIG TITLE
+   ════════════════════════════════════════════════════════ */
+.hero-perspective-grid {
+    position: absolute;
+    inset: -60px 0 0;
+    pointer-events: none;
+    overflow: hidden;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 65%);
+}
+.hero-perspective-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    bottom: -52px;
+    background-image:
+        linear-gradient(rgba(139,92,246,0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,0.07) 1px, transparent 1px);
+    background-size: 52px 52px;
+    transform: perspective(560px) rotateX(44deg) scaleY(2.6);
+    transform-origin: center 100%;
+    animation: grid-drift 6s linear infinite;
+    will-change: transform;
+}
+@keyframes grid-drift {
+    from { transform: perspective(560px) rotateX(44deg) scaleY(2.6) translateY(0); }
+    to   { transform: perspective(560px) rotateX(44deg) scaleY(2.6) translateY(52px); }
+}
+
+/* Titre hero agrandi + centré comme Lyon */
+.hero-title {
+    font-family: 'Press Start 2P', monospace !important;
+    font-size: clamp(30px, 6.5vw, 82px) !important;
+    font-weight: 400 !important;
+    letter-spacing: clamp(2px, 1.2vw, 10px) !important;
+    text-align: center;
+    line-height: 1.1 !important;
+    text-shadow:
+        0 0 12px rgba(167,139,250,0.9),
+        0 0 40px rgba(139,92,246,0.55),
+        0 0 90px rgba(34,211,238,0.25),
+        3px 3px 0 rgba(0,0,0,0.9) !important;
+    animation: title-pulse 4s ease-in-out infinite;
+}
+@keyframes title-pulse {
+    0%,100% { opacity: 0.9; }
+    50%     { opacity: 1; }
+}
+.hero-title span { color: var(--amber); }
+
+/* ════════════════════════════════════════════════════════
+   PASSION GAMING — SECTION SCROLL
+   ════════════════════════════════════════════════════════ */
+.passion-section {
+    position: relative;
+    min-height: 72vh;   /* était 88vh : moins de vide maintenant que la frise ne remonte plus dessous */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+    margin-left: calc(-1 * clamp(16px,4vw,40px));
+    margin-right: calc(-1 * clamp(16px,4vw,40px));
+    border-top: 1px solid rgba(139,92,246,0.25);
+    border-bottom: 1px solid rgba(139,92,246,0.25);
+}
+
+#passion-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.passion-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: clamp(40px,6vh,80px) clamp(16px,4vw,40px);
+}
+
+.passion-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(9px,1.4vw,12px);
+    color: var(--amber-soft);
+    letter-spacing: 4px;
+    opacity: 0;
+    transform: translateY(-18px);
+    transition: none;
+}
+.passion-label.in { opacity:1; transform:none; transition: opacity .5s ease .15s, transform .5s ease .15s; }
+
+.passion-years {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    line-height: 1;
+}
+
+.passion-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(50px,10vw,120px);
+    color: var(--bright);
+    opacity: 0;
+    transform: scale(1.9);
+    filter: blur(12px) brightness(4);
+    text-shadow:
+        0 0 20px var(--bright),
+        0 0 60px var(--amber),
+        0 0 120px var(--amber),
+        4px 4px 0 rgba(0,0,0,0.6);
+    transition: none;
+}
+.passion-num.in {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0) brightness(1);
+    transition: opacity .55s cubic-bezier(.12,0,.08,1) .45s,
+                transform .55s cubic-bezier(.12,0,.08,1) .45s,
+                filter .55s cubic-bezier(.12,0,.08,1) .45s;
+}
+
+.passion-unit {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px,2.2vw,28px);
+    color: var(--amber);
+    opacity: 0;
+    transform: translateX(28px);
+    text-shadow: 0 0 20px var(--amber), 0 0 50px var(--amber-glow);
+    transition: none;
+}
+.passion-unit.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity .5s ease .95s, transform .5s ease .95s;
+}
+
+.passion-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px,4.5vw,58px);
+    font-weight: 900;
+    letter-spacing: 10px;
+    color: var(--text);
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: none;
+}
+.passion-sub.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity .5s ease 1.15s, transform .5s ease 1.15s;
+}
+
+.passion-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.p-genre {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(9px,1.4vw,12px);
+    color: var(--amber);
+    border: 1px solid rgba(139,92,246,0.4);
+    padding: 7px 18px;
+    letter-spacing: 2px;
+    background: rgba(139,92,246,0.06);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: none;
+}
+.p-genre.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.passion-xp-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    width: clamp(220px,50vw,520px);
+}
+
+.passion-xp-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--amber-soft);
+    letter-spacing: 3px;
+    opacity: 0;
+    transition: none;
+}
+.passion-xp-label.in { opacity:1; transition: opacity .4s ease 2s; }
+
+.passion-bar-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(139,92,246,0.12);
+    border: 1px solid rgba(139,92,246,0.25);
+    position: relative;
+}
+
+.passion-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--amber), #fff8c0);
+    box-shadow: 0 0 14px var(--amber), 0 0 28px var(--amber-glow);
+    transition: width 1.6s cubic-bezier(.12,0,.35,1) 2.15s;
+}
+.passion-bar-fill.in { width: 100%; }
+
+.passion-bar-max {
+    position: absolute;
+    right: -38px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--amber);
+    opacity: 0;
+    transition: opacity .3s ease 3.6s;
+}
+.passion-bar-max.in { opacity: 1; }
+
+.passion-sign {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(8px,1.2vw,10px);
+    color: rgba(139,92,246,0.3);
+    letter-spacing: 2px;
+    margin-top: 16px;
+    opacity: 0;
+    transition: none;
+}
+.passion-sign.in { opacity:1; transition: opacity .4s ease 3.8s; }
+
+/* scan-in overlay pour l'entrée de la section */
+.passion-scanin {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, rgba(139,92,246,0.07) 50%, transparent);
+    transform: translateY(-100%);
+    pointer-events: none;
+    z-index: 2;
+    transition: transform .6s linear;
+}
+.passion-scanin.go { transform: translateY(100%); }
+
+/* ════════════════════════════════════════════════════════
+   RADAR — actu jeu vidéo automatique (../coding_V2/veille-flux.js)
+   ════════════════════════════════════════════════════════ */
+.radar { margin-top: clamp(40px, 6vw, 64px); }
+.radar-label { color: var(--cyan); }
+.radar-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 700;
+    color: var(--bright);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+.radar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+.radar .vf-card {
+    display: flex; flex-direction: column;
+    background: var(--bg2);
+    border: 1px solid rgba(34,211,238,0.14);
+    border-top: 2px solid rgba(34,211,238,0.35);
+    text-decoration: none;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    transition: border-color .2s, background .2s, transform .2s;
+}
+.radar .vf-card:hover, .radar .vf-card:focus-visible {
+    background: var(--bg3);
+    border-color: rgba(34,211,238,0.45);
+    transform: translateY(-2px);
+}
+.radar .vf-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, var(--green-d), var(--bg)); }
+.radar .vf-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); transition: filter .2s; }
+.radar .vf-card:hover .vf-thumb img { filter: none; }
+.radar .vf-thumb::after {   /* lignes de balayage façon écran radar */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px);
+}
+.radar .vf-ph {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 11px 'Share Tech Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--text-m);
+}
+.radar .vf-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.radar .vf-meta {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font: 9px 'Share Tech Mono', monospace; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-m);
+}
+.radar .vf-cat { display: none; }   /* tout est « Gaming » ici : l'étiquette n'apporte rien */
+.radar .vf-src::before { content: '▶ '; color: var(--cyan); }
+.radar .vf-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: .5px;
+    color: var(--bright);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.radar .vf-msg { grid-column: 1 / -1; text-align: center; padding: 28px 0; font: 12px 'Share Tech Mono', monospace; letter-spacing: 2px; color: var(--text-m); }
+.radar-foot { margin-top: 14px; font: 10px 'Share Tech Mono', monospace; letter-spacing: 1px; color: var(--text-m); }
+
+/* ════════════════════════════════════════════════════════
+   PARCOURS DE JOUEUR — frise horizontale
+   ════════════════════════════════════════════════════════ */
+.tl-section {
+    position: relative; z-index: 1;   /* passe au-dessus du bas (vide) de la section « 15 ans » */
+    padding: clamp(24px, 3vw, 40px) clamp(20px, 5vw, 80px) clamp(40px, 6vw, 80px);
+    margin-top: 0;   /* ne remonte plus sous « 15 ans » : son fond noir et sa bordure coupaient le titre */
+}
+
+.tl-intro {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(12px, 1.4vw, 14px);
+    color: var(--text-m);
+    margin-top: 10px;
+}
+.tl-wrap { position: relative; margin-top: 28px; }
+.tl-track {
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 4px 4px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--amber) transparent;
+    /* la ligne du temps, qui passe sous les points */
+    background: linear-gradient(var(--amber-dim), var(--amber-dim)) 0 30px / 100% 2px no-repeat;
+}
+.tl-step {
+    flex: 0 0 clamp(220px, 26vw, 260px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+}
+.tl-when {
+    position: relative;
+    display: flex; align-items: baseline; gap: 8px;
+    height: 24px;
+    margin-bottom: 26px;
+    padding-left: 2px;
+}
+.tl-when::after {   /* le point sur la ligne */
+    content: '';
+    position: absolute; left: 2px; top: 22px;
+    width: 12px; height: 12px;
+    background: var(--bg);
+    border: 2px solid var(--amber);
+    transform: rotate(45deg);
+}
+.tl-key .tl-when::after { background: var(--amber); box-shadow: 0 0 12px var(--amber-glow); }
+.tl-create .tl-when::after { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 12px var(--cyan-glow, rgba(34,211,238,0.5)); }
+.tl-year {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--bright);
+    white-space: nowrap;
+}
+.tl-age {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--amber-soft);
+    white-space: nowrap;
+}
+.tl-create .tl-age { color: var(--cyan); }
+.tl-card {
+    flex: 1;
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--bg2);
+    border: 1px solid rgba(139,92,246,0.14);
+    border-top: 2px solid var(--amber-dim);
+    padding: 0 0 14px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    transition: border-color .2s, background .2s;
+}
+.tl-key .tl-card { border-top-color: var(--amber); }
+.tl-create .tl-card { border-top-color: var(--cyan); border-color: rgba(34,211,238,0.18); }
+.tl-card:hover { background: var(--bg3); border-color: rgba(139,92,246,0.35); }
+.tl-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.tl-card img.tl-cover { object-position: center 25%; }   /* jaquette verticale : on cadre le haut */
+.tl-card h3, .tl-card p, .tl-link { margin: 0 14px; }
+.tl-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--bright);
+    margin-top: 4px;
+}
+.tl-card p { font-family: Arial, sans-serif; font-size: 12.5px; line-height: 1.6; color: var(--text); }
+.tl-link {
+    margin-top: auto;
+    padding-top: 4px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; letter-spacing: 1px;
+    color: var(--cyan);
+    text-decoration: none;
+}
+.tl-link:hover { color: var(--bright); }
+.tl-nav {
+    position: absolute; top: 50%; z-index: 2;
+    width: 38px; height: 38px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--bright);
+    background: rgba(4,3,15,0.85);
+    border: 1px solid var(--amber);
+    cursor: pointer;
+    transition: background .2s, opacity .2s;
+}
+.tl-nav:hover { background: var(--amber); }
+.tl-nav[disabled] { opacity: 0; pointer-events: none; }
+.tl-prev { left: -14px; }
+.tl-next { right: -14px; }
+@media (max-width: 700px) { .tl-nav { display: none; } }   /* sur mobile : on fait glisser au doigt */

@@ -11,6 +11,12 @@
     --ws-border:       rgba(74,222,128,0.12);
     --ws-green-glow:   rgba(74,222,128,0.40);
     --ws-purple-glow:  rgba(168,85,247,0.35);
+
+    /* Header override — thème WinScrabble */
+    --hdr-bg:         rgba(3,10,5,0.97);
+    --hdr-accent:     #4ade80;
+    --hdr-glow:       rgba(74,222,128,0.28);
+    --hdr-panel-bg:   rgba(2,8,3,0.98);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }

@@ -1,0 +1,373 @@
+/* ════════════════════════════════════════════════════════
+   FICHE D'ANALYSE DE LEVEL DESIGN — même univers que le portfolio
+   ════════════════════════════════════════════════════════ */
+:root {
+    --bg:     #0f0f1a;
+    --bg-deep:#04030f;
+    --purple: #6e6ed7;
+    --purple-light: #8f8ff1;
+    --card:   rgba(45, 44, 88, 0.55);
+    --line:   rgba(143, 143, 241, 0.22);
+    --text:   #e0e0e0;
+    --muted:  rgba(255,255,255,0.55);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+a { color: var(--purple-light); }
+
+/* ── Barre du haut ── */
+.an-top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px clamp(16px, 5vw, 60px);
+    background: rgba(4,3,15,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+/* É à la bonne taille pour « DODÉ » : celui de Press Start 2P est écrasé */
+@font-face { font-family: 'Press Start E'; src: url('../fonts/e-accent-press.ttf') format('truetype'); font-display: swap; unicode-range: U+00C9; }
+.an-brand { font-family: 'Press Start E', 'Press Start 2P', monospace; font-size: 12px; color: #fff; }
+.an-back {
+    font-family: 'Press Start 2P', monospace; font-size: 10px;
+    color: var(--purple-light); text-decoration: none;
+    transition: color .2s;
+}
+.an-back:hover { color: #fff; }
+
+.an-missing { padding: 120px 20px; text-align: center; color: var(--muted); }
+.an-noscript { opacity: 0; animation: an-show .4s ease 3s forwards; }
+@keyframes an-show { to { opacity: 1; } }
+
+/* ── En-tête ── */
+.an-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(340px, 52vh, 520px);
+    display: flex; align-items: flex-end;
+    padding: 0 clamp(16px, 6vw, 100px) clamp(30px, 5vw, 56px);
+    isolation: isolate;
+}
+.an-hero-bg {
+    position: absolute; inset: 0;
+    z-index: -1;                 /* sous la neige */
+    background-size: cover; background-position: center;
+    transform: scale(1.04);
+}
+.an-hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(4,3,15,0.15) 0%, rgba(4,3,15,0.55) 55%, var(--bg) 100%);
+}
+.an-hero-inner { position: relative; z-index: 1; max-width: 820px; }
+.an-eyebrow {
+    font-family: 'VT323', monospace; font-size: 20px; letter-spacing: 5px;
+    color: var(--purple-light);
+}
+.an-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(26px, 5vw, 54px);
+    line-height: 1.25;
+    color: #fff;
+    margin: 10px 0 12px;
+    text-shadow: 0 0 18px rgba(143,143,241,0.8), 0 4px 0 rgba(0,0,0,0.5);
+}
+.an-game { font-weight: 500; color: #fff; opacity: .85; }
+.an-hook { font-size: clamp(15px, 1.8vw, 19px); color: #fff; margin-top: 6px; }
+
+/* ── Mise en page : fiche technique + contenu ── */
+.an-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(30px, 5vw, 60px) clamp(16px, 5vw, 60px) 80px;
+}
+.an-sheet {
+    position: sticky; top: 76px; align-self: start;
+    max-height: calc(100vh - 96px);   /* jamais plus haute que l'écran : le bas reste accessible */
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--purple) transparent;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+}
+.an-sheet-title {
+    font-family: 'Press Start 2P', monospace; font-size: 10px;
+    color: var(--purple-light); letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+.an-sheet dl { display: grid; gap: 10px; margin-bottom: 24px; }
+.an-sheet dt { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+.an-sheet dd { font-size: 14px; color: #fff; line-height: 1.45; }
+.an-toc ol { list-style: none; counter-reset: toc; display: grid; gap: 6px; }
+.an-toc li { counter-increment: toc; font-size: 13px; line-height: 1.4; }
+.an-toc li::before { content: counter(toc, decimal-leading-zero) ' '; color: var(--purple); font-weight: 700; }
+.an-toc a { color: var(--text); text-decoration: none; }
+.an-toc a:hover { color: #fff; text-decoration: underline; }
+
+/* ── Contenu ── */
+.an-verdict {
+    border-left: 3px solid var(--purple-light);
+    background: linear-gradient(90deg, rgba(110,110,215,0.16), transparent);
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    font-size: clamp(16px, 1.7vw, 19px);
+    color: #fff;
+    margin-bottom: 44px;
+}
+.an-verdict-label {
+    display: block;
+    font-family: 'VT323', monospace; font-size: 18px; letter-spacing: 3px;
+    color: var(--purple-light); text-transform: uppercase;
+}
+.an-sec { margin-bottom: 52px; scroll-margin-top: 80px; }
+.an-sec h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(13px, 1.6vw, 17px);
+    line-height: 1.5;
+    color: #fff;
+    margin-bottom: 16px;
+    display: flex; gap: 12px; align-items: baseline;
+}
+.an-num { color: var(--purple); font-size: .8em; }
+.an-sec p { max-width: 72ch; margin-bottom: 12px; font-size: 16px; }
+
+.an-figs { display: grid; gap: 14px; margin-top: 18px; }
+.an-figs-2 { grid-template-columns: repeat(2, 1fr); }
+.an-figs-3 { grid-template-columns: repeat(3, 1fr); }
+.an-fig-btn {
+    display: block; width: 100%;
+    padding: 0; border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; background: #000; cursor: zoom-in;
+    aspect-ratio: 16 / 9;
+}
+.an-fig-btn img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.an-fig-btn:hover img { transform: scale(1.04); }
+.an-fig-btn:focus-visible { outline: 2px solid var(--purple-light); outline-offset: 2px; }
+.an-concept .an-fig-btn { background: #f4f1ea; }
+.an-concept .an-fig-btn img { object-fit: contain; }
+.an-map .an-fig-btn { aspect-ratio: 1 / 1; }          /* cartes carrées : rien de rogné */
+.an-small { max-width: 420px; }                        /* petite image source : pas d’agrandissement flou */
+.an-contain .an-fig-btn img { object-fit: contain; }    /* image avec du texte : rien de rogné */
+.an-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.an-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: #0f0f1a; background: var(--purple-light);
+    padding: 1px 6px; border-radius: 4px; margin-right: 6px;
+}
+.an-links {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 18px 20px;
+    margin-bottom: 28px;
+}
+.an-links h2 {
+    font-family: 'Press Start 2P', monospace; font-size: 11px;
+    color: var(--purple-light); margin-bottom: 12px;
+}
+.an-feature {
+    display: grid; gap: 6px;
+    padding: 18px 20px; margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--purple-light);
+    background: linear-gradient(135deg, rgba(110,110,215,0.28), rgba(110,110,215,0.06));
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+}
+.an-feature:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(110,110,215,0.25); }
+.an-feature-kicker { font-family: 'VT323', monospace; font-size: 18px; letter-spacing: 3px; color: var(--purple-light); text-transform: uppercase; }
+.an-feature-name { font-family: 'Press Start 2P', monospace; font-size: clamp(16px, 2.2vw, 22px); color: #fff; }
+.an-feature-note { font-size: 15px; line-height: 1.6; color: var(--text); }
+.an-feature-cta { font-weight: 700; font-size: 14px; color: var(--purple-light); }
+.an-links ul { list-style: none; display: grid; gap: 8px; }
+.an-links li { font-size: 15px; color: var(--muted); }
+.an-links a { font-weight: 600; }
+.an-credits { font-size: 12px; color: var(--muted); margin: 10px 0 24px; }
+.an-back-bottom { display: inline-block; }
+
+/* ── Lightbox ── */
+.an-lightbox {
+    position: fixed; inset: 0; z-index: 50;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: rgba(0,0,0,0.9); cursor: zoom-out; padding: 20px;
+}
+.an-lightbox.open { display: flex; }
+.an-lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 8px; }
+.an-lightbox p { color: #fff; font-size: 14px; text-align: center; }
+
+/* ── Neige (snow.js) ── */
+.snow-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .an-layout { grid-template-columns: 1fr; }
+    .an-sheet { position: static; max-height: none; overflow: visible; }
+    .an-figs-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+    .an-figs-2, .an-figs-3 { grid-template-columns: 1fr; }
+    .an-brand { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .an-fig-btn img { transition: none; }
+}
+
+/* ══ Thème « noir » (ex. La Fabrique) : page plus sombre, accent vert toxique ══ */
+body.an-theme-noir {
+    --bg: #050706;
+    --purple: #5f9e3a;
+    --purple-light: #9be15d;
+    --card: rgba(20, 32, 18, 0.55);
+    --line: rgba(155, 225, 93, 0.18);
+    --text: #cfd6cc;
+    --muted: rgba(220,235,215,0.5);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(80,140,50,0.10), transparent 60%),
+        var(--bg);
+}
+.an-theme-noir .an-top { background: rgba(2,4,2,0.9); }
+.an-theme-noir .an-hero-bg { filter: brightness(.55) saturate(.8); }
+.an-theme-noir .an-hero-bg::after {
+    background:
+        radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.75) 100%),
+        linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 55%, var(--bg) 100%);
+}
+.an-theme-noir .an-title { text-shadow: 0 0 22px rgba(155,225,93,0.55), 0 4px 0 rgba(0,0,0,0.6); }
+.an-theme-noir .an-verdict { background: linear-gradient(90deg, rgba(95,158,58,0.16), transparent); }
+.an-theme-noir .an-feature {
+    background: linear-gradient(135deg, rgba(95,158,58,0.25), rgba(95,158,58,0.05));
+}
+.an-theme-noir .an-feature:hover { box-shadow: 0 8px 24px rgba(95,158,58,0.25); }
+.an-theme-noir .an-fig-btn { border-color: rgba(155,225,93,0.15); box-shadow: 0 6px 24px rgba(0,0,0,0.6); }
+.an-theme-noir .an-tag { color: #050706; }
+.an-theme-noir .snow-layer { opacity: .35; }
+
+/* ── Vidéo intégrée (YouTube, lecture auto en sourdine et en boucle) ── */
+.an-video { margin-top: 18px; }
+.an-video-frame {
+    position: relative; aspect-ratio: 16 / 9;
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: #000;
+}
+.an-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.an-video figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* ══ Thème « neon » (ex. Eggmanland) : nuit de fête foraine, néons rouges et roses ══ */
+body.an-theme-neon {
+    --bg: #0c0408;
+    --purple: #e0336b;
+    --purple-light: #ff5fa2;
+    --card: rgba(60, 12, 30, 0.5);
+    --line: rgba(255, 95, 162, 0.22);
+    --text: #ecdfe4;
+    --muted: rgba(245,220,230,0.55);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,60,90,0.14), transparent 60%),
+        var(--bg);
+}
+.an-theme-neon .an-top { background: rgba(10,2,6,0.88); }
+.an-theme-neon .an-title { text-shadow: 0 0 18px rgba(255,95,162,0.85), 0 0 40px rgba(255,60,90,0.5), 0 4px 0 rgba(0,0,0,0.5); }
+.an-theme-neon .an-verdict { background: linear-gradient(90deg, rgba(224,51,107,0.18), transparent); }
+.an-theme-neon .an-fig-btn { box-shadow: 0 6px 24px rgba(255,60,90,0.15); }
+.an-theme-neon .an-tag { color: #0c0408; }
+.an-theme-neon .snow-layer { opacity: .4; }
+
+/* ══ Thèmes par fiche — mêmes règles, couleurs différentes (variable --glow = halo du titre) ══ */
+body[class*="an-theme-"] .an-title { text-shadow: 0 0 20px var(--glow), 0 4px 0 rgba(0,0,0,0.55); }
+body[class*="an-theme-"] .an-verdict { background: linear-gradient(90deg, var(--tint), transparent); }
+body[class*="an-theme-"] .an-feature { background: linear-gradient(135deg, var(--tint), transparent); }
+body[class*="an-theme-"] .an-tag { color: var(--bg); }
+
+/* « planete » (Planet Wisp) : jungle vivante, rouge industriel d'Eggman en guide */
+body.an-theme-planete {
+    --bg: #06120c;
+    --purple: #e0532e;
+    --purple-light: #ff7a45;
+    --card: rgba(18, 44, 30, 0.55);
+    --line: rgba(120, 220, 160, 0.20);
+    --text: #dbeee2;
+    --muted: rgba(215,240,225,0.55);
+    --glow: rgba(255,122,69,0.6);
+    --tint: rgba(224,83,46,0.16);
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(80,200,140,0.14), transparent 55%),
+        radial-gradient(ellipse at 90% 10%, rgba(255,110,60,0.08), transparent 50%),
+        var(--bg);
+}
+
+/* « ville » (City Escape) : ciel de San Francisco, jaune des lignes de route */
+body.an-theme-ville {
+    --bg: #07101f;
+    --purple: #e0a800;
+    --purple-light: #ffcc33;
+    --card: rgba(22, 40, 70, 0.55);
+    --line: rgba(110, 180, 255, 0.22);
+    --text: #e2eaf5;
+    --muted: rgba(220,232,248,0.55);
+    --glow: rgba(90,170,255,0.7);
+    --tint: rgba(255,204,51,0.14);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(80,160,255,0.16), transparent 60%),
+        var(--bg);
+}
+
+/* « desert » (Strike at Karkand) : poussière, sable et kaki militaire */
+body.an-theme-desert {
+    --bg: #110f0a;
+    --purple: #a88a4a;
+    --purple-light: #d9b26a;
+    --card: rgba(52, 44, 28, 0.55);
+    --line: rgba(217, 178, 106, 0.20);
+    --text: #e8e1d2;
+    --muted: rgba(235,225,205,0.55);
+    --glow: rgba(217,178,106,0.45);
+    --tint: rgba(168,138,74,0.16);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(200,160,90,0.12), transparent 60%),
+        var(--bg);
+}
+.an-theme-desert .an-hero-bg { filter: sepia(.25) saturate(.9); }
+.an-theme-desert .snow-layer { opacity: .5; }   /* la « neige » devient de la poussière en suspension */
+
+/* halo et teinte des thèmes déjà en place (utilisés par les règles communes ci-dessus) */
+body.an-theme-noir { --glow: rgba(155,225,93,0.55); --tint: rgba(95,158,58,0.16); }
+body.an-theme-neon { --glow: rgba(255,95,162,0.85); --tint: rgba(224,51,107,0.18); }
+body.an-theme-neon .an-title { text-shadow: 0 0 18px var(--glow), 0 0 40px rgba(255,60,90,0.5), 0 4px 0 rgba(0,0,0,0.5); }
+
+/* « monde » (niveaux de Sonic Unleashed) : le bleu ciel et le bleu nuit de l'interface du jeu,
+   dans la même famille de couleurs que le portfolio */
+body.an-theme-monde {
+    --bg: #070c1f;
+    --purple: #3f7cf0;
+    --purple-light: #7fb2ff;
+    --card: rgba(30, 48, 100, 0.45);
+    --line: rgba(127, 178, 255, 0.22);
+    --text: #e3e9f7;
+    --muted: rgba(225,233,250,0.58);
+    --glow: rgba(110,170,255,0.6);
+    --tint: rgba(63,124,240,0.16);
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(80,140,255,0.18), transparent 55%),
+        radial-gradient(ellipse at 85% 8%, rgba(143,143,241,0.12), transparent 50%),
+        var(--bg);
+}
+
+/* Header en bandes verticales (plusieurs images côte à côte, séparées par un filet) */
+.an-hero-strips { display: flex; gap: 4px; background: var(--bg); transform: none; }
+.an-hero-strips > span {
+    flex: 1; min-width: 0;
+    background-size: cover; background-position: center;
+}
+.an-hero-strips::after { z-index: 1; }
+@media (max-width: 560px) { .an-hero-strips > span:nth-child(n+3) { display: none; } }

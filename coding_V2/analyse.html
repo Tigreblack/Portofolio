@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse de level design — DODÉ Lucas</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./analyse.css">
+    <script src="./niveaux-data.js" defer></script>
+    <script src="./fiche-niveau.js" defer></script>
+    <script src="./snow.js" defer></script><!-- après fiche-niveau.js : la section [data-snow] doit exister -->
+</head>
+<body>
+    <header class="an-top">
+        <a class="an-back" href="./index.html#analyses">← Retour au portfolio</a>
+        <span class="an-brand">&lt;DODÉ Lucas/&gt;</span>
+    </header>
+
+    <main id="an-root">
+        <!-- rempli par analyse.js -->
+        <!-- remplacé immédiatement par analyse.js ; ne s'affiche (après 3 s) que si les scripts n'ont pas pu tourner -->
+        <p class="an-missing an-noscript">
+            Cette fiche a besoin de JavaScript pour s'afficher.<br>
+            Ouvre-la dans un navigateur (Chrome, Firefox, Edge…) depuis le portfolio.<br>
+            <a href="./index.html#analyses">← Retour au portfolio</a>
+        </p>
+    </main>
+
+    <div class="an-lightbox" id="an-lightbox" aria-hidden="true">
+        <img id="an-lightbox-img" src="" alt="">
+        <p id="an-lightbox-cap"></p>
+    </div>
+</body>
+</html>

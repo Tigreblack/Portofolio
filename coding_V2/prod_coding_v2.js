@@ -1,14 +1,26 @@
 document.addEventListener("DOMContentLoaded", function() {
     const stmgButton = document.getElementById("STMG");
     stmgButton.addEventListener("click", function() {
-        window.location.href = "../Vienne_Select_screen/Vienne/loading/STMG/loading_stmg.html";
+        window.navigateWithLoading("../Vienne_Select_screen/Vienne/STMG.html", {
+            bg: "https://cdn-s-www.ledauphine.com/images/6645F9FB-D337-4CDF-8A7A-388E7EC8ED3C/NW_raw/la-situation-actuelle-est-inadmissible-et-dangereuse-sur-la-ligne-lyon-valence-selon-l-association-des-usagers-des-ter-de-la-vallee-du-rhone-photo-le-dl-jean-baptiste-bornier-1709663646.jpg",
+            title: "Landing on STMG.html",
+            vehicle: "../Vienne_Select_screen/Vienne/loading/STMG/train.png",
+            from: "Saint-Rambert", to: "Ella Fitzgerald", dep: "7h09", arr: "7h50",
+            barColor: "#a855f7", barBg: "#1a0030", speed: 30
+        });
     });
 });
 
 document.addEventListener("DOMContentLoaded", function() {
     const btsButton = document.getElementById("BTSSIO");
     btsButton.addEventListener("click", function() {
-        window.location.href = "../Vienne_Select_screen/Vienne/loading/BTS SIO/loading_bts.html";
+        window.navigateWithLoading("../Vienne_Select_screen/Vienne/BTSSIO.html", {
+            bg: "../Vienne_Select_screen/Vienne/loading/BTS%20SIO/sainte-colombe.jpeg",
+            title: "Landing on BTS_SIO.html",
+            vehicle: "../Vienne_Select_screen/Vienne/loading/BTS%20SIO/train.png",
+            from: "Vienne", to: "Sainte-Colombe", dep: "13h38", arr: "13h51",
+            barColor: "#a855f7", barBg: "#1a0030", speed: 30
+        });
     });
 });
 

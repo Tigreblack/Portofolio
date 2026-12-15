@@ -7,6 +7,7 @@
     <title>Carte Interactive des Stages</title>
 
     <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="news.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.maptiler.com/maptiler-sdk-js/v2.0.3/maptiler-sdk.umd.js"></script>
@@ -16,7 +17,7 @@
     
     <!-- CSS intégré -->
     <style>
-    @import url('https://fonts.cdnfonts.com/css/public-pixel');
+    @import url('pixel-font.css');
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -72,7 +73,7 @@
     .leaflet-popup-tip { background: #a855f7; }
     .leaflet-popup-close-button { color: #a855f7 !important; font-size: 18px !important; top: 4px !important; right: 6px !important; }
 
-    /* ── Légende ── */
+    /* ── Legende ── */
     #map-legend {
         position: absolute;
         bottom: 36px;
@@ -121,37 +122,144 @@
     }
     .leaflet-control-zoom a:hover { background: rgba(168,85,247,0.3) !important; }
 
-    /* ── Loading overlay ── */
-    #loading-overlay {
-        position: fixed; inset: 0; z-index: 9999;
-        background-color: rgba(5,0,20,0.97);
-        background-size: cover; background-position: center;
-        display: none; flex-direction: column; align-items: center; justify-content: center;
-        gap: clamp(16px,3vh,32px); padding: clamp(24px,5vw,80px);
-        font-family: 'Public Pixel', sans-serif;
-    }
-    .lo-header { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .lo-dots { width: 15px; height: 15px; border-radius: 50%; animation: lo-dots 1s infinite linear alternate; }
-    @keyframes lo-dots {
-        0%   { box-shadow: 20px 0 #fff, -20px 0 #ffffff20; background: #fff; }
-        33%  { box-shadow: 20px 0 #fff, -20px 0 #ffffff20; background: #ffffff20; }
-        66%  { box-shadow: 20px 0 #ffffff20, -20px 0 #fff; background: #ffffff20; }
-        100% { box-shadow: 20px 0 #ffffff20, -20px 0 #fff; background: #fff; }
-    }
-    .lo-title { color: #fff; font-family: 'Public Pixel', sans-serif; font-size: clamp(22px,4vw,35px); text-align: center; text-shadow: 2px 2px 0 #000; margin: 0; }
-    .lo-title--small { font-size: clamp(13px,2vw,16px); }
-    .lo-vehicle { width: 100px; height: 100px; object-fit: contain; animation: lo-float 1s infinite linear alternate; }
-    @keyframes lo-float { 0% { transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
-    .lo-bar-area { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
-    .lo-bar-track { width: min(600px,88vw); background: #2d0c28; border-radius: 6px; overflow: hidden; height: clamp(18px,2.5vh,26px); }
-    .lo-bar-fill { height: 100%; width: 0; background: #d51cbf; border-radius: 6px; }
-    .lo-pins { display: flex; justify-content: space-between; width: min(600px,88vw); }
-    .lo-pin-txt { color: #fff; font-family: 'Public Pixel', sans-serif; font-size: clamp(8px,1.2vw,11px); text-shadow: 1px 1px 0 #000; margin: 0; }
-    .lo-loading-txt { color: rgba(255,255,255,0.65); font-family: 'Public Pixel', sans-serif; font-size: clamp(8px,1.5vw,12px); letter-spacing: 2px; margin: 0; }
     </style>
 
 </head>
 <body>
+
+<!-- ══ INTRO BOOT ══ -->
+<div id="cv-intro">
+  <canvas id="cv-intro-canvas"></canvas>
+  <div id="cv-intro-content">
+    <div id="cv-intro-title">DODÉ.html</div>
+    <div id="cv-intro-sub">CARTE INTERACTIVE</div>
+    <div id="cv-intro-bar-wrap"><div id="cv-intro-bar"></div></div>
+    <div id="cv-intro-status">INITIALISATION...</div>
+  </div>
+</div>
+
+<style>
+#cv-intro {
+  position:fixed; inset:0; z-index:9000;
+  background:#050010;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Public Pixel','Press Start 2P',monospace;
+  transition:opacity .6s ease;
+}
+#cv-intro-canvas {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#cv-intro-content {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:18px;
+  text-align:center;
+}
+#cv-intro-title {
+  font-size:clamp(20px,4vw,42px);
+  color:#38bdf8;
+  letter-spacing:6px;
+  text-shadow:0 0 20px rgba(56,189,248,.6), 0 0 60px rgba(56,189,248,.2);
+  animation:cv-flicker 3s infinite;
+}
+#cv-intro-sub {
+  font-size:clamp(7px,1.1vw,11px);
+  color:rgba(56,189,248,.45);
+  letter-spacing:5px;
+}
+#cv-intro-bar-wrap {
+  width:min(360px,70vw); height:6px;
+  background:rgba(56,189,248,.12);
+  border-radius:3px; overflow:hidden; margin-top:8px;
+}
+#cv-intro-bar {
+  height:100%; width:0;
+  background:linear-gradient(90deg,#0ea5e9,#38bdf8,#7dd3fc);
+  box-shadow:0 0 10px #38bdf8;
+  border-radius:3px;
+  transition:width .04s linear;
+}
+#cv-intro-status {
+  font-size:clamp(6px,.9vw,9px);
+  color:rgba(56,189,248,.35);
+  letter-spacing:3px;
+  min-height:14px;
+}
+@keyframes cv-flicker {
+  0%,97%,100%{opacity:1}
+  98%{opacity:.7}
+  99%{opacity:.9}
+}
+</style>
+
+<script>
+(function(){
+  /* Retour arrière : on revient directement sur la carte, sans rejouer le chargement */
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'back_forward') {
+    var intro = document.getElementById('cv-intro');
+    intro.parentNode.removeChild(intro);
+    return;
+  }
+
+  /* ── Particules / étoiles sur le canvas intro ── */
+  var c = document.getElementById('cv-intro-canvas');
+  var ctx = c.getContext('2d');
+  var pts = [];
+  function resize(){ c.width=innerWidth; c.height=innerHeight; }
+  function mkPt(){
+    return {
+      x:Math.random()*c.width, y:Math.random()*c.height,
+      r:Math.random()*.8+.2,
+      a:Math.random()*.5+.1,
+      da:Math.random()*.008+.003,
+      vx:(Math.random()-.5)*.12, vy:(Math.random()-.5)*.12
+    };
+  }
+  resize(); window.addEventListener('resize',resize);
+  for(var i=0;i<140;i++) pts.push(mkPt());
+
+  var rafId;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.a+=p.da;
+      if(p.a>0.6||p.a<0.05) p.da*=-1;
+      if(p.x<0||p.x>c.width) p.vx*=-1;
+      if(p.y<0||p.y>c.height) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(56,189,248,'+p.a+')';
+      ctx.fill();
+    });
+    rafId = requestAnimationFrame(draw);
+  }
+  draw();
+
+  /* ── Barre + statuts ── */
+  var bar    = document.getElementById('cv-intro-bar');
+  var status = document.getElementById('cv-intro-status');
+  var msgs   = ['CHARGEMENT CARTE...','CONNEXION GPS...','SCAN DES EXPÉRIENCES...','PRÊT'];
+  var mi = 0, start = Date.now();
+  status.textContent = msgs[0];
+
+  var iv = setInterval(function(){
+    /* heure réelle : continue même si l'onglet est en arrière-plan */
+    var w = Math.min(100, (Date.now() - start) / 2000 * 100);
+    bar.style.width = w+'%';
+    var idx = Math.floor(w / 100 * (msgs.length-1));
+    if(idx !== mi){ mi=idx; status.textContent=msgs[mi]; }
+    if(w >= 100){
+      clearInterval(iv);
+      var ov = document.getElementById('cv-intro');
+      ov.style.opacity='0';
+      setTimeout(function(){
+        cancelAnimationFrame(rafId);
+        if(ov.parentNode) ov.parentNode.removeChild(ov);
+      },620);
+    }
+  }, 28);
+})();
+</script>
 
     <!--Header avec les informations importantes-->
 
@@ -161,7 +269,6 @@
             <span class="inline-info" id="desktop-contacts">
                 <ul>
                     <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
-                    <li><a href="tel:0783985785">07 83 98 57 85</a></li>
                     <li><a href="index.html">Menu principal</a></li>
                     <li><a href="./coding_V2/CV.pdf">CV</a></li>
                 </ul>
@@ -177,7 +284,6 @@
             <span class="inline-info">
                 <ul>
                     <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
-                    <li><a href="tel:0783985785">07 83 98 57 85</a></li>
                     <li><a href="index.html">Menu principal</a></li>
                     <li><a href="./coding_V2/CV.pdf">CV</a></li>
                 </ul>
@@ -185,20 +291,6 @@
         </div>
     </div>
 
-    <!-- Loading overlay -->
-    <div id="loading-overlay">
-        <div class="lo-header" id="lo-header"><div class="lo-dots"></div></div>
-        <img class="lo-vehicle" id="lo-vehicle" src="" alt="">
-        <h1 class="lo-title" id="lo-title">DODE.html</h1>
-        <div class="lo-bar-area">
-            <div class="lo-bar-track" id="lo-bar-track"><div class="lo-bar-fill" id="lo-bar-fill"></div></div>
-            <div class="lo-pins" id="lo-pins">
-                <p class="lo-pin-txt" id="lo-pin-from"></p>
-                <p class="lo-pin-txt" id="lo-pin-to"></p>
-            </div>
-            <p class="lo-loading-txt" id="lo-loading-txt">Loading...</p>
-        </div>
-    </div>
 
     <!-- Carte + légende -->
     <div id="map-wrapper">
@@ -212,6 +304,10 @@
             <div class="legend-item">
                 <div class="legend-dot" style="background:#3b82f6"></div>
                 <span>Formation</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background:#f5c87a"></div>
+                <span>Ville</span>
             </div>
         </div>
     </div>
@@ -227,6 +323,15 @@
             apiKey: key,
             style: 'https://api.maptiler.com/maps/e9c49bd0-7b3d-48f4-ac83-f4ff0b654dce/style.json?key=' + key
         }).addTo(map);
+
+        var goldIcon = new L.Icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-gold.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
 
         var greenIcon = new L.Icon({
             iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
@@ -250,42 +355,18 @@
 
         function triggerLoading(destination, el) {
             var d = (el && el.dataset) ? el.dataset : (el || {});
-            var overlay    = document.getElementById('loading-overlay');
-            var fill       = document.getElementById('lo-bar-fill');
-            var barTrack   = document.getElementById('lo-bar-track');
-            var titleEl    = document.getElementById('lo-title');
-            var vehicle    = document.getElementById('lo-vehicle');
-            var header     = document.getElementById('lo-header');
-            var pins       = document.getElementById('lo-pins');
-            var pinFrom    = document.getElementById('lo-pin-from');
-            var pinTo      = document.getElementById('lo-pin-to');
-            var loadingTxt = document.getElementById('lo-loading-txt');
-            if (d.loadingBg) {
-                overlay.style.backgroundImage    = "url('" + d.loadingBg + "')";
-                overlay.style.backgroundSize     = 'cover';
-                overlay.style.backgroundPosition = 'center';
-            } else { overlay.style.backgroundImage = ''; }
-            titleEl.textContent = d.loadingTitle || 'DODE.html';
-            var hasVehicle = !!d.loadingVehicle;
-            header.style.display  = hasVehicle ? 'flex' : 'none';
-            vehicle.style.display = hasVehicle ? 'block' : 'none';
-            if (hasVehicle) { vehicle.src = d.loadingVehicle; titleEl.classList.add('lo-title--small'); }
-            else { titleEl.classList.remove('lo-title--small'); }
-            var hasPins = !!(d.loadingFrom && d.loadingTo);
-            pins.style.display       = hasPins ? 'flex' : 'none';
-            loadingTxt.style.display = hasPins ? 'none' : 'block';
-            if (hasPins) { pinFrom.textContent = d.loadingFrom; pinTo.textContent = d.loadingTo; }
-            barTrack.style.backgroundColor = d.loadingBarBg || '#2d0c28';
-            fill.style.backgroundColor     = d.loadingBar   || '#d51cbf';
-            fill.style.width = '0%';
-            overlay.style.display = 'flex';
-            var width = 0;
-            var speed = parseInt(d.loadingSpeed || '30');
-            var interval = setInterval(function() {
-                width++;
-                fill.style.width = width + '%';
-                if (width >= 100) { clearInterval(interval); window.location.href = destination; }
-            }, speed);
+            window.navigateWithLoading(destination, {
+                bg:       d.loadingBg,
+                title:    d.loadingTitle,
+                vehicle:  d.loadingVehicle,
+                from:     d.loadingFrom,
+                to:       d.loadingTo,
+                dep:      d.loadingDep,
+                arr:      d.loadingArr,
+                barColor: d.loadingBar,
+                barBg:    d.loadingBarBg,
+                speed:    parseInt(d.loadingSpeed || '30')
+            });
         }
 
         function createMarker(coords, href, text, loading) {
@@ -297,6 +378,8 @@
                 if (loading.loadingVehicle) dataStr += ' data-loading-vehicle="' + loading.loadingVehicle + '"';
                 if (loading.loadingFrom)    dataStr += ' data-loading-from="'    + loading.loadingFrom    + '"';
                 if (loading.loadingTo)      dataStr += ' data-loading-to="'      + loading.loadingTo      + '"';
+                if (loading.loadingDep)     dataStr += ' data-loading-dep="'     + loading.loadingDep     + '"';
+                if (loading.loadingArr)     dataStr += ' data-loading-arr="'     + loading.loadingArr     + '"';
                 if (loading.loadingBar)     dataStr += ' data-loading-bar="'     + loading.loadingBar     + '"';
                 if (loading.loadingBarBg)   dataStr += ' data-loading-bar-bg="'  + loading.loadingBarBg   + '"';
                 if (loading.loadingSpeed)   dataStr += ' data-loading-speed="'   + loading.loadingSpeed   + '"';
@@ -313,16 +396,48 @@
             return marker;
         }
 
+        function createMarkerCity(coords, href, text, loading) {
+            var marker = L.marker(coords,{icon:goldIcon}).addTo(map);
+            var dataStr = '';
+            if (loading) {
+                if (loading.loadingBg)      dataStr += ' data-loading-bg="'      + loading.loadingBg      + '"';
+                if (loading.loadingTitle)   dataStr += ' data-loading-title="'   + loading.loadingTitle   + '"';
+                if (loading.loadingVehicle) dataStr += ' data-loading-vehicle="' + loading.loadingVehicle + '"';
+                if (loading.loadingFrom)    dataStr += ' data-loading-from="'    + loading.loadingFrom    + '"';
+                if (loading.loadingTo)      dataStr += ' data-loading-to="'      + loading.loadingTo      + '"';
+                if (loading.loadingDep)     dataStr += ' data-loading-dep="'     + loading.loadingDep     + '"';
+                if (loading.loadingArr)     dataStr += ' data-loading-arr="'     + loading.loadingArr     + '"';
+                if (loading.loadingBar)     dataStr += ' data-loading-bar="'     + loading.loadingBar     + '"';
+                if (loading.loadingBarBg)   dataStr += ' data-loading-bar-bg="'  + loading.loadingBarBg   + '"';
+                if (loading.loadingSpeed)   dataStr += ' data-loading-speed="'   + loading.loadingSpeed   + '"';
+            }
+            marker.bindPopup('<a href="' + href + '"' + dataStr + '>' + text + '</a>');
+            marker.on('click', function() { map.setView(coords,10,{animate:true,duration:2.5}); });
+            return marker;
+        }
+
         var stages = [
             {
                 coords: [45.29123068007458, 4.8147437606055465],
-                href: "#",
-                text: "1 Expérience (Page en construction)"
+                href: "Saint-Rambert/index.html",
+                text: "1 Expérience",
+                loading: {
+                    loadingBg:    './Saint-Rambert/loading.webp',
+                    loadingTitle: 'Saint-Rambert.html',
+                    loadingVehicle: './Vienne_Select_screen/Vienne/loading/STMG/train.png',
+                    loadingFrom:  'Vienne',
+                    loadingTo:    'Saint-Rambert',
+                    loadingDep:   '17h32',
+                    loadingArr:   '17h51',
+                    loadingBar:   '#7aab6e',
+                    loadingBarBg: '#060f04',
+                    loadingSpeed: '30'
+                }
             },
             {
                 coords: [16.239299230304255, -61.583926443686096],
                 href: "./Orange/orange_caraibes.html",
-                text: "Stage chez Orange Caraibes",
+                text: "Stage chez Orange Caraïbes",
                 loading: {
                     loadingBg:      'https://images.unsplash.com/photo-1531850039645-b21522964b91?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGxhbmUlMjBzdW5zZXR8ZW58MHx8MHx8fDA%3D',
                     loadingTitle:   'Landing on Orange.Caraibes.html',
@@ -352,6 +467,42 @@
             createMarker1(form.coords, form.href, form.text);
         });
 
+        // Villes — marqueurs dorés
+        createMarkerCity(
+            [45.7640, 4.8357],
+            'Lyon/index.html',
+            '3 Expériences',
+            {
+                loadingBg:    './Lyon/loading.webp',
+                loadingTitle: 'Lyon.html',
+                loadingVehicle: './Vienne_Select_screen/Vienne/loading/STMG/train.png',
+                loadingFrom:  'Saint-Rambert',
+                loadingTo:    'LYON',
+                loadingDep:   '19h57',
+                loadingArr:   '20h40',
+                loadingBar:   '#f5c87a',
+                loadingBarBg: '#1a0a00',
+                loadingSpeed: '30'
+            }
+        );
+
+        // ── Marqueur de quête RPG au-dessus de Lyon : signale une nouveauté ──
+        // (à retirer à la prochaine mise à jour : passer QUEST_LYON à false)
+        var QUEST_LYON = true;
+        if (QUEST_LYON) {
+            L.marker([45.7640, 4.8357], {
+                icon: L.divIcon({
+                    className: 'quest-marker',
+                    html: '<div class="quest-wrap"><span class="quest-mark">!</span><span class="quest-new">NEW</span><span class="quest-shadow"></span></div>',
+                    iconSize: [40, 48],
+                    iconAnchor: [20, 92]
+                }),
+                interactive: false,
+                keyboard: false,
+                zIndexOffset: 1000
+            }).addTo(map);
+        }
+
         // Intercepte les clics sur les liens dans les popups Leaflet
         document.getElementById('map').addEventListener('click', function(e) {
             var link = e.target.closest ? e.target.closest('a') : null;
@@ -365,5 +516,6 @@
         });
 
     </script>
+    <script src="./loading-system.js"></script>
 </body>
 </html>

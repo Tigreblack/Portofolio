@@ -1,151 +1,433 @@
-<!DOCTYPE html>   
-<html>
-    <html lang ="fr">
-        <head>
-            <meta charset ="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <link rel="stylesheet" href="vienne_select.css">
-            <link rel="stylesheet" href="../header.css">
-            <script src="../header.js"></script>
-            <link rel="icon" type="image/svg+xml" href="../coding_V2/favicon.svg">
-            <title>Vienne_Select_Screen</title>
-        </head>
-        <body>
-            <!--Header avec les informations importantes-->
-            <div class="header">
-                <div class="header-top-bar" style="display:contents">
-                    <header id="desktop-title"><span class="pseudoname">DODE Lucas</span></header>
-                    <span class="inline-info" id="desktop-contacts">
-                        <ul>
-                            <li><a href="mailto:lucas.dode26@gmail.com">lucas.dode26@gmail.com</a></li>
-                            <li><a href="tel:0783985785">07 83 98 57 85</a></li>
-                        </ul>
-                    </span>
-                </div>
-                <div class="header-top-bar" id="mobile-header-bar" style="display:none; width:100%;">
-                    <span class="pseudoname">DODE Lucas</span>
-                    <button class="header-contacts-toggle" id="contacts-toggle" aria-label="Contacts">
-                        CONTACT <span class="toggle-arrow">▼</span>
-                    </button>
-                </div>
-                <div class="header-contacts-panel" id="contacts-panel">
-                    <span class="inline-info">
-                        <ul>
-                            <li><a href="mailto:lucas.dode26@gmail.com">lucas.dode26@gmail.com</a></li>
-                            <li><a href="tel:0783985785">07 83 98 57 85</a></li>
-                        </ul>
-                    </span>
-                </div>
-            </div>
-            <!-- Les tuiles -->
-            <div class="menu-container">
-                <a href="./Vienne/STMG.html" class="tile tile1"
-                   data-loading-bg="https://cdn-s-www.ledauphine.com/images/6645F9FB-D337-4CDF-8A7A-388E7EC8ED3C/NW_raw/la-situation-actuelle-est-inadmissible-et-dangereuse-sur-la-ligne-lyon-valence-selon-l-association-des-usagers-des-ter-de-la-vallee-du-rhone-photo-le-dl-jean-baptiste-bornier-1709663646.jpg"
-                   data-loading-title="Landing on STMG.html"
-                   data-loading-vehicle="./Vienne/loading/STMG/train.png"
-                   data-loading-from="Vienne" data-loading-to="Lycée E.Fitzgerald"
-                   data-loading-bar="#00fdd7" data-loading-bar-bg="#0c292d"
-                   data-loading-speed="30">
-                    <div class="tile-pixels"></div>
-                    <div class="tile-num">01 / 03</div>
-                    <div class="tile-label">STMG<br><span style="font-size:0.7em;opacity:0.8">Bac Techno</span></div>
-                    <div class="tile-enter blink">▶ ENTRER</div>
-                </a>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../coding_V2/favicon.svg">
+  <title>Vienne — DODÉ Lucas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-                <a href="./Vienne/BTSSIO.html" class="tile tile2"
-                   data-loading-bg="./Vienne/loading/BTS SIO/sainte-colombe.jpeg"
-                   data-loading-title="Landing on BTS_SIO.html"
-                   data-loading-vehicle="./Vienne/loading/BTS SIO/train.png"
-                   data-loading-from="Vienne" data-loading-to="Sainte-Colombe"
-                   data-loading-bar="#00fdd7" data-loading-bar-bg="#0c292d"
-                   data-loading-speed="30">
-                    <div class="tile-pixels"></div>
-                    <div class="tile-num">02 / 03</div>
-                    <div class="tile-label">BTS SIO<br><span style="font-size:0.7em;opacity:0.8">Option SLAM</span></div>
-                    <div class="tile-enter blink">▶ ENTRER</div>
-                </a>
+    :root {
+      --purple: #a855f7;
+      --purple-dim: rgba(168,85,247,0.35);
+      --bg: #07000f;
+      --gold: #f5c87a;
+    }
 
-                <a href="./Vienne/Elixir.html" class="tile tile3"
-                   data-loading-bg="https://www.jazzavienne.com/sites/default/files/styles/cover_large_desktop/public/uploads/images/2023-02/%C2%A9Eliot%20Hubert%20%284%29.jpg?h=2992ba0a&itok=JGLJK8kA"
-                   data-loading-title="Landing on Elixir.html"
-                   data-loading-vehicle="./Vienne/loading/ELIXIR/train.png"
-                   data-loading-from="Vienne" data-loading-to="Elixir"
-                   data-loading-bar="#00fdd7" data-loading-bar-bg="#0c292d"
-                   data-loading-speed="30">
-                    <div class="tile-pixels"></div>
-                    <div class="tile-num">03 / 03</div>
-                    <div class="tile-label">Elixir<br>Creation<br><span style="font-size:0.7em;opacity:0.8">Stage Web</span></div>
-                    <div class="tile-enter blink">▶ ENTRER</div>
-                </a>
-            </div>
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Press Start 2P', monospace;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-            <!-- Loading overlay -->
-            <div id="loading-overlay">
-                <img class="lo-vehicle" id="lo-vehicle" src="" alt="">
-                <div class="lo-header" id="lo-header"><div class="lo-dots"></div></div>
-                <h1 class="lo-title" id="lo-title">DODE.html</h1>
-                <div class="lo-bar-area">
-                    <div class="lo-bar-track" id="lo-bar-track"><div class="lo-bar-fill" id="lo-bar-fill"></div></div>
-                    <div class="lo-pins" id="lo-pins">
-                        <p class="lo-pin-txt" id="lo-pin-from"></p>
-                        <p class="lo-pin-txt" id="lo-pin-to"></p>
-                    </div>
-                    <p class="lo-loading-txt" id="lo-loading-txt">Loading...</p>
-                </div>
-            </div>
+    /* ── Back button ── */
+    .back-btn {
+      position: fixed; top: 18px; left: 20px; z-index: 100;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px; color: rgba(255,255,255,0.55);
+      text-decoration: none; letter-spacing: 1px;
+      transition: color .2s;
+    }
+    .back-btn:hover { color: var(--purple); }
 
-            <script>
-                function triggerLoading(destination, el) {
-                    var d = (el && el.dataset) ? el.dataset : (el || {});
-                    var overlay    = document.getElementById('loading-overlay');
-                    var fill       = document.getElementById('lo-bar-fill');
-                    var barTrack   = document.getElementById('lo-bar-track');
-                    var titleEl    = document.getElementById('lo-title');
-                    var vehicle    = document.getElementById('lo-vehicle');
-                    var header     = document.getElementById('lo-header');
-                    var pins       = document.getElementById('lo-pins');
-                    var pinFrom    = document.getElementById('lo-pin-from');
-                    var pinTo      = document.getElementById('lo-pin-to');
-                    var loadingTxt = document.getElementById('lo-loading-txt');
-                    if (d.loadingBg) {
-                        overlay.style.backgroundImage    = "url('" + d.loadingBg + "')";
-                        overlay.style.backgroundSize     = 'cover';
-                        overlay.style.backgroundPosition = 'center';
-                    } else { overlay.style.backgroundImage = ''; }
-                    titleEl.textContent = d.loadingTitle || 'DODE.html';
-                    var hasVehicle = !!d.loadingVehicle;
-                    header.style.display  = hasVehicle ? 'flex' : 'none';
-                    vehicle.style.display = hasVehicle ? 'block' : 'none';
-                    if (hasVehicle) { vehicle.src = d.loadingVehicle; titleEl.classList.add('lo-title--small'); }
-                    else { titleEl.classList.remove('lo-title--small'); }
-                    var hasPins = !!(d.loadingFrom && d.loadingTo);
-                    pins.style.display       = hasPins ? 'flex' : 'none';
-                    loadingTxt.style.display = hasPins ? 'none' : 'block';
-                    if (hasPins) { pinFrom.textContent = d.loadingFrom; pinTo.textContent = d.loadingTo; }
-                    barTrack.style.backgroundColor = d.loadingBarBg || '#2d0c28';
-                    fill.style.backgroundColor     = d.loadingBar   || '#d51cbf';
-                    fill.style.width = '0%';
-                    overlay.style.display = 'flex';
-                    var width = 0;
-                    var speed = parseInt(d.loadingSpeed || '30');
-                    var interval = setInterval(function() {
-                        width++;
-                        fill.style.width = width + '%';
-                        if (width >= 100) { clearInterval(interval); window.location.replace(destination); }
-                    }, speed);
-                }
+    /* ── Hero plein écran ── */
+    .hero {
+      position: fixed; inset: 0; z-index: 0;
+      overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute; inset: 0;
+      background-image: url('https://cdn-s-www.ledauphine.com/images/45576B00-161D-4EB3-B4CC-6DEF648E9E6F/NW_raw/le-festival-jazz-a-vienne-2021-ne-ressemblera-a-aucune-des-editions-precedentes-mais-tout-sera-fait-pour-que-le-public-profite-des-concerts-malgre-le-contexte-sanitaire-photo-archives-le-dl-mona-blanchet-1656350716.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: contrast(1.1) saturate(1.2) brightness(0.85);
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06) translateX(-1%); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(7,0,15,0.5) 0%,
+        rgba(7,0,15,0.1) 40%,
+        rgba(7,0,15,0.6) 100%
+      );
+    }
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(7,0,15,0.55) 100%);
+    }
 
-                document.addEventListener('DOMContentLoaded', function() {
-                    document.querySelectorAll('.tile').forEach(function(tile) {
-                        tile.addEventListener('click', function(e) {
-                            var dest = tile.getAttribute('href');
-                            if (!dest || dest === '#') return;
-                            e.preventDefault();
-                            triggerLoading(dest, tile);
-                        });
-                    });
-                });
-            </script>
-        </body>
-    </html>
+    /* Rayon lumière jazz */
+    .jazz-ray {
+      position: absolute; inset: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .jazz-ray::before {
+      content: '';
+      position: absolute;
+      top: -20%; left: 55%;
+      width: 22%; height: 160%;
+      background: linear-gradient(to right,
+        transparent,
+        rgba(245,180,80,0.04) 20%,
+        rgba(255,210,120,0.11) 50%,
+        rgba(245,180,80,0.04) 80%,
+        transparent
+      );
+      transform: skewX(-12deg);
+      filter: blur(10px);
+      animation: jazzBreath 7s ease-in-out infinite;
+    }
+    @keyframes jazzBreath {
+      0%,100% { opacity: .6; }
+      50%     { opacity: 1; }
+    }
+
+    /* Particules chaudes */
+    #vienne-canvas {
+      position: absolute; inset: 0;
+      pointer-events: none; width: 100%; height: 100%;
+    }
+
+    /* ── Layout principal ── */
+    .page {
+      position: relative; z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 20px 20px;
+      gap: 16px;
+    }
+
+    /* Titre */
+    .page-header {
+      padding-top: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .page-eyebrow {
+      font-family: 'VT323', monospace;
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--purple);
+      letter-spacing: 4px;
+      opacity: .8;
+    }
+    .page-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(18px, 3vw, 28px);
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(168,85,247,0.4);
+    }
+    .page-sub {
+      font-family: 'VT323', monospace;
+      font-size: clamp(14px, 2vw, 18px);
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 3px;
+      margin-top: 2px;
+    }
+
+    /* ── Tiles ── */
+    .menu-container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 20px;
+      text-decoration: none;
+      background-size: cover;
+      background-position: center;
+      font-family: 'Press Start 2P', monospace;
+      color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--purple-dim);
+      box-shadow: 0 0 24px rgba(168,85,247,0.08), inset 0 0 30px rgba(0,0,0,0.3);
+      transition: transform .4s cubic-bezier(.4,0,.2,1), box-shadow .4s, border-color .4s, filter .4s;
+      cursor: pointer;
+    }
+
+    .tile1 { background-image: url('https://cdn-s-www.ledauphine.com/images/1A9B60BA-B85F-4AFC-8B6F-61BE5D43931D/NW_raw/le-lycee-ella-fitzgerald-a-saint-romain-en-gal-photo-le-dl-clement-grillet-1604341129.jpg'); }
+    .tile2 { background-image: url('https://www.pilat-tourisme.fr/sites/pilat-tourisme/files/styles/ratio_16_9_xl/public/content/images/passerelle_viennec_cralvarez.jpg?itok=S0SK-nbQ'); }
+    .tile3 { background-image: url('https://static.wixstatic.com/media/4e6a02_58b9a064d66f46dcb974c4ddc1468b3c~mv2.jpg/v1/fill/w_2500,h_1668,al_c/4e6a02_58b9a064d66f46dcb974c4ddc1468b3c~mv2.jpg'); background-position: center; }
+
+    .tile::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.0) 0%, rgba(7,0,20,0.85) 100%);
+      z-index: 0;
+      transition: opacity .4s;
+    }
+    .tile::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.3);
+      transition: background .4s;
+      z-index: 0;
+    }
+    .tile:hover::after { background: rgba(0,0,0,0); }
+    .tile > * { position: relative; z-index: 2; }
+
+    /* Grille pixel déco */
+    .tile-pixels {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(168,85,247,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0;
+      transition: opacity .4s;
+      z-index: 1;
+    }
+    .tile:hover .tile-pixels { opacity: 1; }
+
+    /* Lueur purple sur le bord haut au hover */
+    .tile-glow {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--purple), transparent);
+      opacity: 0;
+      transition: opacity .4s;
+      z-index: 3;
+    }
+    .tile:hover .tile-glow { opacity: 1; }
+
+    .tile-num {
+      position: absolute; top: 14px; left: 16px;
+      font-size: 9px;
+      color: rgba(168,85,247,0.75);
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 0 #000;
+      z-index: 2;
+    }
+    .tile-label {
+      font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+      line-height: 1.8;
+      text-shadow: 2px 2px 0 #000, 0 0 14px rgba(168,85,247,0.3);
+      margin-bottom: 4px;
+      z-index: 2;
+    }
+    .tile-sub {
+      font-family: 'VT323', monospace;
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 2px;
+      margin-top: -2px;
+      z-index: 2;
+    }
+    .tile-enter {
+      font-size: 8px;
+      color: rgba(255,255,255,0);
+      letter-spacing: 1px;
+      margin-top: 8px;
+      transition: color .3s;
+      z-index: 2;
+    }
+    .tile:hover .tile-enter { color: rgba(255,255,255,0.7); }
+    .tile:hover .tile-enter.blink { animation: blink .9s step-end infinite; }
+
+    @keyframes blink {
+      0%,100% { opacity:1; }
+      50%     { opacity:0; }
+    }
+
+    .tile:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: var(--purple);
+      box-shadow: 0 0 40px rgba(168,85,247,0.4), 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .menu-container:hover .tile:not(:hover) {
+      filter: brightness(.4);
+      border-color: rgba(168,85,247,0.08);
+    }
+
+
+    @media (max-width: 700px) {
+      .menu-container { grid-template-columns: 1fr; gap: 10px; overflow-y: auto; }
+      .tile { min-height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="#" onclick="history.length>1?history.back():window.location.href='../STAGE_CV.html';return false;">◀ RETOUR</a>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-vignette"></div>
+    <div class="jazz-ray"></div>
+    <canvas id="vienne-canvas"></canvas>
+  </div>
+
+  <!-- Contenu -->
+  <div class="page">
+    <div class="page-header">
+      <div class="page-eyebrow">Isère · Rhône</div>
+      <div class="page-title">VIENNE</div>
+      <div class="page-sub">3 Expériences · Select</div>
+    </div>
+
+    <div class="menu-container">
+      <a href="./Vienne/STMG.html" class="tile tile1"
+         data-loading-bg="https://cdn-s-www.ledauphine.com/images/6645F9FB-D337-4CDF-8A7A-388E7EC8ED3C/NW_raw/la-situation-actuelle-est-inadmissible-et-dangereuse-sur-la-ligne-lyon-valence-selon-l-association-des-usagers-des-ter-de-la-vallee-du-rhone-photo-le-dl-jean-baptiste-bornier-1709663646.jpg"
+         data-loading-title="Landing on STMG.html"
+         data-loading-vehicle="./Vienne/loading/STMG/train.png"
+         data-loading-from="Saint-Rambert" data-loading-to="Ella Fitzgerald"
+         data-loading-dep="7h09" data-loading-arr="7h50"
+         data-loading-bar="#a855f7" data-loading-bar-bg="#1a0030"
+         data-loading-speed="30">
+        <div class="tile-pixels"></div>
+        <div class="tile-glow"></div>
+        <div class="tile-num">01 / 03</div>
+        <div class="tile-label">STMG</div>
+        <div class="tile-sub">Bac Techno</div>
+        <div class="tile-enter blink">▶ ENTRER</div>
+      </a>
+
+      <a href="./Vienne/BTSSIO.html" class="tile tile2"
+         data-loading-bg="./Vienne/loading/BTS SIO/sainte-colombe.jpeg"
+         data-loading-title="Landing on BTS_SIO.html"
+         data-loading-vehicle="./Vienne/loading/BTS SIO/train.png"
+         data-loading-from="Vienne" data-loading-to="Sainte-Colombe"
+         data-loading-dep="13h38" data-loading-arr="13h51"
+         data-loading-bar="#a855f7" data-loading-bar-bg="#1a0030"
+         data-loading-speed="30">
+        <div class="tile-pixels"></div>
+        <div class="tile-glow"></div>
+        <div class="tile-num">02 / 03</div>
+        <div class="tile-label">BTS SIO</div>
+        <div class="tile-sub">Option SLAM</div>
+        <div class="tile-enter blink">▶ ENTRER</div>
+      </a>
+
+      <a href="./Vienne/Elixir.html" class="tile tile3"
+         data-loading-bg="https://static.wixstatic.com/media/4e6a02_58b9a064d66f46dcb974c4ddc1468b3c~mv2.jpg/v1/fill/w_2500,h_1668,al_c/4e6a02_58b9a064d66f46dcb974c4ddc1468b3c~mv2.jpg"
+         data-loading-title="Landing on Elixir.html"
+         data-loading-vehicle="./Vienne/loading/ELIXIR/train.png"
+         data-loading-from="Saint-Rambert" data-loading-to="Elixir"
+         data-loading-dep="8h05" data-loading-arr="8h45"
+         data-loading-bar="#a855f7" data-loading-bar-bg="#1a0030"
+         data-loading-speed="30">
+        <div class="tile-pixels"></div>
+        <div class="tile-glow"></div>
+        <div class="tile-num">03 / 03</div>
+        <div class="tile-label">ELIXIR</div>
+        <div class="tile-sub">Stage Web</div>
+        <div class="tile-enter blink">▶ ENTRER</div>
+      </a>
+    </div>
+  </div>
+
+
+  <script>
+  /* ── Particules jazz : lumières chaudes ── */
+  (function() {
+    const canvas = document.getElementById('vienne-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, pts = [];
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+
+    function mkPt() {
+      const warm = Math.random() < 0.3;
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.3,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: -(Math.random() * 0.2 + 0.03),
+        alpha: Math.random() * 0.35 + 0.08,
+        life: Math.random(),
+        wobble: Math.random() * Math.PI * 2,
+        wSpeed: Math.random() * 0.01 + 0.003,
+        warm,
+        blink: Math.random() * 0.015 + 0.006,
+        blinkPhase: Math.random() * Math.PI * 2,
+      };
+    }
+
+    function init() { resize(); pts = Array.from({length: 60}, mkPt); }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(p => {
+        p.wobble += p.wSpeed;
+        p.x += p.vx + Math.sin(p.wobble) * 0.12;
+        p.y += p.vy;
+        p.life -= 0.0012;
+        if (p.life <= 0 || p.y < -10) { Object.assign(p, mkPt()); p.y = H + 5; return; }
+        const a = Math.min(p.life * 4, 1) * p.alpha * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * p.blink + p.blinkPhase)));
+        if (p.warm) {
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+          g.addColorStop(0, `rgba(255,180,80,${a})`);
+          g.addColorStop(1, 'transparent');
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
+          ctx.fillStyle = g; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.warm ? `rgba(255,200,100,${a})` : `rgba(200,160,255,${a * 0.6})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+
+    init();
+    window.addEventListener('resize', init);
+    requestAnimationFrame(draw);
+  })();
+
+  /* ── Loading ── */
+  function triggerLoading(destination, el) {
+    var d = (el && el.dataset) ? el.dataset : (el || {});
+    window.navigateWithLoading(destination, {
+      bg:       d.loadingBg,
+      title:    d.loadingTitle,
+      vehicle:  d.loadingVehicle,
+      from:     d.loadingFrom,
+      to:       d.loadingTo,
+      dep:      d.loadingDep,
+      arr:      d.loadingArr,
+      barColor: d.loadingBar,
+      barBg:    d.loadingBarBg,
+      speed:    parseInt(d.loadingSpeed || '30')
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.tile').forEach(function(tile) {
+      tile.addEventListener('click', function(e) {
+        var dest = tile.getAttribute('href');
+        if (!dest || dest === '#') return;
+        e.preventDefault();
+        triggerLoading(dest, tile);
+      });
+    });
+  });
+  </script>
+  <script src="../loading-system.js"></script>
+</body>
 </html>

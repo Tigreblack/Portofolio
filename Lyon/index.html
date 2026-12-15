@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../coding_V2/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+  <title>Lyon — DODÉ Lucas</title>
+  <style>
+    :root {
+      --gold: #f5c87a;
+      --bg: #07070f;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      background:var(--bg); color:#e2e8f0;
+      font-family:'Press Start 2P',monospace;
+      overflow-x:hidden;
+    }
+
+    /* ═══════════ GLOBAL SCANLINES ═══════════ */
+    body::after {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:9999;
+      background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.045) 3px,rgba(0,0,0,0.045) 4px);
+    }
+
+    /* ═══════════ BACK BTN ═══════════ */
+    .back-btn {
+      position:fixed; top:18px; left:22px; z-index:1000;
+      font-size:8px; color:rgba(255,255,255,0.3); text-decoration:none;
+      letter-spacing:2px; transition:color .2s;
+    }
+    .back-btn:hover { color:#fff; }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    .hero {
+      position:relative; min-height:100vh;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+
+    /* Photo de fond — filtrée pour améliorer rendu */
+    .hero-photo {
+      position:absolute; inset:0; z-index:0;
+      background:url('lyon-night.webp') center 40% / cover no-repeat;
+      animation:kenBurns 20s ease-in-out infinite alternate;
+      filter:contrast(1.18) saturate(1.25) brightness(1.06);
+    }
+    @keyframes kenBurns {
+      from { transform:scale(1); }
+      to   { transform:scale(1.06) translateX(-12px); }
+    }
+
+    /* Grain — casse les artefacts JPEG */
+    .hero-grain {
+      position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.06;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation:grainAnim .07s steps(1) infinite;
+    }
+    @keyframes grainAnim {
+      0%{background-position:0 0} 20%{background-position:50% 20%}
+      40%{background-position:80% 70%} 60%{background-position:10% 50%}
+      80%{background-position:60% 90%} 100%{background-position:30% 40%}
+    }
+
+    /* Halo chaud de la ville (lumière orange qui monte) */
+    .city-haze {
+      position:absolute; bottom:18%; left:0; right:0; z-index:2;
+      height:50%; pointer-events:none;
+      background:
+        radial-gradient(ellipse 80% 60% at 48% 100%, rgba(255,145,40,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 38% 85%, rgba(255,100,20,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 30% 25% at 65% 80%, rgba(255,180,60,0.08) 0%, transparent 60%);
+      filter:blur(18px);
+    }
+
+    /* Overlay sombre */
+    .hero-overlay {
+      position:absolute; inset:0; z-index:3;
+      background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.42) 0%,
+        rgba(0,0,0,0.12) 30%,
+        rgba(0,0,0,0.50) 68%,
+        rgba(7,7,15,0.97) 100%
+      );
+    }
+
+    /* Canvas étoiles + particules */
+    #stars { position:absolute; inset:0; z-index:4; pointer-events:none; width:100%; height:100%; }
+
+
+    /* Grille perspective (l'effet rayée) */
+    .hero-grid {
+      position:absolute; bottom:0; left:0; right:0;
+      height:52%; z-index:5; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,160,50,0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,160,50,0.11) 1px, transparent 1px);
+      background-size:52px 52px;
+      transform:perspective(560px) rotateX(44deg) scaleY(2.4);
+      transform-origin:center 100%;
+      animation:gridDrift 5s linear infinite;
+      mask-image:linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 75%);
+      -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 75%);
+    }
+    @keyframes gridDrift {
+      from { background-position:0 0; }
+      to   { background-position:0 52px; }
+    }
+
+    /* Éclats bokeh fixes */
+    .bokeh {
+      position:absolute; border-radius:50%;
+      filter:blur(55px); pointer-events:none; z-index:4;
+      animation:bokehFloat linear infinite;
+    }
+    @keyframes bokehFloat {
+      0%,100%{transform:translateY(0) translateX(0)}
+      33%{transform:translateY(-14px) translateX(8px)}
+      66%{transform:translateY(8px) translateX(-6px)}
+    }
+
+    /* ── Halos des tours ── */
+    .tower-glow {
+      position:absolute; border-radius:50%;
+      pointer-events:none; z-index:4;
+      animation:towerPulse ease-in-out infinite;
+    }
+    @keyframes towerPulse {
+      0%,100%{opacity:.7} 50%{opacity:1}
+    }
+
+    /* ── Piliers de lumière montants ── */
+    .light-pillar {
+      position:absolute; bottom:30%; z-index:4; pointer-events:none;
+      width:3px; border-radius:2px;
+      animation:pillarFlicker ease-in-out infinite;
+    }
+    @keyframes pillarFlicker {
+      0%,100%{opacity:.6; transform:scaleX(1)}
+      30%{opacity:1; transform:scaleX(1.5)}
+      60%{opacity:.4; transform:scaleX(0.8)}
+    }
+
+    /* ── Aurora / ciel de ville ── */
+    .aurora {
+      position:absolute; z-index:3; pointer-events:none;
+      border-radius:50%; filter:blur(70px);
+      animation:auroraMove ease-in-out infinite alternate;
+    }
+    @keyframes auroraMove {
+      from{transform:translateX(0) scaleX(1)}
+      to  {transform:translateX(30px) scaleX(1.08)}
+    }
+
+    /* ── Reflet grille sur les nœuds ── */
+    .grid-flare {
+      position:absolute; border-radius:50%;
+      pointer-events:none; z-index:5;
+      filter:blur(8px);
+      animation:flareAnim ease-in-out infinite;
+    }
+    @keyframes flareAnim {
+      0%,100%{opacity:0} 50%{opacity:.6}
+    }
+
+    /* Contenu hero */
+    .hero-content {
+      position:relative; z-index:5;
+      text-align:center;
+      padding:clamp(20px,5vh,60px) clamp(20px,5vw,60px);
+    }
+    .hero-eyebrow {
+      font-family:'VT323',monospace;
+      font-size:clamp(14px,2vw,20px);
+      letter-spacing:5px; color:rgba(245,200,122,0.55);
+      margin-bottom:20px;
+    }
+    .hero-title {
+      font-size:clamp(42px,12vw,120px);
+      letter-spacing:clamp(8px,3vw,28px);
+      color:#fff;
+      text-shadow:
+        0 0 12px rgba(245,200,122,0.6),
+        0 0 40px rgba(245,200,122,0.25),
+        4px 4px 0 rgba(0,0,0,0.6);
+      animation:titlePulse 4s ease-in-out infinite;
+    }
+    @keyframes titlePulse {
+      0%,100% { filter:brightness(1); }
+      50%     { filter:brightness(1.12) drop-shadow(0 0 18px rgba(245,200,122,0.5)); }
+    }
+    .hero-sub {
+      font-family:'VT323',monospace;
+      font-size:clamp(14px,2vw,20px);
+      color:rgba(255,255,255,0.3); letter-spacing:4px;
+      margin-top:16px;
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+      z-index:5; font-family:'VT323',monospace;
+      font-size:clamp(12px,1.6vw,16px); letter-spacing:3px;
+      color:rgba(255,255,255,0.2);
+      animation:blink 2.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:.2} 50%{opacity:.6} }
+
+    /* ══════════════════════════════════════════
+       SECTIONS CHAPITRES
+    ══════════════════════════════════════════ */
+    .chapter {
+      position:relative; min-height:0;
+      display:flex; align-items:center;
+      padding:clamp(60px,10vh,120px) clamp(24px,8vw,120px);
+      overflow:hidden;
+    }
+    .chapter:nth-child(odd) { background:var(--bg); }
+    .chapter:nth-child(even) {
+      background:linear-gradient(135deg, #090912 0%, #0d0d1a 100%);
+    }
+
+    /* Grille déco en fond de chaque chapitre */
+    .chapter::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(245,200,122,0.03) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(245,200,122,0.03) 1px, transparent 1px);
+      background-size:52px 52px;
+      animation:gridDrift 10s linear infinite;
+    }
+
+    .chapter-inner {
+      position:relative; z-index:2;
+      max-width:720px;
+      opacity:0; transform:translateY(40px);
+      transition:opacity .7s ease, transform .7s ease;
+    }
+    .chapter-inner.visible { opacity:1; transform:translateY(0); }
+
+    .ch-num {
+      font-size:clamp(7px,.9vw,9px); letter-spacing:4px;
+      color:rgba(245,200,122,0.35); margin-bottom:14px;
+    }
+    .ch-period {
+      font-family:'VT323',monospace; font-size:clamp(16px,2.2vw,24px);
+      letter-spacing:3px; color:rgba(245,200,122,0.6);
+      margin-bottom:10px;
+    }
+    .ch-title {
+      font-size:clamp(11px,1.8vw,20px); letter-spacing:3px; color:#fff;
+      text-shadow:0 0 20px rgba(245,200,122,0.2);
+      margin-bottom:20px; line-height:1.6;
+    }
+    .ch-divider {
+      width:48px; height:1px;
+      background:linear-gradient(to right,rgba(245,200,122,0.6),transparent);
+      margin-bottom:20px;
+    }
+    .ch-desc {
+      font-family:'VT323',monospace; font-size:clamp(17px,2.2vw,24px);
+      color:rgba(255,255,255,.58); line-height:1.6; margin-bottom:24px;
+    }
+    .ch-tags { display:flex; gap:8px; flex-wrap:wrap; }
+    .ch-tag {
+      font-family:'VT323',monospace; font-size:clamp(12px,1.5vw,16px);
+      color:rgba(245,200,122,0.45);
+      border:1px solid rgba(245,200,122,0.18);
+      padding:3px 12px; letter-spacing:1px;
+    }
+
+
+
+    /* Influence Games : boucle, leviers, prototype */
+    .ig-loop { margin:4px 0 22px; padding:16px 18px; border:1px solid rgba(245,200,122,0.18); background:rgba(245,200,122,0.03); }
+    .ig-loop-title { font-size:clamp(6px,.8vw,8px); letter-spacing:3px; color:rgba(245,200,122,0.6); margin-bottom:12px; }
+    .ig-loop ol { list-style:none; counter-reset:ig; display:flex; flex-direction:column; gap:8px; }
+    .ig-loop li { counter-increment:ig; font-family:'VT323',monospace; font-size:clamp(16px,1.9vw,20px); color:rgba(255,255,255,.75); display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; }
+    .ig-loop li::before { content:counter(ig); font-family:'Press Start 2P',monospace; font-size:9px; color:#07070f; background:var(--gold); padding:4px 6px 3px; }
+    .ig-loop li span { color:rgba(245,200,122,0.7); font-size:.9em; }
+    .ig-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+    .ig-card { font-family:'VT323',monospace; font-size:clamp(15px,1.7vw,18px); line-height:1.35; color:rgba(255,255,255,.58); padding:12px 14px; border-left:2px solid var(--gold); background:rgba(255,255,255,0.02); }
+    .ig-card b { display:block; font-family:'Press Start 2P',monospace; font-weight:400; font-size:clamp(7px,.9vw,9px); letter-spacing:2px; color:#fff; margin-bottom:8px; }
+    .ig-proto { margin:0 0 22px; }
+    .ig-proto img { display:block; width:100%; border:1px solid rgba(245,200,122,0.2); }
+    .ig-proto figcaption { font-family:'VT323',monospace; font-size:16px; color:rgba(255,255,255,.4); margin-top:8px; }
+    @media (max-width:560px) { .ig-grid { grid-template-columns:1fr; } }
+
+    /* Aftermath Crew : galerie */
+    .ac-gallery { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+    .ac-gallery figure { margin:0; }
+    .ac-gallery .ac-wide { grid-column:1 / -1; }
+    .ac-gallery img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border:1px solid rgba(245,200,122,0.2); background:#111; }
+    .ac-gallery .ac-wide img { aspect-ratio:auto; }
+    .ac-gallery figcaption { font-family:'VT323',monospace; font-size:15px; color:rgba(255,255,255,.4); margin-top:6px; }
+    .ac-gallery.rb-plan { align-items:start; }
+    .ac-gallery.rb-plan img { aspect-ratio:auto; object-fit:contain; }
+    .sa-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:22px; }
+    .sa-steps figure { margin:0; }
+    .sa-steps img { display:block; width:100%; background:#fff; border:1px solid rgba(245,200,122,0.2); }
+    .sa-steps figcaption { font-family:'VT323',monospace; font-size:15px; color:rgba(255,255,255,.45); margin-top:6px; }
+    @media (max-width:560px) { .sa-steps { grid-template-columns:1fr 1fr; } }
+    @media (max-width:560px) { .ac-gallery { grid-template-columns:1fr; } }
+
+    /* Aftermath Crew : rôle, équipe, crédits */
+    .ac-role, .ac-team { margin:0 0 18px; padding:16px 18px; border:1px solid rgba(245,200,122,0.18); border-left:3px solid var(--gold); background:rgba(245,200,122,0.03); }
+    .ac-role-title { font-size:clamp(6px,.8vw,8px); letter-spacing:3px; color:rgba(245,200,122,0.7); margin-bottom:12px; }
+    .ac-role p { font-family:'VT323',monospace; font-size:clamp(16px,1.9vw,20px); line-height:1.45; color:rgba(255,255,255,.75); margin-bottom:14px; }
+    .ac-uml { display:block; text-decoration:none; }
+    .ac-uml img { display:block; width:100%; background:#fff; border:1px solid rgba(245,200,122,0.2); transition:border-color .2s; }
+    .ac-uml:hover img { border-color:var(--gold); }
+    .ac-uml span { display:block; font-family:'VT323',monospace; font-size:15px; color:rgba(255,255,255,.4); margin-top:6px; }
+    .ac-team ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; }
+    .ac-team li { font-family:'VT323',monospace; font-size:clamp(14px,1.6vw,17px); color:rgba(255,255,255,.5); line-height:1.25; }
+    .ac-team li b { display:block; font-weight:400; color:#fff; font-size:1.1em; }
+    .ac-credit { font-family:'VT323',monospace; font-size:clamp(16px,1.9vw,20px); color:rgba(255,255,255,.7); margin:6px 0 12px; }
+    .ac-credit b { font-weight:400; color:var(--gold); }
+    @media (max-width:560px) { .ac-team ul { grid-template-columns:1fr; } }
+    /* Box « check TomoTomo » : mène à la page du jeu */
+    .tomo-box {
+      display:grid; grid-template-columns:minmax(0,220px) 1fr; gap:20px; align-items:center;
+      margin-top:30px; padding:14px;
+      text-decoration:none; color:#fff;
+      border:1px solid rgba(255,45,120,0.35);
+      border-left:3px solid #ff2d78;
+      background:linear-gradient(135deg, rgba(255,45,120,0.08), rgba(0,245,255,0.04));
+      transition:transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .tomo-box:hover { transform:translateY(-3px); border-color:rgba(255,45,120,0.7); box-shadow:0 0 28px rgba(255,45,120,0.25); }
+    .tomo-box-img {
+      aspect-ratio:16/10;
+      background:url('../Gaming/tomo_1.jpg') center / cover no-repeat;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    .tomo-box-kicker { font-size:clamp(6px,.8vw,8px); letter-spacing:3px; color:#00f5ff; margin-bottom:10px; }
+    .tomo-box-title { font-size:clamp(13px,2vw,20px); letter-spacing:3px; text-shadow:3px 3px 0 #000, 0 0 24px rgba(255,45,120,0.6); margin-bottom:10px; }
+    .tomo-box-sub { font-family:'VT323',monospace; font-size:clamp(16px,2vw,20px); color:rgba(255,255,255,.65); line-height:1.3; margin-bottom:14px; }
+    .tomo-box-cta {
+      display:inline-block; font-size:clamp(6px,.8vw,8px); letter-spacing:2px;
+      color:#07070f; background:#ff2d78; padding:9px 14px;
+      clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+      transition:background .2s;
+    }
+    .tomo-box:hover .tomo-box-cta { background:#00f5ff; }
+    @media (max-width:560px) { .tomo-box { grid-template-columns:1fr; } }
+    .cw-box { margin:0 0 22px; border-color:rgba(14,165,233,0.4); border-left-color:#0ea5e9; background:linear-gradient(135deg, rgba(14,165,233,0.1), rgba(245,200,122,0.04)); }
+    .cw-box:hover { border-color:rgba(14,165,233,0.8); box-shadow:0 0 28px rgba(14,165,233,0.25); }
+    .cw-box-img { background-image:url('../Projet_perso/Unity/clumsy-waiter/salle.jpg'); }
+    .cw-box .tomo-box-cta { background:#0ea5e9; }
+    .cw-box:hover .tomo-box-cta { background:var(--gold); }
+    /* Box « projet secret » : image presque éteinte, signal perdu */
+    .secret-box { margin:0 0 22px; border-color:rgba(255,45,120,0.4); }
+    .secret-box-img {
+      position:relative; display:flex; align-items:center; justify-content:center;
+      background:#000 url('../Projet_perso/Unity/projet-secret/modele.png') center / cover no-repeat;
+    }
+    .secret-box-img::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.82); backdrop-filter:blur(3px); animation:secretFlick 6s infinite steps(1); }
+    .secret-box-img span {
+      position:relative; font-size:clamp(6px,.8vw,8px); letter-spacing:2px; color:rgba(255,255,255,.8);
+      text-shadow:2px 0 #ff2d78, -2px 0 #00f5ff;
+    }
+    @keyframes secretFlick { 0%,88%,100% { opacity:1; } 90% { opacity:.25; } 92% { opacity:.9; } 94% { opacity:.4; } }
+    @media (prefers-reduced-motion:reduce) { .secret-box-img::before { animation:none; } }
+
+    /* ── Sur PC : les chapitres prennent toute la largeur ── */
+    .chapter-inner { max-width:1180px; width:100%; margin:0 auto; }
+    .ch-desc { max-width:980px; }
+    .ig-grid { grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+    .ac-gallery { grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); }
+    .ac-gallery.rb-plan { grid-template-columns:1fr 1fr; }
+    .ac-team ul { grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
+
+    /* ── Image d'en-tête de chaque projet ── */
+    .ch-cover {
+      position:relative; aspect-ratio:21/8; margin-bottom:28px;
+      background:#111 var(--img) center / cover no-repeat;
+      border:1px solid rgba(245,200,122,0.2);
+      overflow:hidden;
+    }
+    .ch-cover::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(7,7,15,0.75), transparent 55%);
+    }
+    .ch-cover.contain { background-size:contain; background-color:#fff; }
+    @media (max-width:700px) {
+      .ch-cover { aspect-ratio:16/9; }
+      .ac-gallery, .ac-gallery.rb-plan { grid-template-columns:1fr; }
+    }
+    /* Numéro déco large en arrière-plan */
+    .ch-bg-num {
+      position:absolute; right:clamp(20px,6vw,80px); top:50%;
+      transform:translateY(-50%);
+      font-size:clamp(100px,20vw,220px);
+      color:rgba(245,200,122,0.03);
+      pointer-events:none; user-select:none;
+      line-height:1; z-index:1;
+    }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    .footer {
+      padding:clamp(28px,5vh,60px) clamp(24px,8vw,120px);
+      display:flex; align-items:center; justify-content:space-between;
+      border-top:1px solid rgba(245,200,122,0.08);
+      font-family:'VT323',monospace;
+      font-size:clamp(11px,1.4vw,15px);
+      color:rgba(255,255,255,0.18); letter-spacing:2px;
+    }
+    .footer a { color:inherit; text-decoration:none; transition:color .2s; }
+    .footer a:hover { color:rgba(245,200,122,0.6); }
+  </style>
+</head>
+<body>
+
+<a href="#" class="back-btn" onclick="history.length>1?history.back():window.location.href='../STAGE_CV.html';return false;">◀ RETOUR</a>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-grain"></div>
+  <div class="city-haze"></div>
+  <div class="hero-overlay"></div>
+  <canvas id="stars"></canvas>
+  <!-- Aurora / lueurs atmosphériques -->
+  <div class="aurora" style="width:600px;height:200px;top:8%;left:10%;background:rgba(255,140,30,0.055);animation-duration:13s;"></div>
+  <div class="aurora" style="width:400px;height:150px;top:14%;right:5%;background:rgba(200,100,255,0.04);animation-duration:17s;animation-delay:-6s;animation-direction:alternate-reverse;"></div>
+  <div class="aurora" style="width:500px;height:160px;top:5%;left:30%;background:rgba(255,200,80,0.04);animation-duration:21s;animation-delay:-10s;"></div>
+
+  <!-- Halos des tours (Tour Incity ~38% / Le Crayon ~60%) -->
+  <div class="tower-glow" style="width:120px;height:120px;top:36%;left:calc(38% - 60px);background:radial-gradient(circle,rgba(100,160,255,0.22),transparent 70%);filter:blur(14px);animation-duration:3.5s;"></div>
+  <div class="tower-glow" style="width:100px;height:100px;top:38%;left:calc(60% - 50px);background:radial-gradient(circle,rgba(60,220,180,0.18),transparent 70%);filter:blur(12px);animation-duration:4.2s;animation-delay:-1.5s;"></div>
+
+  <!-- Bokeh blobs -->
+  <div class="bokeh" style="width:260px;height:260px;top:30%;left:18%;background:rgba(255,130,20,0.08);animation-duration:11s;"></div>
+  <div class="bokeh" style="width:200px;height:200px;top:22%;right:22%;background:rgba(255,200,70,0.07);animation-duration:14s;animation-delay:-5s;"></div>
+  <div class="bokeh" style="width:160px;height:160px;top:48%;right:8%;background:rgba(255,90,20,0.06);animation-duration:9s;animation-delay:-3s;"></div>
+  <div class="bokeh" style="width:180px;height:180px;top:55%;left:5%;background:rgba(200,120,255,0.05);animation-duration:16s;animation-delay:-8s;"></div>
+
+  <!-- Piliers de lumière -->
+  <div class="light-pillar" style="left:22%;height:28%;background:linear-gradient(to top,rgba(255,160,40,0.35),transparent);filter:blur(4px);animation-duration:4s;"></div>
+  <div class="light-pillar" style="left:38%;height:36%;background:linear-gradient(to top,rgba(100,160,255,0.28),transparent);filter:blur(3px);animation-duration:5.5s;animation-delay:-2s;"></div>
+  <div class="light-pillar" style="left:60%;height:32%;background:linear-gradient(to top,rgba(60,220,180,0.25),transparent);filter:blur(4px);animation-duration:3.8s;animation-delay:-1s;"></div>
+  <div class="light-pillar" style="left:75%;height:22%;background:linear-gradient(to top,rgba(255,180,60,0.22),transparent);filter:blur(5px);animation-duration:6s;animation-delay:-3s;"></div>
+
+  <!-- Reflets nœuds grille -->
+  <div class="grid-flare" style="width:18px;height:18px;bottom:28%;left:25%;background:rgba(255,180,60,0.8);animation-duration:3s;animation-delay:0s;"></div>
+  <div class="grid-flare" style="width:14px;height:14px;bottom:20%;left:50%;background:rgba(255,200,80,0.7);animation-duration:4.5s;animation-delay:-1.5s;"></div>
+  <div class="grid-flare" style="width:16px;height:16px;bottom:32%;right:25%;background:rgba(255,160,40,0.6);animation-duration:3.8s;animation-delay:-2.5s;"></div>
+
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">2025 — ...</div>
+    <div class="hero-title">LYON</div>
+    <div class="hero-sub">Gamagora · Game design · Level design · Indépendant</div>
+  </div>
+
+  <div class="scroll-hint">▼ scroll</div>
+</section>
+
+<!-- ══ CHAPITRE 1 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">01</div>
+  <div class="chapter-inner">
+    <div class="ch-num">// 01 · FORMATION</div>
+    <div class="ch-period">2025 — 2026 · IUT Lyon 2</div>
+    <div class="ch-title">LICENCE PRO GAMAGORA</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">J'ai intégré la licence professionnelle Gamagora à l'IUT Lyon 2, formation dédiée au jeu vidéo.</div>
+    <div class="ch-tags">
+      <span class="ch-tag">Jeu vidéo</span>
+      <span class="ch-tag">Gamagora</span>
+      <span class="ch-tag">IUT Lyon 2</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 2 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">02</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('influence-games/proto.jpg')" role="img" aria-label="Le prototype en carton d'Influence Games"></div>
+    <div class="ch-num">// 02 · GAME DESIGN</div>
+    <div class="ch-period">Projet d'équipe · cahier des charges + prototype</div>
+    <div class="ch-title">INFLUENCE GAMES</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">En équipe, on a inventé un nouveau genre de jeu vidéo : l'Influence Game, centré sur l'action indirecte. Le joueur n'incarne pas un personnage, mais une entité (divinité, narrateur, IA, esprit…) qui influence les personnages, les objets, l'environnement et même les règles du jeu. Il n'est pas au centre de l'action, mais au centre des causes : au lieu de se demander « que dois-je faire ? », il se demande « qu'est-ce que je peux influencer pour atteindre mon objectif ? ».</div>
+
+    <div class="ig-loop" aria-label="Boucle de gameplay">
+      <div class="ig-loop-title">// BOUCLE DE GAMEPLAY</div>
+      <ol>
+        <li>Découverte de l'objectif et de la situation</li>
+        <li>Analyse des possibilités d'influence</li>
+        <li>Changement d'état d'un paramètre d'influence</li>
+        <li>Analyse des changements</li>
+        <li>Résultat escompté ? <span>Non → on recommence · Oui → étape suivante</span></li>
+      </ol>
+    </div>
+
+    <div class="ig-grid">
+      <div class="ig-card"><b>Personnages</b>Chuchoter à un PNJ d'explorer une salle, rendre un pilote prudent ou agressif.</div>
+      <div class="ig-card"><b>Objets</b>Renforcer l'épée d'un explorateur, provoquer une panne mécanique.</div>
+      <div class="ig-card"><b>Environnement</b>Ouvrir un passage, changer la météo, verrouiller une porte, couper la lumière.</div>
+      <div class="ig-card"><b>Règles</b>Altérer la gravité, inverser les rôles, changer les probabilités.</div>
+    </div>
+
+    <div class="ch-desc ig-after">Le genre se greffe sur n'importe quel type de jeu (RPG, horreur, course, gestion, murder mystery…). Les principes : plusieurs chemins possibles, un impact visible, un monde autonome qui réagit de façon crédible, l'effet domino, et des histoires qui émergent des choix du joueur. Les éléments influençables brillent pour être repérés, puis se grisent une fois utilisés.</div>
+
+    <div class="ac-role">
+      <div class="ac-role-title">// MON RÔLE</div>
+      <p>Un vrai travail collaboratif : on a tous touché un peu à tout. De mon côté, j'ai participé au game design et fourni le carton du prototype.</p>
+    </div>
+
+    <div class="ch-tags">
+      <span class="ch-tag">Game Design</span>
+      <span class="ch-tag">Nouveau genre</span>
+      <span class="ch-tag">Cahier des charges</span>
+      <span class="ch-tag">Prototype papier</span>
+      <span class="ch-tag">Équipe</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 3 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">03</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('montagne-celeste/plateau.jpg')" role="img" aria-label="Le plateau de L'Ascension, en hexagones, avec les pions reliés par une ficelle"></div>
+    <div class="ch-num">// 03 · GAME DESIGN</div>
+    <div class="ch-period">Projet d'équipe · jeu de société · 4 joueurs · 12+ · 40 min</div>
+    <div class="ch-title">L'ASCENSION</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">En équipe, on a conçu un jeu de société coopératif et compétitif à la fois. Deux équipes d'alpinistes s'affrontent pour gravir la Montagne Céleste et atteindre le Graal, capable d'exaucer n'importe quel vœu. La particularité : les deux pions d'une même équipe sont reliés par une vraie ficelle. La première équipe dont les deux membres arrivent au sommet gagne.</div>
+
+    <div class="ig-grid">
+      <div class="ig-card"><b>La corde</b>Si la ficelle est trop tendue pendant un déplacement, il faut dépenser un point de mouvement pour tirer son coéquipier. Impossible de foncer seul.</div>
+      <div class="ig-card"><b>Les checkpoints</b>À chaque checkpoint, il faut attendre son coéquipier. Une fois réunis, l'équipe choisit librement son chemin pour la section suivante.</div>
+      <div class="ig-card"><b>Les cartes</b>Des cartes déplacement pour avancer, combattre et payer en boutique, des cartes objet et des cartes événement qui changent la partie.</div>
+      <div class="ig-card"><b>Les duels</b>Contre les monstres ou contre l'autre équipe : chacun pose une carte déplacement, la plus haute gagne, le perdant recule et perd des PV.</div>
+    </div>
+
+    <div class="ch-desc ig-after">Le plateau est fait de cases hexagonales reliées par des chemins : coffres, événements, boutiques, ennemis, bumpers qui repoussent vers l'autre équipe, soins, et des cases face cachée qui peuvent cacher un monstre. Chaque équipe partage 6 points de vie. Si elle tombe à zéro, les deux joueurs reculent de 3 cases, perdent un objet au profit des adversaires et passent un tour.</div>
+
+    <div class="ac-role">
+      <div class="ac-role-title">// MON RÔLE</div>
+      <p>Là aussi, un travail collaboratif où chacun a touché à plusieurs choses. J'ai participé au game design et fourni le carton du plateau.</p>
+    </div>
+
+    <div class="ch-tags">
+      <span class="ch-tag">Game Design</span>
+      <span class="ch-tag">Jeu de société</span>
+      <span class="ch-tag">Règles</span>
+      <span class="ch-tag">Prototype physique</span>
+      <span class="ch-tag">Équipe</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 4 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">04</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('aftermath-crew/customisation.jpg')" role="img" aria-label="Maquette du lobby d'Aftermath Crew"></div>
+    <div class="ch-num">// 04 · GAME DESIGN</div>
+    <div class="ch-period">Projet d'équipe · GDD · game design + développement</div>
+    <div class="ch-title">AFTERMATH CREW</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">Un party game en 3D pour 2 à 12 joueurs, pensé pour la Nintendo Switch 2 sous Unreal Engine 5. Les super-héros et les méchants ont ravagé la ville de Brightown, son aéroport et le parc d'attractions PipouLand. Les joueurs, employés de l'entreprise Great Super Fix, doivent nettoyer, réparer et restaurer la ville pour gagner le meilleur salaire possible. Le meilleur score en fin de partie l'emporte.</div>
+
+    <div class="ig-grid">
+      <div class="ig-card"><b>Réparer, pas détruire</b>Là où les battle royale sont axés sur l'élimination, le cœur du jeu est la réparation et le rétablissement.</div>
+      <div class="ig-card"><b>Inversion des valeurs</b>Les super-héros négligent la ville ; on met en valeur les métiers souvent dénigrés, comme les agents d'entretien.</div>
+      <div class="ig-card"><b>Des tâches en mini-jeux</b>Chaque tâche a son puzzle : Simon pour l'électricité, tuyaux pour l'eau, QTE, gyroscope, tâches à plusieurs joueurs.</div>
+      <div class="ig-card"><b>Sabotage et parcours</b>Pièges et contacts pour ralentir les autres, verticalité, terrains lents ; les tâches dures d'accès rapportent plus.</div>
+    </div>
+
+    <div class="ch-desc ig-after">Trois cartes, chacune avec son intention de level design : la ville, grande et aérée pour exploiter la verticalité et se familiariser avec le jeu ; le parc d'attractions, plus petit, axé parcours et interactions entre joueurs ; l'aéroport, avec des tâches spéciales plus longues et plus complexes (siphonner un avion, déplier une passerelle, gérer le trafic depuis la tour de contrôle). Le GDD couvre aussi le schéma UML, les contrôles Joy-Con et Pro Controller, les menus, la direction artistique low poly et comics, l'audio et un planning en 5 sprints sur 8 semaines.</div>
+
+    <div class="ac-role">
+      <div class="ac-role-title">// MON RÔLE</div>
+      <p>Game designer, comme toute l'équipe : on a tous conçu le jeu ensemble. De mon côté, je me suis occupé de tout ce qui est développement : les choix techniques (Unreal Engine 5.6, C++, Niagara pour les FX, SQLite) et la structure des données, avec le schéma UML du jeu.</p>
+      <a class="ac-uml" href="aftermath-crew/uml.jpg" target="_blank" rel="noopener"><img src="aftermath-crew/uml.jpg" alt="Schéma UML d'Aftermath Crew : GameManager, Player, Task, QTE, Effect, Trap, Team, Level, Item, Params" loading="lazy"><span>Le schéma UML · cliquer pour agrandir</span></a>
+    </div>
+
+    <div class="ac-team">
+      <div class="ac-role-title">// L'ÉQUIPE</div>
+      <ul>
+        <li><b>Violaine Henry</b>Game design · art (une grande partie des visuels)</li>
+        <li><b>Lina Benhiba</b>Game design · art</li>
+        <li><b>Lucas Dodé</b>Game design · développement</li>
+        <li><b>Valentin Hassid</b>Game design · art</li>
+        <li><b>Alan Drogue</b>Game design</li>
+        <li><b>Bastien Brincard</b>Game design</li>
+      </ul>
+    </div>
+
+    <div class="ac-credit">Les maquettes et les chara designs ci-dessous viennent de nos artistes : <b>Violaine Henry</b>, qui a réalisé une grande partie de l'art du projet, <b>Lina Benhiba</b> et <b>Valentin Hassid</b>.</div>
+    <div class="ac-gallery">
+      <figure><img src="aftermath-crew/selection-carte.jpg" alt="Maquette de l'écran de sélection de la carte ville" loading="lazy"><figcaption>Écran de sélection de carte, en bulle de BD</figcaption></figure>
+      <figure><img src="aftermath-crew/layout-ville.jpg" alt="Layout dessiné à la main de la carte ville" loading="lazy"><figcaption>Layout papier de la ville</figcaption></figure>
+      <figure><img src="aftermath-crew/giga-guy.jpg" alt="Chara design de Giga-Guy" loading="lazy"><figcaption>Giga-Guy</figcaption></figure>
+      <figure><img src="aftermath-crew/aquagirl.jpg" alt="Chara design d'Aquagirl" loading="lazy"><figcaption>Aquagirl</figcaption></figure>
+      <figure><img src="aftermath-crew/jimmypyro.jpg" alt="Chara design de Jimmypyro" loading="lazy"><figcaption>Jimmypyro</figcaption></figure>
+      <figure><img src="aftermath-crew/mechants.jpg" alt="Chara design des méchants Moxigork et Glougloups" loading="lazy"><figcaption>Moxigork et Glougloups</figcaption></figure>
+    </div>
+
+    <div class="ch-tags">
+      <span class="ch-tag">GDD</span>
+      <span class="ch-tag">Party game</span>
+      <span class="ch-tag">Level Design</span>
+      <span class="ch-tag">Unreal Engine 5</span>
+      <span class="ch-tag">C++</span>
+      <span class="ch-tag">UML</span>
+      <span class="ch-tag">Switch 2</span>
+      <span class="ch-tag">Équipe</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 5 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">05</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('rainbourg/blockout-village.jpg')" role="img" aria-label="Rain Castle dans Unreal Engine 5"></div>
+    <div class="ch-num">// 05 · LEVEL DESIGN</div>
+    <div class="ch-period">Projet solo · Unreal Engine 5 · niveau + assets</div>
+    <div class="ch-title">RAIN BOURG · RAIN CASTLE</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">Un niveau entièrement fait par moi, du LD brief jusqu'aux assets. Rain Castle est la capitale de Rain Bourg. Lou, notre héroïne, reçoit une lettre de son amie d'enfance Hana, la princesse du royaume : un grand danger menace les 5 continents. À peine arrivée au château, Lou est déclarée ennemie publique n°1. Le père d'Hana, le baron de Rain, veut faire disparaître les dirigeants des quatre autres factions pour devenir maître absolu du territoire. Les gardes sont dans le coup.</div>
+
+    <div class="ig-grid">
+      <div class="ig-card"><b>Intention</b>Introduire le joueur à l'objectif principal, aux mécaniques de base (marcher, courir, sauter), à l'infiltration et au dialogue.</div>
+      <div class="ig-card"><b>Les quêtes</b>Parler à Hana. Trouver un moyen d'entrer dans le château. Fuir Rain Castle jusqu'au port sans se faire remarquer.</div>
+      <div class="ig-card"><b>Deux axes</b>L'axe principal traverse le village jusqu'au château. Un second axe, caché, passe par la forêt derrière le marché.</div>
+      <div class="ig-card"><b>Quatre zones</b>Le château au nord, le village au centre, le Bourg des Riches à l'ouest (le landmark), la plaine des paysans à l'est, et le port au sud.</div>
+    </div>
+
+    <div class="ac-gallery rb-plan">
+      <figure><img src="rainbourg/layout.jpg" alt="Layout de Rain Castle : château, forêt, village, port et zones" loading="lazy"><figcaption>Le layout de Rain Castle</figcaption></figure>
+      <figure><img src="rainbourg/concept-art.jpg" alt="Concept art de référence du village, avec les assets repris entourés en vert" loading="lazy"><figcaption>Concept art de référence fourni par l'école (pas de moi) : les éléments que j'ai repris en assets sont entourés en vert</figcaption></figure>
+    </div>
+
+    <div class="ch-desc ig-after">Le dossier comprend aussi tous les dialogues in-game : le garde qui refuse l'entrée, Arthur le brigand qui a déjà creusé un passage derrière le château, la scène avec Hana qui confie une lettre pour le duc de Ronge-Bois, puis le capitaine qui l'attend au port. Et la liste complète des assets que j'ai modélisés et placés : maisons, stands, charrettes, barils, bateaux, statue, armes… jusqu'à l'épicéa, posé 228 fois.</div>
+
+    <div class="ac-gallery rb-assets">
+      <figure class="ac-wide"><img src="rainbourg/chateau.jpg" alt="Le château de Rain Castle en blockout" loading="lazy"><figcaption>Le château, objectif principal au nord</figcaption></figure>
+      <figure><img src="rainbourg/marche.jpg" alt="Le marché avec ses banderoles et ses stands" loading="lazy"><figcaption>Le marché</figcaption></figure>
+      <figure><img src="rainbourg/maison.jpg" alt="Asset maison" loading="lazy"><figcaption>Maison</figcaption></figure>
+      <figure><img src="rainbourg/stand.jpg" alt="Asset stand de marché" loading="lazy"><figcaption>Stand</figcaption></figure>
+      <figure><img src="rainbourg/charrette.jpg" alt="Asset charrette" loading="lazy"><figcaption>Charrette</figcaption></figure>
+      <figure><img src="rainbourg/barils.jpg" alt="Asset barils" loading="lazy"><figcaption>Barils</figcaption></figure>
+      <figure><img src="rainbourg/statue.jpg" alt="Asset statue" loading="lazy"><figcaption>Statue</figcaption></figure>
+      <figure><img src="rainbourg/table.jpg" alt="Asset table avec objets" loading="lazy"><figcaption>Table</figcaption></figure>
+      <figure><img src="rainbourg/bateau.jpg" alt="Asset bateau sur l'eau" loading="lazy"><figcaption>Bateau</figcaption></figure>
+      <figure><img src="rainbourg/jarre.jpg" alt="Asset jarre" loading="lazy"><figcaption>Grosse jarre</figcaption></figure>
+      <figure><img src="rainbourg/epicea.jpg" alt="Asset épicéa" loading="lazy"><figcaption>Épicéa (×228)</figcaption></figure>
+    </div>
+
+    <div class="ch-tags">
+      <span class="ch-tag">Level Design</span>
+      <span class="ch-tag">LD brief</span>
+      <span class="ch-tag">Unreal Engine 5</span>
+      <span class="ch-tag">Assets</span>
+      <span class="ch-tag">Narration</span>
+      <span class="ch-tag">Solo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 6 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">06</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('san-antonio/layout-final.png'); background-position:center 55%" role="img" aria-label="Le layout final de San Antonio"></div>
+    <div class="ch-num">// 06 · LEVEL DESIGN</div>
+    <div class="ch-period">Exercice solo · layout 2D d'une vraie ville</div>
+    <div class="ch-title">SAN ANTONIO · LAYOUT</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">Un exercice de level design dans l'esprit de The Crew : transformer une vraie ville, San Antonio, en layout 2D jouable. Avant de dessiner, il fallait comprendre ce qui était nécessaire pour rester fidèle à la ville, et ce qui devait être adapté. J'ai étudié la ville sur Google Maps, puis je l'ai découpée en 3 zones majeures et 2 points d'intérêt.</div>
+
+    <div class="ig-grid">
+      <div class="ig-card"><b>Ville centrale</b>En rouge. La zone la plus fréquentée, avec les immeubles les plus hauts.</div>
+      <div class="ig-card"><b>Zone industrielle</b>En jaune. Petits locaux, commerces et grandes étendues de terrain plat, au sud.</div>
+      <div class="ig-card"><b>Quartier résidentiel</b>En bleu. Des lotissements typiques des USA.</div>
+      <div class="ig-card"><b>Lieux notables</b>Les parcs en vert, et les étoiles : la Tower of the Americas et Roosevelt Park. En bonus, le River Walk, sous les routes qui traversent le fleuve.</div>
+    </div>
+
+    <div class="ch-desc ig-after">Deux fleuves traversent toute la ville, centre-ville compris : c'est le River Walk, l'un des lieux les plus touristiques de San Antonio, donc je l'ai gardé. Pour les routes, les grands axes sont en noir épais, les petites routes en marron beige, et celles qui passent dans les parcs sont des routes de terre.</div>
+
+    <div class="sa-steps">
+      <figure><img src="san-antonio/zones.png" alt="Layout des 3 zones et des 2 points d'intérêt de San Antonio" loading="lazy"><figcaption>1 · Les zones</figcaption></figure>
+      <figure><img src="san-antonio/fleuves.png" alt="Le contour de la ville et les deux fleuves" loading="lazy"><figcaption>2 · Les fleuves</figcaption></figure>
+      <figure><img src="san-antonio/routes.png" alt="Le réseau de routes seul" loading="lazy"><figcaption>3 · Les routes</figcaption></figure>
+      <figure><img src="san-antonio/layout-final.png" alt="Le layout final complet de San Antonio" loading="lazy"><figcaption>4 · Le layout final</figcaption></figure>
+    </div>
+
+    <div class="ch-tags">
+      <span class="ch-tag">Level Design</span>
+      <span class="ch-tag">Layout 2D</span>
+      <span class="ch-tag">Ville réelle</span>
+      <span class="ch-tag">Open world</span>
+      <span class="ch-tag">Solo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 7 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">07</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('aeroport/blockout.jpg')" role="img" aria-label="Le blockout de l'aéroport"></div>
+    <div class="ch-num">// 07 · LEVEL DESIGN</div>
+    <div class="ch-period">Projet solo · blockout · infiltration</div>
+    <div class="ch-title">INFILTRER UN AÉROPORT</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">Un niveau d'infiltration dans l'esprit de Beyond Good &amp; Evil et Hitman. Vous êtes un agent qui doit monter dans le jet privé d'un milliardaire corrompu, en réalité un baron de la drogue qui fournit des narcotrafiquants au Mexique. La mission en trois temps : contourner la sécurité de l'aéroport civil, s'infiltrer dans le hangar du milliardaire sans se faire remarquer, puis monter dans le jet sur le point de décoller.</div>
+
+    <div class="ig-grid">
+      <div class="ig-card"><b>Le 1er niveau</b>Au 2e étage de l'aéroport, là où ont lieu les embarquements. Objectif : atteindre le terminal 4 pour accéder ensuite au hangar, lors d'une cutscene.</div>
+      <div class="ig-card"><b>La pression</b>Des caméras fixes et mobiles, des puzzles à résoudre, et un chrono de 260 secondes : le temps avant que l'avion décolle sans vous.</div>
+      <div class="ig-card"><b>5 contrastes</b>La porte des vigiles, plus sombre ; la zone jusqu'aux vestiaires ; l'infiltration dans le porte-bagages ; les clés du véhicule à l'étage ; puis la fuite en véhicule.</div>
+      <div class="ig-card"><b>La suite prévue</b>Niveau 2 : passer les gardes du baron dans le hangar. Niveau 3 : stopper le décollage du jet et monter à bord, sous couverture.</div>
+    </div>
+
+    <div class="ac-gallery rb-plan">
+      <figure class="ac-wide"><img src="aeroport/layout.jpg" alt="Vue du dessus du blockout de l'aéroport" loading="lazy"><figcaption>Le layout, vu du dessus</figcaption></figure>
+    </div>
+
+    <div class="ch-desc ig-after">Le niveau a été repensé en cours de route. Une première version, abandonnée, misait sur un touriste qui devait atteindre le hangar grâce au vol d'objets et aux déguisements. Elle était découpée en 3 zones aux ambiances très différentes : une salle de départ sobre aux lumières industrielles, des bureaux sombres et oppressants avec leurs conduits de ventilation, puis la salle d'embarquement baignée de soleil, avec l'effet « waouh » à son arrivée.</div>
+
+    <div class="ch-tags">
+      <span class="ch-tag">Level Design</span>
+      <span class="ch-tag">Blockout</span>
+      <span class="ch-tag">Infiltration</span>
+      <span class="ch-tag">Lumière et contrastes</span>
+      <span class="ch-tag">Solo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 8 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">08</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('../Projet_perso/Unity/clumsy-waiter/salle.jpg')" role="img" aria-label="La salle de The Clumsy Waiter"></div>
+    <div class="ch-num">// 08 · JEU UNITY</div>
+    <div class="ch-period">En binôme avec Léo Mougin · Unity 6 · mon rôle : le développement</div>
+    <div class="ch-title">THE CLUMSY WAITER</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">Un jeu 3D humoristique où l'on incarne un serveur maladroit qui gère un restaurant perché en haut d'un immeuble : prendre les commandes, les envoyer en cuisine, livrer les plats à temps… sans faire tomber le plateau. Une barre rouge indique son équilibre, et un QTE évite que les plats ne se cassent.</div>
+
+    <div class="ac-gallery">
+      <figure class="ac-wide"><img src="../Projet_perso/Unity/clumsy-waiter/layout.jpg" alt="Le niveau de The Clumsy Waiter vu du dessus" loading="lazy"><figcaption>Cuisine, salle et balcon, vus du dessus</figcaption></figure>
+    </div>
+
+    <a class="tomo-box cw-box" href="../Projet_perso/Unity/index.html">
+      <div class="tomo-box-img cw-box-img"></div>
+      <div class="tomo-box-txt">
+        <div class="tomo-box-kicker">// SUR MA PAGE UNITY</div>
+        <div class="tomo-box-title">THE CLUMSY WAITER</div>
+        <div class="tomo-box-sub">La boucle de jeu, le niveau, ce qui marche et les pistes pour la suite.</div>
+        <span class="tomo-box-cta">▶ VOIR LE JEU</span>
+      </div>
+    </a>
+
+    <div class="ch-tags">
+      <span class="ch-tag">Unity 6</span>
+      <span class="ch-tag">C#</span>
+      <span class="ch-tag">QTE</span>
+      <span class="ch-tag">Level Design</span>
+      <span class="ch-tag">Binôme</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 9 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">09</div>
+  <div class="chapter-inner">
+    <div class="ch-cover" style="--img:url('../Gaming/tomo_3.jpg')" role="img" aria-label="TomoTomo"></div>
+    <div class="ch-num">// 09 · PROJET</div>
+    <div class="ch-period">2026 · sorti sur itch.io</div>
+    <div class="ch-title">TOMOTOMO</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">Cette année, on a développé TomoTomo en équipe : un jeu de plateforme 3D dans un Japon années 2000, avec un robot sans mémoire au cœur d'une ville sous surveillance. Du concept jusqu'à la sortie, une expérience de développement complète. Cette fois, je suis de l'autre côté.</div>
+    <div class="ch-tags">
+      <span class="ch-tag">3D Platformer</span>
+      <span class="ch-tag">Unity</span>
+      <span class="ch-tag">Équipe</span>
+    </div>
+
+    <a class="tomo-box" href="../Gaming/tomotomo.html">
+      <div class="tomo-box-img"></div>
+      <div class="tomo-box-txt">
+        <div class="tomo-box-kicker">// MON 1ER JEU UNITY</div>
+        <div class="tomo-box-title">TOMOTOMO</div>
+        <div class="tomo-box-sub">Le robot Tomo, Yōhōbakoto City et la corporation ASTROC0S.</div>
+        <span class="tomo-box-cta">▶ CHECK TOMOTOMO</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ══ CHAPITRE 10 ══ -->
+<section class="chapter">
+  <div class="ch-bg-num">10</div>
+  <div class="chapter-inner">
+    <div class="ch-num">// 10 · MAINTENANT</div>
+    <div class="ch-period">En indépendant · en cours</div>
+    <div class="ch-title">MON PROPRE JEU</div>
+    <div class="ch-divider"></div>
+    <div class="ch-desc">Aujourd'hui, je travaille en indépendant sur mon propre jeu vidéo. La phase de gameplay et ses itérations sont déjà terminées. Je n'en dirai pas plus…</div>
+
+    <a class="tomo-box secret-box" href="../Projet_perso/Unity/index.html#projet-secret">
+      <div class="tomo-box-img secret-box-img"><span>SIGNAL PERDU</span></div>
+      <div class="tomo-box-txt">
+        <div class="tomo-box-kicker">// ACCÈS RESTREINT</div>
+        <div class="tomo-box-title">PROJET SECRET</div>
+        <div class="tomo-box-sub">Un dossier partiellement censuré, sur ma page Unity.</div>
+        <span class="tomo-box-cta">▶ OUVRIR LE DOSSIER</span>
+      </div>
+    </a>
+
+    <div class="ch-tags">
+      <span class="ch-tag">Indépendant</span>
+      <span class="ch-tag">Unity</span>
+      <span class="ch-tag">En cours</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <span>LYON · 2025 — ...</span>
+  <a href="../index.html">◀ RETOUR AU PORTFOLIO</a>
+</footer>
+
+<script>
+/* ── Canvas : étoiles + étoiles filantes + particules lumière ── */
+(function() {
+  const canvas = document.getElementById('stars');
+  const ctx    = canvas.getContext('2d');
+  let W, H, stars = [], shooters = [], particles = [];
+
+  function resize() {
+    const hero = canvas.parentElement;
+    W = canvas.width  = hero.offsetWidth;
+    H = canvas.height = hero.offsetHeight;
+    stars = Array.from({ length: 220 }, mkStar);
+    particles = Array.from({ length: 55 }, mkParticle);
+  }
+
+  /* Étoile fixe */
+  function mkStar() {
+    const big = Math.random() < 0.08;
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H * 0.52,
+      r: big ? Math.random() * 1.8 + 0.9 : Math.random() * 0.9 + 0.2,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.006 + 0.002,
+      warm: Math.random() < 0.3,   // teinte chaude (lumières)
+    };
+  }
+
+  /* Particule lumineuse montante (pollution lumineuse / braise) */
+  function mkParticle(full) {
+    return {
+      x: Math.random() * W,
+      y: full ? Math.random() * H : H * 0.65 + Math.random() * H * 0.35,
+      r: Math.random() * 1.2 + 0.3,
+      vy: -(Math.random() * 0.4 + 0.1),
+      vx: (Math.random() - 0.5) * 0.15,
+      alpha: Math.random() * 0.5 + 0.1,
+      life: Math.random(),
+    };
+  }
+
+  /* Étoile filante */
+  function mkShooter() {
+    return {
+      x: Math.random() * W * 0.7 + W * 0.1,
+      y: Math.random() * H * 0.3,
+      len: Math.random() * 100 + 60,
+      angle: Math.PI / 5 + Math.random() * 0.3,
+      speed: Math.random() * 8 + 5,
+      progress: 0,
+      alpha: 1,
+    };
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+
+    /* Étoiles */
+    stars.forEach(s => {
+      const a = 0.18 + 0.72 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      const r = s.warm ? 255 : 245, g = s.warm ? 200 : 245, b = s.warm ? 130 : 215;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
+      ctx.fill();
+      /* halo + aberration chromatique pour les grandes étoiles */
+      if (s.r > 1.4) {
+        const grd = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 7);
+        grd.addColorStop(0, `rgba(${r},${g},${b},${a * 0.35})`);
+        grd.addColorStop(1, 'transparent');
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 7, 0, Math.PI * 2);
+        ctx.fillStyle = grd;
+        ctx.fill();
+        /* croix de diffraction */
+        ctx.save();
+        ctx.globalAlpha = a * 0.18;
+        ctx.strokeStyle = `rgba(${r},${g},${b},1)`;
+        ctx.lineWidth = 0.6;
+        const cl = s.r * 14;
+        ctx.beginPath(); ctx.moveTo(s.x - cl, s.y); ctx.lineTo(s.x + cl, s.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(s.x, s.y - cl); ctx.lineTo(s.x, s.y + cl); ctx.stroke();
+        ctx.restore();
+        /* aberration chromatique */
+        if (s.r > 1.8) {
+          ctx.save(); ctx.globalAlpha = a * 0.12;
+          ctx.beginPath(); ctx.arc(s.x - 1.5, s.y, s.r * 0.9, 0, Math.PI*2);
+          ctx.fillStyle = 'rgba(255,60,60,1)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(s.x + 1.5, s.y, s.r * 0.9, 0, Math.PI*2);
+          ctx.fillStyle = 'rgba(60,160,255,1)'; ctx.fill();
+          ctx.restore();
+        }
+      }
+    });
+
+    /* Particules lumineuses montantes */
+    particles.forEach(p => {
+      p.y += p.vy; p.x += p.vx; p.life -= 0.003;
+      if (p.life <= 0 || p.y < H * 0.1) Object.assign(p, mkParticle(false));
+      const a = p.alpha * Math.min(p.life * 3, 1);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,185,80,${a})`;
+      ctx.fill();
+    });
+
+    /* Étoiles filantes */
+    shooters.forEach((s, i) => {
+      s.progress += s.speed / s.len;
+      const tail = Math.min(s.progress, 1);
+      const x1 = s.x + Math.cos(s.angle) * s.len * (tail - 0.9 < 0 ? 0 : tail - 0.9) * s.len;
+      const x2 = s.x + Math.cos(s.angle) * s.len * tail;
+      const y1 = s.y + Math.sin(s.angle) * s.len * (tail - 0.9 < 0 ? 0 : tail - 0.9) * s.len;
+      const y2 = s.y + Math.sin(s.angle) * s.len * tail;
+      const grd = ctx.createLinearGradient(x1, y1, x2, y2);
+      grd.addColorStop(0, 'transparent');
+      grd.addColorStop(1, `rgba(255,245,220,${s.alpha * (1 - s.progress)})`);
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x + Math.cos(s.angle) * s.len * tail,
+                 s.y + Math.sin(s.angle) * s.len * tail);
+      ctx.strokeStyle = grd;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      if (s.progress >= 1) shooters.splice(i, 1);
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  /* Lancer une étoile filante toutes les 4-9s */
+  function scheduleShooter() {
+    if (Math.random() < 0.6) shooters.push(mkShooter());
+    setTimeout(scheduleShooter, 4000 + Math.random() * 5000);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+  setTimeout(scheduleShooter, 3000);
+})();
+
+/* ── Reveal on scroll ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.chapter-inner').forEach(el => obs.observe(el));
+</script>
+<script src="../loading-system.js"></script>
+</body>
+</html>

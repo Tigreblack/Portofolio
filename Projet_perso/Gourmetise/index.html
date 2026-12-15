@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../header.css">
+    <script src="../../header.js"></script>
+    <link rel="stylesheet" href="gourmetise-page.css">
+    <link rel="icon" type="image/svg+xml" href="../../coding_V2/favicon.svg">
+    <title>La Gourmetise — DODÉ Lucas</title>
+</head>
+<body>
+
+    <!-- ── HEADER ── -->
+    <div class="header">
+        <div class="header-top-bar" style="display:contents">
+            <header id="desktop-title"><span class="pseudoname">DODÉ Lucas</span></header>
+            <span class="inline-info" id="desktop-contacts">
+                <ul>
+                    <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
+                    <li><a href="../../coding_V2/CV.pdf">CV</a></li>
+                    <li><a href="../index.html">Projets perso</a></li>
+                    <li><a href="../../Vienne_Select_screen/Vienne/BTSSIO.html">Retour BTS</a></li>
+                </ul>
+            </span>
+        </div>
+        <div class="header-top-bar" id="mobile-header-bar" style="display:none; width:100%;">
+            <span class="pseudoname">DODÉ Lucas</span>
+            <button class="header-contacts-toggle" id="contacts-toggle" aria-label="Contacts">
+                CONTACT <span class="toggle-arrow">▼</span>
+            </button>
+        </div>
+        <div class="header-contacts-panel" id="contacts-panel">
+            <span class="inline-info">
+                <ul>
+                    <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
+                    <li><a href="../../coding_V2/CV.pdf">CV</a></li>
+                    <li><a href="../index.html">Projets perso</a></li>
+                    <li><a href="../../Vienne_Select_screen/Vienne/BTSSIO.html">Retour BTS</a></li>
+                </ul>
+            </span>
+        </div>
+    </div>
+
+    <!-- ── HERO ── -->
+    <section class="gm-hero">
+        <div class="gm-hero-bg"></div>
+        <div class="gm-hero-content">
+            <div class="gm-eyebrow">AGILE / SCRUM · DEPUIS OCTOBRE 2024</div>
+            <h1 class="gm-title">La <span>Gourmetise</span></h1>
+            <p class="gm-sub">Le concours de la meilleure boulangerie de France : une application mobile pour que les juges évaluent les boulangeries depuis leur téléphone, et une application web pour s'inscrire et suivre le classement.</p>
+            <div class="gm-tags">
+                <span class="gm-tag">Appli mobile</span>
+                <span class="gm-tag">Appli web</span>
+                <span class="gm-tag">API</span>
+                <span class="gm-tag">Base de données</span>
+                <span class="gm-tag">Scrum</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="gm-main">
+
+        <!-- ── LE CONCOURS ── -->
+        <section class="gm-section">
+            <h2 class="gm-section-title">Le concours</h2>
+            <p class="gm-section-sub">Un concours régional, organisé et géré de bout en bout par l'application</p>
+            <ul class="gm-facts">
+                <li><b>INSCRIPTIONS</b>Du 14/04/2025 au 11/05/2025.</li>
+                <li><b>VOTES</b>Ouverts pendant 2 mois après la clôture des inscriptions.</li>
+                <li><b>PARTICIPANTS</b>Les boulangers immatriculés au RNE (SIREN/SIRET obligatoire).</li>
+                <li><b>JUGES</b>Tout utilisateur, via l'application mobile, avec 5 évaluations minimum.</li>
+                <li><b>RÉSULTAT</b>À l'issue des votes, les 3 meilleures boulangeries sont désignées.</li>
+                <li><b>APPLI WEB</b>Sert à s'inscrire comme participant et à visualiser le classement.</li>
+            </ul>
+        </section>
+
+        <!-- ── QUI FAIT QUOI ── -->
+        <section class="gm-section">
+            <h2 class="gm-section-title">Qui fait quoi</h2>
+            <p class="gm-section-sub">Les cas d'utilisation · cliquez sur une image pour l'agrandir</p>
+            <div class="gm-split">
+                <div class="gm-gallery">
+                    <button class="gm-shot"><img src="image_2.JPG" alt="" loading="lazy"><span>Le diagramme des cas d'utilisation : appli web et mobile</span></button>
+                </div>
+                <div class="gm-cols" style="margin-top:0; grid-template-columns:1fr">
+                    <div class="gm-box">
+                        <h4>APPLI WEB</h4>
+                        <ul>
+                            <li><b>Visiteur</b> : consulte le classement.</li>
+                            <li><b>Boulangerie participante</b> : crée un compte, s'inscrit au concours, consulte son score.</li>
+                            <li><b>Responsable</b> : crée le concours, gère les candidatures, génère et publie le classement.</li>
+                        </ul>
+                    </div>
+                    <div class="gm-box gm-box--learn">
+                        <h4>APPLI MOBILE</h4>
+                        <ul>
+                            <li><b>Juge</b> : importe les participants, évalue une boulangerie, exporte ses évaluations.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── ARCHITECTURE ── -->
+        <section class="gm-section">
+            <h2 class="gm-section-title">L'architecture</h2>
+            <p class="gm-section-sub">Deux applications branchées sur la même API</p>
+            <div class="gm-split">
+                <div class="gm-gallery">
+                    <button class="gm-shot"><img src="image_1.JPG" alt="" loading="lazy"><span>Le schéma d'architecture</span></button>
+                </div>
+                <div class="gm-cols" style="margin-top:0; grid-template-columns:1fr">
+                    <div class="gm-box">
+                        <h4>CÔTÉ WEB</h4>
+                        <ul>
+                            <li>Une appli web en Vue.js (avec Vuetify).</li>
+                            <li>Une API en Symfony, sur un serveur web Apache.</li>
+                            <li>Une base MySQL derrière l'API.</li>
+                        </ul>
+                    </div>
+                    <div class="gm-box gm-box--learn">
+                        <h4>CÔTÉ MOBILE</h4>
+                        <ul>
+                            <li>Une appli Android en Kotlin / Compose, qui dialogue avec l'API.</li>
+                            <li>Une base SQLite embarquée dans le téléphone.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── DE LA MAQUETTE À L'APPLI ── -->
+        <section class="gm-section">
+            <h2 class="gm-section-title">De la maquette à l'appli</h2>
+            <p class="gm-section-sub">Maquettes Figma, puis l'application qui tourne</p>
+            <div class="gm-step-card">
+                <p>Chaque écran est d'abord maquetté : le formulaire d'inscription des boulangeries côté web, avec la pop-up des conditions d'utilisation, et l'écran d'évaluation côté mobile, noté sur 4 critères. Les cas d'erreur sont prévus dès la maquette, avec des toasts : <em>« Vous êtes hors période »</em>, <em>« Ce code a déjà été utilisé »</em>, <em>« Code invalide ou inexistant »</em>.</p>
+                <div class="gm-gallery">
+                    <button class="gm-shot"><img src="Image_4.JPG" alt="" loading="lazy"><span>Maquette du formulaire d'inscription web et de la pop-up des conditions</span></button>
+                    <button class="gm-shot"><img src="Image_5.JPG" alt="" loading="lazy"><span>Maquette de l'évaluation mobile (4 critères sur 5) et des toasts d'erreur</span></button>
+                    <button class="gm-shot"><img src="Image_6.JPG" alt="" loading="lazy"><span>L'appli Android : le message quand le concours est terminé</span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SCRUM ── -->
+        <section class="gm-section">
+            <h2 class="gm-section-title">En Scrum</h2>
+            <p class="gm-section-sub">Sprints, user stories et sécurité, suivis sur Trello</p>
+            <div class="gm-step-card">
+                <p>Le projet avance par sprints, avec un product backlog et des user stories découpées en tâches, suivies sur un tableau Trello. Une colonne entière est dédiée à la sécurisation.</p>
+                <div class="gm-cols">
+                    <div class="gm-box gm-box--learn">
+                        <h4>SÉCURISATION</h4>
+                        <ul>
+                            <li>Token CSRF côté appli web (Vue.js).</li>
+                            <li>Logs et permissions utilisateurs sur la BDD.</li>
+                            <li>Contrôle de cohérence des données.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="gm-gallery">
+                    <button class="gm-shot"><img src="Image_3.JPG" alt="" loading="lazy"><span>Le tableau Trello : backlog, sprints, user stories et sécurisation</span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── COMPÉTENCES ── -->
+        <section class="gm-section">
+            <h2 class="gm-section-title">Compétences mobilisées</h2>
+            <div class="gm-skills">
+                <span>Vue.js</span><span>Vuetify</span><span>PHP</span><span>Symfony</span><span>MySQL</span><span>SQL</span><span>Postman</span>
+                <span>Android Studio</span><span>Kotlin</span><span>Java</span><span>SQLite</span>
+                <span>JS</span><span>HTML5</span><span>GitHub</span><span>Figma</span><span>Trello</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="gm-footer">
+        <a href="../index.html" class="gm-back">← Retour aux projets perso</a>
+        <span class="gm-footer-copy">La Gourmetise · DODÉ Lucas · 2024 - 2025</span>
+    </footer>
+
+    <!-- ── LIGHTBOX ── -->
+    <div class="gm-lightbox" id="gm-lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie">
+        <button class="gm-lb-btn gm-lb-close" aria-label="Fermer">✕</button>
+        <button class="gm-lb-btn gm-lb-prev" aria-label="Image précédente">‹</button>
+        <img alt="">
+        <p></p>
+        <button class="gm-lb-btn gm-lb-next" aria-label="Image suivante">›</button>
+    </div>
+
+    <script>
+    // Agrandir une capture ; les flèches parcourent la galerie de la même section
+    (function () {
+        const lb = document.getElementById('gm-lightbox');
+        const lbImg = lb.querySelector('img');
+        const lbTxt = lb.querySelector('p');
+        let shots = [], idx = 0;
+
+        const show = () => {
+            const s = shots[idx];
+            lbImg.src = s.querySelector('img').src;
+            lbTxt.textContent = s.querySelector('span').textContent;
+        };
+        const move = d => { idx = (idx + d + shots.length) % shots.length; show(); };
+        const close = () => lb.classList.remove('open');
+
+        document.querySelectorAll('.gm-shot').forEach(btn => {
+            btn.addEventListener('click', () => {
+                shots = [...btn.closest('.gm-gallery').querySelectorAll('.gm-shot')];
+                idx = shots.indexOf(btn);
+                show();
+                lb.classList.add('open');
+            });
+        });
+        lb.querySelector('.gm-lb-close').addEventListener('click', close);
+        lb.querySelector('.gm-lb-prev').addEventListener('click', () => move(-1));
+        lb.querySelector('.gm-lb-next').addEventListener('click', () => move(1));
+        lb.addEventListener('click', e => { if (e.target === lb) close(); });
+        document.addEventListener('keydown', e => {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowLeft') move(-1);
+            if (e.key === 'ArrowRight') move(1);
+        });
+    })();
+    </script>
+
+</body>
+</html>

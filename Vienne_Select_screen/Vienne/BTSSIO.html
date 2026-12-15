@@ -7,9 +7,21 @@
         <link rel="stylesheet" href="../../header.css">
         <script src="../../header.js"></script>
         <link rel="icon" type="image/svg+xml" href="../../coding_V2/favicon.svg">
-        <title>BTS SIO — DODE Lucas</title>
+        <title>BTS SIO — DODÉ Lucas</title>
         <script>
+            /* Loading en cours : annulé dès qu'on quitte la page (flèche retour) */
+            var loadingTimer = null;
+            function resetLoading() {
+                clearInterval(loadingTimer);
+                loadingTimer = null;
+                document.getElementById('loading-overlay').style.display = 'none';
+                document.getElementById('lo-bar-fill').style.width = '0%';
+            }
+            window.addEventListener('pagehide', resetLoading);
+            window.addEventListener('pageshow', function(e) { if (e.persisted) resetLoading(); });
+
             function triggerLoading(destination, d) {
+                if (loadingTimer) return;
                 var overlay    = document.getElementById('loading-overlay');
                 var fill       = document.getElementById('lo-bar-fill');
                 var barTrack   = document.getElementById('lo-bar-track');
@@ -25,7 +37,7 @@
                     overlay.style.backgroundSize     = 'cover';
                     overlay.style.backgroundPosition = 'center';
                 } else { overlay.style.backgroundImage = ''; }
-                titleEl.textContent = d.loadingTitle || 'DODE.html';
+                titleEl.textContent = d.loadingTitle || 'DODÉ.html';
                 var hasVehicle = !!d.loadingVehicle;
                 header.style.display  = hasVehicle ? 'flex' : 'none';
                 vehicle.style.display = hasVehicle ? 'block' : 'none';
@@ -39,13 +51,14 @@
                 fill.style.backgroundColor     = d.loadingBar   || '#d51cbf';
                 fill.style.width = '0%';
                 overlay.style.display = 'flex';
-                var width = 0;
-                var speed = parseInt(d.loadingSpeed || '30');
-                var interval = setInterval(function() {
-                    width++;
+                // Avancement calculé sur l'heure réelle : continue même si l'onglet est en arrière-plan
+                var duration = parseInt(d.loadingSpeed || '30') * 100;
+                var start = Date.now();
+                loadingTimer = setInterval(function() {
+                    var width = Math.min(100, (Date.now() - start) / duration * 100);
                     fill.style.width = width + '%';
-                    if (width >= 100) { clearInterval(interval); window.location.replace(destination); }
-                }, speed);
+                    if (width >= 100) { clearInterval(loadingTimer); window.location.href = destination; }
+                }, 30);
             }
 
             document.addEventListener("DOMContentLoaded", function() {
@@ -55,7 +68,7 @@
                         loadingTitle:   'Landing on Elixir.html',
                         loadingVehicle: './loading/ELIXIR/train.png',
                         loadingFrom:    'Vienne',
-                        loadingTo:      'Elixir Creation',
+                        loadingTo:      'Elixir Création',
                         loadingBar:     '#00fdd7',
                         loadingBarBg:   '#0c292d'
                     });
@@ -81,18 +94,17 @@
         <!-- Header -->
         <div class="header">
             <div class="header-top-bar" style="display:contents">
-                <header id="desktop-title"><span class="pseudoname">DODE Lucas</span></header>
+                <header id="desktop-title"><span class="pseudoname">DODÉ Lucas</span></header>
                 <span class="inline-info" id="desktop-contacts">
                     <ul>
                         <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
-                        <li><a href="tel:0783985785">07 83 98 57 85</a></li>
                         <li><a href="../../coding_V2/CV.pdf">CV</a></li>
-                        <li><a href="../../STAGE_CV.html">Menu principal</a></li>
+                        <li><a href="#" onclick="history.length>1?history.back():window.location.href='../../STAGE_CV.html';return false;">Menu principal</a></li>
                     </ul>
                 </span>
             </div>
             <div class="header-top-bar" id="mobile-header-bar" style="display:none; width:100%;">
-                <span class="pseudoname">DODE Lucas</span>
+                <span class="pseudoname">DODÉ Lucas</span>
                 <button class="header-contacts-toggle" id="contacts-toggle" aria-label="Contacts">
                     CONTACT <span class="toggle-arrow">▼</span>
                 </button>
@@ -101,9 +113,8 @@
                 <span class="inline-info">
                     <ul>
                         <li><a href="mailto:lucas.dode26@gmail.com">Mail</a></li>
-                        <li><a href="tel:0783985785">07 83 98 57 85</a></li>
                         <li><a href="../../coding_V2/CV.pdf">CV</a></li>
-                        <li><a href="../../STAGE_CV.html">Menu principal</a></li>
+                        <li><a href="#" onclick="history.length>1?history.back():window.location.href='../../STAGE_CV.html';return false;">Menu principal</a></li>
                     </ul>
                 </span>
             </div>
@@ -115,7 +126,7 @@
             <section class="hero">
                 <span class="hero-tag">▸ FORMATION</span>
                 <h1 class="hero-title">BTS SIO<span class="hero-slash">/</span>SLAM</h1>
-                <p class="hero-sub">Lycee Ella Fitzgerald · Saint-Romain-en-Gal · Rhone-Alpes</p>
+                <p class="hero-sub">Lycée Ella Fitzgerald · Saint-Romain-en-Gal · Rhône-Alpes</p>
                 <div class="hero-badges">
                     <span class="badge">2023 → 2025</span>
                     <span class="badge badge--done">● Obtenu en 2025</span>
@@ -132,7 +143,7 @@
                         <div class="tl-marker-dot">1A</div>
                     </div>
                     <div class="tl-content">
-                        <h2 class="section-title">1ere Annee</h2>
+                        <h2 class="section-title">1ère Année</h2>
                         <div class="cards-grid">
                             <div class="card">
                                 <h3>Dev. &amp; Prog. — BLOC 2 SLAM</h3>
@@ -147,15 +158,15 @@
                                 <p>Projets réels, développement collaboratif</p>
                             </div>
                             <div class="card">
-                                <h3>Cybersecurite</h3>
+                                <h3>Cybersécurité</h3>
                                 <p>Protocoles réseau, protection des données</p>
                             </div>
                             <div class="card">
-                                <h3>Mathematiques</h3>
+                                <h3>Mathématiques</h3>
                                 <p>Algorithmique, logique, modélisation</p>
                             </div>
                             <div class="card">
-                                <h3>Culture Eco-Juridique</h3>
+                                <h3>Culture Éco-Juridique</h3>
                                 <p>Enjeux économiques et juridiques du numérique</p>
                             </div>
                         </div>
@@ -184,7 +195,7 @@
                         <div class="stage-card">
                             <div class="stage-info">
                                 <span class="stage-label">Stage · 2 mois · 2024</span>
-                                <h2>Orange Caraibes</h2>
+                                <h2>Orange Caraïbes</h2>
                                 <p>Infrastructures réseau · Développement applicatif · Guadeloupe</p>
                             </div>
                             <button class="stage-btn" id="btn-orange">Voir le stage ▸</button>
@@ -198,10 +209,10 @@
                         <div class="tl-marker-dot">2A</div>
                     </div>
                     <div class="tl-content">
-                        <h2 class="section-title">2eme Annee</h2>
+                        <h2 class="section-title">2ème Année</h2>
                         <div class="cards-grid">
                             <div class="card">
-                                <h3>Dev., Prog. &amp; Cybersecurite</h3>
+                                <h3>Dev., Prog. &amp; Cybersécurité</h3>
                                 <p>Kotlin, Java, Vue.js, SQLite — Web &amp; Mobile</p>
                             </div>
                             <div class="card">
@@ -209,11 +220,11 @@
                                 <p>GitHub, méthodes agiles, projets en équipe</p>
                             </div>
                             <div class="card">
-                                <h3>Mathematiques</h3>
+                                <h3>Mathématiques</h3>
                                 <p>Logique, structures de données avancées</p>
                             </div>
                             <div class="card">
-                                <h3>Culture Eco-Juridique</h3>
+                                <h3>Culture Éco-Juridique</h3>
                                 <p>Enjeux IT en entreprise, RGPD</p>
                             </div>
                             <div class="card">
@@ -221,7 +232,7 @@
                                 <p>Documentation, simulations pro, présentations</p>
                             </div>
                             <div class="card">
-                                <h3>Culture Generale</h3>
+                                <h3>Culture Générale</h3>
                                 <p>Communication, expression écrite et orale</p>
                             </div>
                         </div>
@@ -251,7 +262,7 @@
                         <div class="stage-card stage-card--elixir">
                             <div class="stage-info">
                                 <span class="stage-label stage-label--elixir">Stage · 6 semaines · 2025</span>
-                                <h2>Elixir Creation</h2>
+                                <h2>Elixir Création</h2>
                                 <p>Création de sites web · Relation client · Vienne</p>
                             </div>
                             <button class="stage-btn stage-btn--elixir" id="btn-elixir">Voir le stage ▸</button>
@@ -263,7 +274,7 @@
 
             <!-- ── PROJETS ── -->
             <section class="projects-section">
-                <h2 class="section-title">Projets realises</h2>
+                <h2 class="section-title">Projets réalisés</h2>
                 <div class="projects-grid">
                     <a href="../../Projet_perso/Gourmetise/Scrable.html" class="proj-tile"
                        style="background-image: url('https://i.notretemps.com/2000x1125/smart/2023/10/20/scrabble.jpeg')">
@@ -277,7 +288,7 @@
                         <div class="proj-label">Multiburo<span>Web · PHP · MySQL</span></div>
                         <div class="proj-enter">▶ ENTRER</div>
                     </a>
-                    <a href="../../Projet_perso/Gourmetise/Gourmetise.html" class="proj-tile"
+                    <a href="../../Projet_perso/Gourmetise/index.html" class="proj-tile"
                        style="background-image: url('https://images.radio-canada.ca/v1/ici-premiere/16x9/pain-farine-entier-grains-integral-eclr.jpg'); background-size: 200%; background-position: center;">
                         <span class="proj-num">03 / 03</span>
                         <div class="proj-label">Gourmetise<span>Vue.js · Vuetify</span></div>
@@ -288,7 +299,7 @@
 
             <!-- ── STACK TECHNIQUE ── -->
             <section class="skills-section">
-                <h2 class="section-title">Stack technique complete</h2>
+                <h2 class="section-title">Stack technique complète</h2>
                 <div class="skills-grid">
                     <div class="skill-box">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML5">
@@ -379,7 +390,7 @@
         <div id="loading-overlay">
             <img class="lo-vehicle" id="lo-vehicle" src="" alt="">
             <div class="lo-header" id="lo-header"><div class="lo-dots"></div></div>
-            <h1 class="lo-title" id="lo-title">DODE.html</h1>
+            <h1 class="lo-title" id="lo-title">DODÉ.html</h1>
             <div class="lo-bar-area">
                 <div class="lo-bar-track" id="lo-bar-track"><div class="lo-bar-fill" id="lo-bar-fill"></div></div>
                 <div class="lo-pins" id="lo-pins">
@@ -390,5 +401,6 @@
             </div>
         </div>
 
+    <script src="../../loading-system.js"></script>
     </body>
 </html>

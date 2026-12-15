@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let interval = setInterval(function () {
         if (width >= 100) {
             clearInterval(interval);
-            window.location.href = '../../../coding_v2/index.html';
+            window.location.replace('../../../coding_V2/index.html');
         } else {
             width++;
             progressBar.style.width = width + '%';
